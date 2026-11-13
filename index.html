@@ -1670,6 +1670,16 @@ body:not(.light) #wolfs .wchip{border:1px solid var(--line,#293855)}
 body:not(.light) #wolfs .wp{background:color-mix(in srgb,var(--c,#37404c) 14%,transparent)}
 body:not(.light) #wolfs td{border-top:1px solid var(--line,#293855)}
 body:not(.light) #wolfs .wimg{border:1px solid var(--line,#293855)}
+body:not(.light) .v15c{background:var(--card,#1a1a1a);border:1px solid var(--line,#293855)}
+body:not(.light) .v15tag.red{background:#380808;color:#eb9e9e}
+body:not(.light) .v15tag.grn{background:#0b391b;color:#caf1d8}
+body:not(.light) .v15tag.amb{background:#443809;color:#f4cbb2}
+body:not(.light) .v15tbl td{border-top:1px solid var(--line,#293855)}
+body:not(.light) .v15warn{background:#352006;border:1px solid #7a4c17;color:#f1bfae}
+body:not(.light) #specv{border:1px solid var(--line,#293855);background:#1a222c}
+body:not(.light) #specv iframe{background:#1a1a1a}
+body:not(.light) #specv .scur{background:#771717;border:3px solid #333333}
+body:not(.light) #tcursor{border:3px solid #333333}
 /* ===================== v10 · blacker look, more color, more motion ===================== */
 :root{--b4:#1d4ed8;--panel:#f4f8ff;--panel2:#f7faff;--glow:rgba(37,99,235,.10)}
 body:not(.light){
@@ -2266,6 +2276,64 @@ html[data-theme=dark] .asai{background:#1e1b4b;border-color:#4338ca}
 #wolfs .wbub.me{margin-left:auto;background:rgba(59,130,246,.18)}
 #wolfs .wbub.ai{background:rgba(148,163,184,.2)}
 #wolfs #wchat{max-height:230px;overflow:auto}
+
+/* 15.0V */
+.v15c{background:var(--card,#fff);border:1px solid var(--line,#dbe3f3);border-radius:18px;padding:18px;margin:0 0 16px;box-shadow:0 6px 20px rgba(20,40,90,.07)}
+.v15c h3{margin:0 0 8px;display:flex;gap:8px;align-items:center}
+.v15g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.v15r{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.v15c .field{margin:0}
+.v15tag{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:800;font-size:.78rem;background:rgba(59,130,246,.15)}
+.v15tag.red{background:#fee2e2;color:#b91c1c}.v15tag.grn{background:#dcfce7;color:#166534}.v15tag.amb{background:#fef3c7;color:#92400e}
+.v15tbl{width:100%;border-collapse:collapse}.v15tbl th{text-align:left;font-size:.8rem;opacity:.7;padding:6px}.v15tbl td{padding:7px 6px;border-top:1px solid var(--line,#dbe3f3);vertical-align:top}
+.v15vid{position:relative;padding-top:56.25%;border-radius:16px;overflow:hidden;background:#000}.v15vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.v15warn{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:14px;padding:10px 14px;margin:0 0 14px;font-weight:600}
+.v15fs .lesson{margin:0 0 14px}
+.v15card{perspective:800px;cursor:pointer;min-height:130px}
+.v15card>div{min-height:130px;display:grid;place-items:center;text-align:center;padding:16px;border-radius:16px;border:2px solid var(--blue,#2563eb);background:rgba(59,130,246,.08);font-weight:700;transition:transform .3s}
+.v15card.flip>div{transform:rotateX(360deg);background:rgba(22,163,74,.1);border-color:#16a34a}
+/* build screen */
+#bld{position:fixed;inset:0;z-index:90;background:#0b1220;color:#e5edff;display:flex;flex-direction:column;font-size:.95rem}
+#bld.hide{display:none}
+#bld .bh{display:flex;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid #1e2b4a;flex-wrap:wrap}
+#bld .bh b{font-size:1.05rem;margin-right:8px}
+#bld .bt button,#bld .bb{background:#16213b;border:1px solid #2a3a63;color:#e5edff;border-radius:10px;padding:7px 12px;cursor:pointer;font-weight:700}
+#bld .bt button.on{background:#2563eb;border-color:#2563eb}
+#bld .bb.r{background:#7f1d1d;border-color:#b91c1c}
+#bld .bm{flex:1;overflow:auto;padding:16px;max-width:1000px;width:100%;margin:0 auto}
+#bld input,#bld textarea,#bld select{background:#0f1a30;color:#e5edff;border:1px solid #2a3a63;border-radius:10px;padding:8px 10px;width:100%;box-sizing:border-box;font:inherit}
+#bld .br{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin:0 0 8px;align-items:center}
+#bld small{opacity:.7}
+#bld code{background:#16213b;padding:1px 6px;border-radius:6px}
+.bpick{outline:3px solid #f59e0b!important;outline-offset:-3px;cursor:crosshair!important}
+#bpop{position:fixed;z-index:95;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,92vw);background:#0b1220;color:#e5edff;border:1px solid #2a3a63;border-radius:16px;padding:16px;max-height:80vh;overflow:auto;box-shadow:0 20px 60px #000a}
+#bpop.hide{display:none}
+#bpop input{width:100%;box-sizing:border-box;margin:4px 0;background:#0f1a30;color:#e5edff;border:1px solid #2a3a63;border-radius:10px;padding:8px}
+/* restart screen */
+#rst{position:fixed;inset:0;z-index:99;background:rgba(8,12,24,.94);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}
+#rst.hide{display:none}#rst .rbox{max-width:520px}#rst h2{font-size:2rem;margin:0 0 10px}#rst .big{font-size:4rem;font-weight:800}
+/* spectate */
+#specv{position:relative;overflow:hidden;border-radius:14px;border:1px solid var(--line,#dbe3f3);background:#e2e8f0;width:100%}
+#specv iframe{border:0;transform-origin:0 0;position:absolute;left:0;top:0;pointer-events:none;background:#fff}
+#specv .scur{position:absolute;width:18px;height:18px;border-radius:50%;background:#ef4444;border:3px solid #fff;box-shadow:0 0 0 2px #ef4444;pointer-events:none;transform:translate(-50%,-50%);z-index:3}
+#specv .tcur{background:#2563eb;box-shadow:0 0 0 2px #2563eb}
+#specv .sblur{position:absolute;inset:0;z-index:5;backdrop-filter:blur(14px);background:rgba(15,23,42,.55);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+#specv .sblur.hide{display:none}
+#specwatch{position:fixed;right:14px;bottom:14px;z-index:70;background:#1e3a8a;color:#fff;padding:8px 14px;border-radius:999px;font-weight:700;box-shadow:0 8px 24px #0006}
+#specwatch.hide{display:none}
+#tcursor{position:fixed;z-index:9999;width:26px;height:26px;border-radius:50% 50% 50% 0;background:#2563eb;border:3px solid #fff;pointer-events:none;transform:translate(-4px,-4px) rotate(-45deg);box-shadow:0 4px 14px #0008}
+#tcursor.hide{display:none}
+/* troll effects */
+body.fx-flip{transform:rotate(180deg)}body.fx-mirror{transform:scaleX(-1)}
+body.fx-disco{animation:fxdisco 1s linear infinite}@keyframes fxdisco{to{filter:hue-rotate(360deg)}}
+body.fx-shake{animation:fxshake .12s infinite}@keyframes fxshake{25%{transform:translate(6px,-5px)}50%{transform:translate(-6px,5px)}75%{transform:translate(5px,6px)}}
+body.fx-big{zoom:1.4}body.fx-tiny{zoom:.6}body.fx-blur{filter:blur(3px)}
+body.fx-comic *{font-family:'Comic Sans MS','Comic Neue',cursive!important}
+body.fx-invert{filter:invert(1)}
+#fxscream{position:fixed;inset:0;z-index:9998;background:#dc2626;color:#fff;display:flex;align-items:center;justify-content:center;font-size:min(18vw,9rem);font-weight:900;text-align:center;animation:fxshake .06s infinite;pointer-events:none;padding:20px}
+.fxrain{position:fixed;top:-60px;z-index:9997;font-size:2.2rem;pointer-events:none;animation:fxfall linear forwards}
+@keyframes fxfall{to{transform:translateY(115vh) rotate(360deg)}}
+.v15bug{border-left:4px solid #dc2626}
 
 </style>
 </head>
@@ -3348,8 +3416,8 @@ function setHD(x){try{localStorage.setItem(hdKey(),JSON.stringify(x.slice(-300))
 function addLocalNote(html,ico){if(!ME)return;const x=getLH();x.unshift({id:'l'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),msg:html.replace(/<[^>]*>/g,''),ts:Date.now(),ico:ico||'🔔',from:'System',local:true});setLH(x)}
 
 /* ===== class data: shared when available, otherwise this device ===== */
-const DEF=()=>({cls:{xp:0,hue:221,coinMult:1},students:{},notes:{},requests:{},bans:{},profiles:{},wallets:{},music:{},assignments:{},comments:{},friends:{},events:{},locks:{},kicks:{},sessions:{},presentations:{},subs:{},games:{},gpl:{},ctrl:{},chat:{},joined:{},stats:{},secrets:{},devs:{},teachers:{},olock:{},party:{},spam:{},subm:{},devreq:{},visit:{},ipban:{},aiw:{},aihist:{},orders:{},agenda:{},agpres:{},chatgroups:{},otp:{},cevents:{}});
-const KINDS=['students','notes','requests','bans','profiles','wallets','music','assignments','comments','friends','events','locks','kicks','sessions','presentations','subs','games','gpl','ctrl','chat','joined','stats','secrets','teachers','olock','party','spam','subm','devreq','visit','ipban','aiw','aihist','orders','agenda','agpres','chatgroups','otp','cevents'];
+const DEF=()=>({cls:{xp:0,hue:221,coinMult:1},students:{},notes:{},requests:{},bans:{},profiles:{},wallets:{},music:{},assignments:{},comments:{},friends:{},events:{},locks:{},kicks:{},sessions:{},presentations:{},subs:{},games:{},gpl:{},ctrl:{},chat:{},joined:{},stats:{},secrets:{},devs:{},teachers:{},olock:{},party:{},spam:{},subm:{},devreq:{},visit:{},ipban:{},aiw:{},aihist:{},orders:{},agenda:{},agpres:{},chatgroups:{},otp:{},cevents:{},acl:{},bugs:{},spec:{}});
+const KINDS=['students','notes','requests','bans','profiles','wallets','music','assignments','comments','friends','events','locks','kicks','sessions','presentations','subs','games','gpl','ctrl','chat','joined','stats','secrets','teachers','olock','party','spam','subm','devreq','visit','ipban','aiw','aihist','orders','agenda','agpres','chatgroups','otp','cevents','acl','bugs','spec'];
 let C=DEF(),DB=null,WRITE=true,lastXp=null,gotCls=true,loaded=true;
 const LK='mrv_local';
 function loadLocal(){try{const j=JSON.parse(localStorage.getItem(LK)||'null');if(j){C=Object.assign(DEF(),j);C.cls=Object.assign({xp:0,hue:221,coinMult:1},C.cls)}}catch(e){}}
@@ -3796,7 +3864,7 @@ function lesson(k,sub){
   $('rprev').disabled=false;
   if(end){
     $('rtitle').textContent='Review complete! 🎉';$('rsub').innerHTML='';
-    $('rbody').innerHTML='<p class="para">You read all 6 lessons of Unit 3: Ecology. Ready to test yourself?</p>';$('rnext').textContent='Practice now →';return;
+    $('rbody').innerHTML='<p class="para">You read all '+LES.length+' lessons of '+(typeof UNAME==='function'?UNAME():'this unit')+'. Ready to test yourself?</p>';$('rnext').textContent='Practice now →';return;
   }
   const L=LES[k];$('rtitle').textContent=L[0];
   const subs=SUBS.filter(s=>s[0]!=='check'||S.follow);
@@ -4677,7 +4745,8 @@ $('psearch').addEventListener('input',renderPeriods);
 const EVD=[
  {id:'quiz-u2',date:'2026-10-7',title:'Science Quiz: Unit 2',desc:'The Scientific Method quiz.',type:'quiz'},
  {id:'pbj',date:'',title:'Peanut & Jelly Sandwich Day',desc:"Create a peanut & jelly sandwich at home and bring it to school to Mr V's science lab.",type:'fun'},
- {id:'exam-nov6',date:'2026-11-6',title:'Science Test / Exam',desc:'Test and exam day. Study hard!',type:'exam'},
+ {id:'exam-nov6',date:'2026-11-6',title:'Science Test / Exam: PASSED',desc:'Test passed. Great job, everyone!',type:'exam'},
+ {id:'quiz-nov18',date:'2026-11-18',title:'Science Quiz',desc:'Quiz on Wednesday, November 18. Study hard!',type:'quiz'},
  {id:'last-day',date:'2027-6-26',title:'Last day of school',desc:'Have a great summer!',type:'school'}
 ];
 const nd=s=>{if(!s)return '';const p=String(s).split('-').map(Number);return p.length<3||p.some(isNaN)?'':p[0]+'-'+p[1]+'-'+p[2]};
@@ -7750,7 +7819,7 @@ let FBLIVE=false;
   const cache=()=>{clearTimeout(cacheT);cacheT=setTimeout(()=>{try{const raw=JSON.stringify(C);localStorage.setItem(LK,raw);lastRaw=raw}catch(e){}},3000)};
   const sched=()=>{
     clearTimeout(rt);
-    const only=[...dirty].every(k=>k==='sessions'||k==='gpl');
+    const only=[...dirty].every(k=>k==='sessions'||k==='gpl'||k==='spec');
     rt=setTimeout(()=>{dirty.clear();try{render()}catch(e){console.error(e)}},only?1500:60);
   };
   function setAt(segs,data,merge){
@@ -7882,7 +7951,7 @@ const teacherPer=id=>(TEACHERS[id]&&TEACHERS[id].per)||[];
 const perText=a=>{a=(a||[]).slice().sort((x,y)=>x-y);if(!a.length)return 'No periods';if(a.length>=PER_OPEN.length&&PER_OPEN.every(p=>a.includes(p)))return 'All periods (3, 4, 6, 8)';return (a.length>1?'Periods ':'Period ')+a.join(', ')};
 
 /* ===== v10 · locked secrets (AES-GCM, key made from a password) ===== */
-const OWNER_BLOB='6EcDHwxSipkw6GfnPC9EhQ==.hN1xZJWW7OO4YozK.+/aghqCNRPn0WQHVN/lbZNd55YeJJSBbcXsEctpYO69yxmJoTPUmwJScCgKWvqxYzoPESha4mqZptuBhqyJ4q53lNmD5LQwhcIZs',TEACH_BLOB='WFyQOfyEJFBQngea7RnABg==.SXA1yniUlFbPfmFo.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';
+const OWNER_BLOB='zIjMIYiESJA5K/70BOxCSA==.SjEfBoOfn1qLqZ8c.Z1NsNEtdHLdrYVXFrYqja0uRxpW2EC44bWJo8FlFyxl8As2ziGkcCyE3vyLFOB8vk3123CQnmDbfBuY9rG4UjnMGR0Tws4H6d52N',TEACH_BLOB='/POT+po3Ai55cIp0g/NEhA==.Dzyr4Xom/22R/j+X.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';
 const b64e=u=>{let s='';u.forEach(c=>{s+=String.fromCharCode(c)});return btoa(s)};
 const b64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function kdf(pw,salt){
@@ -14097,6 +14166,645 @@ function wfAsk(q){q=q.trim();if(!q)return;wfSay(q,1);const l=q.toLowerCase();let
 wfq('wcgo').onclick=()=>{const i=wfq('wcin');wfAsk(i.value);i.value=''};wfq('wcin').onkeydown=e=>{if(e.key==='Enter')wfq('wcgo').click()};
 wfSay("Hi! I'm V Helper for Wolf's. Ask me to split roles, add items, or start the timer.");
 wfq('wfnames').value=WF.names||'';wfq('wfcnt').textContent=wfNames().length+' players';wfRoles();wfItems();wfShow();
+
+/* ===== 15.0V · tabs, Photosynthesis, Free Study, Bugs, sounds ===== */
+Object.assign(TABICON,{photo:'leaf',freestudy:'cap',bugs:'alert',anticheat:'shield',spectate:'eye',troll:'megaphone'});
+Object.assign(TABNAME,{photo:'Photosynthesis',freestudy:'Free Study',bugs:'Bugs',anticheat:'Anti-Cheat',spectate:'Spectate',troll:'Trolling'});
+const V15GONE=['agenda','events','wolfs'];
+const _v15Tabs=tabsDef;
+tabsDef=function(){
+  let t=_v15Tabs().filter(x=>!V15GONE.includes(x));
+  if(ME&&ME.role==='owner'){const rest=t.filter(x=>x!=='owner'&&x!=='|'&&!['tools','spectate','anticheat','troll','bugs'].includes(x));return ['owner','tools','spectate','anticheat','troll','bugs','|',...rest]}
+  if(restr&&restr())return t;
+  if(!ME){return ['home','study','freestudy','photo','dates','join','bugs'].filter(x=>x!=='photo')}
+  const ins=(after,...ids)=>{const i=t.indexOf(after);if(i>=0)t.splice(i+1,0,...ids.filter(x=>!t.includes(x)))};
+  ins('study','freestudy','photo');
+  if(isT())ins('tools','spectate','anticheat');
+  const n=t.indexOf('notifs');if(n>=0&&!t.includes('bugs'))t.splice(n,0,'bugs');
+  return t.filter((x,i)=>!(x==='|'&&(t[i-1]==='|'||i===0)));
+};
+const _v15Allowed=allowed;
+allowed=function(id){
+  if(V15GONE.includes(id))return false;
+  if(id==='freestudy')return !(restr&&restr());
+  if(id==='bugs')return !(restr&&restr());
+  if(id==='photo')return !!ME&&!(restr&&restr())&&(ME.role==='owner'||!tabLocked(id));
+  if(id==='tools'||id==='spectate'||id==='anticheat')return isT();
+  if(id==='troll')return !!ME&&ME.role==='owner';
+  if(ME&&ME.role==='owner'&&id==='sub')return true;
+  return _v15Allowed(id);
+};
+const _v15Lock=lockText;
+lockText=function(id){_v15Lock(id);if(id==='troll'||id==='spectate'||id==='anticheat'){$('lktitle').textContent=id==='troll'?'Owner only':'Teachers only';$('lktext').textContent='This tab is only for '+(id==='troll'?'the owner':'teachers')+'.'}};
+function v15Panel(id,html,after){
+  if($(id))return $(id);
+  const p=document.createElement('div');p.className='panel';p.id=id;p.innerHTML='<div class="wrap" style="max-width:1000px">'+html+'</div>';
+  const a=$(after||'study')||document.body.lastElementChild;a.after(p);return p;
+}
+/* drop the home cards and links of the removed tabs */
+function v15Clean(){document.querySelectorAll('[data-go="agenda"],[data-go="events"],[data-go="wolfs"]').forEach(e=>{if(e.closest('.tab'))return;const c=e.closest('.card')||e;c.remove()})}
+v15Clean();
+/* ---------- Photosynthesis (Unit 4) ---------- */
+v15Panel('photo','<div class="pagehead"><h2>Unit 4: Photosynthesis</h2><p class="lead">Watch the video, then ask your teacher about the next quiz.</p></div><div class="v15c"><div class="v15vid"><iframe width="560" height="315" src="https://www.youtube.com/embed/tQzUu-Gxc-k?si=xDqF2UzqLU83-1J-" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div>','study');
+/* ---------- Ecology limited notice ---------- */
+(function(){const w=document.querySelector('#study .wrap'),h=w&&w.querySelector('.phrow');if(!h||$('ecow'))return;
+  h.insertAdjacentHTML('afterend','<div class="v15warn" id="ecow">Heads up: Unit 3 Ecology will not be studyable soon. You can still study it and earn V Coins for now.</div>')})();
+/* ---------- Free Study ---------- */
+v15Panel('freestudy','<div class="pagehead"><h2>Free Study</h2><p class="lead">Study as long as you want. No log in needed.</p></div><div class="v15warn">You do not earn V Coins, XP or any currency here. This is just for studying freely.</div><div class="v15c v15fs"><div class="v15r"><select class="field" id="fssec" style="max-width:300px"></select><div class="seg" id="fsmode"><button data-m="read" class="on">Read</button><button data-m="cards">Flashcards</button><button data-m="quiz">Quiz</button></div><select class="field" id="fslvl" style="max-width:130px"><option value="easy">Easy</option><option value="mid">Mid</option><option value="hard">Hard</option></select></div><div id="fsbody"></div></div>','study');
+const FS={m:'read',i:0,qs:[],qi:0,sc:0,ci:0,fl:false};
+(function(){const s=$('fssec');if(!s)return;s.innerHTML=LES.map((l,i)=>'<option value="'+i+'">'+(i+1)+'. '+esc(l[0])+'</option>').join('')+'<option value="all">All sections (quiz mix)</option>'})();
+function fsPaint(){
+  const b=$('fsbody');if(!b)return;const v=$('fssec').value,all=v==='all',L=all?null:LES[+v];
+  $('fslvl').style.display=FS.m==='quiz'?'':'none';
+  document.querySelectorAll('#fsmode button').forEach(x=>x.classList.toggle('on',x.dataset.m===FS.m));
+  if(FS.m==='read'){
+    if(all){b.innerHTML='<p class="note">Pick a section to read.</p>';return}
+    b.innerHTML='<h3>'+esc(L[0])+'</h3><p class="lead">'+L[1]+'</p>'+L[2].map(p=>'<p class="lesson">'+p+'</p>').join('')+'<h4>Key words</h4>'+L[3].map(x=>'<p class="lesson"><b>'+esc(x[0])+':</b> '+esc(x[1])+'</p>').join('')+'<h4>Example</h4><p class="lesson">'+L[4]+'</p><h4>Summary</h4><p class="lesson">'+L[5]+'</p>';
+  }else if(FS.m==='cards'){
+    const cs=all?LES.flatMap(l=>l[3]):L[3];if(!cs.length){b.innerHTML='<p class="note">No cards.</p>';return}
+    FS.ci=Math.min(FS.ci,cs.length-1);const c=cs[FS.ci];
+    b.innerHTML='<div class="v15card'+(FS.fl?' flip':'')+'" id="fscard"><div>'+esc(FS.fl?c[1]:c[0])+'</div></div><div class="v15r"><button class="btn light" id="fsprev">Back</button><span class="note">'+(FS.ci+1)+' / '+cs.length+' · tap the card to flip</span><button class="btn primary" id="fsnext">Next</button><button class="btn light" id="fsshuf">Shuffle</button></div>';
+  }else{
+    if(!FS.qs.length){b.innerHTML='<button class="btn primary" id="fsstart">Start quiz</button><p class="note">Questions use the same bank as Practice. Nothing is saved and nothing is earned.</p>';return}
+    if(FS.qi>=FS.qs.length){b.innerHTML='<h3>You got '+FS.sc+' of '+FS.qs.length+'</h3><button class="btn primary" id="fsstart">Try again</button>';return}
+    const q=FS.qs[FS.qi];b.innerHTML='<p class="q" style="font-weight:700">'+(FS.qi+1)+'. '+esc(q[0])+'</p><div class="opts" id="fsopts"></div><p class="note" id="fsfb"></p>';
+    shuf(q.slice(1)).forEach(t=>{const o=document.createElement('button');o.className='opt';o.textContent=t;o.dataset.fs=1;
+      o.onclick=()=>{const ok=t===q[1];[...$('fsopts').children].forEach(x=>{x.disabled=true;if(x.textContent===q[1])x.classList.add('right')});if(!ok)o.classList.add('wrong');if(ok)FS.sc++;$('fsfb').innerHTML=(ok?'Correct!':'Not quite.')+' <button class="btn primary sm" id="fsnq">'+(FS.qi+1>=FS.qs.length?'Finish':'Next')+'</button>'};$('fsopts').appendChild(o)});
+  }
+}
+document.addEventListener('click',e=>{
+  const t=e.target;if(!t.closest('#freestudy'))return;
+  const m=t.closest('#fsmode button');if(m){FS.m=m.dataset.m;FS.qs=[];FS.fl=false;fsPaint();return}
+  if(t.closest('#fscard')){FS.fl=!FS.fl;fsPaint();return}
+  const cs=()=>{const v=$('fssec').value;return v==='all'?LES.flatMap(l=>l[3]):LES[+v][3]};
+  if(t.closest('#fsnext')){FS.ci=(FS.ci+1)%cs().length;FS.fl=false;fsPaint()}
+  if(t.closest('#fsprev')){FS.ci=(FS.ci-1+cs().length)%cs().length;FS.fl=false;fsPaint()}
+  if(t.closest('#fsshuf')){FS.ci=Math.floor(Math.random()*cs().length);FS.fl=false;fsPaint()}
+  if(t.closest('#fsstart')){const v=$('fssec').value,l=$('fslvl').value;let p=v==='all'?D.flatMap(s=>s[l]):D[+v][l];FS.qs=shuf(p).slice(0,10);FS.qi=0;FS.sc=0;fsPaint()}
+  if(t.closest('#fsnq')){FS.qi++;fsPaint()}
+});
+document.addEventListener('change',e=>{if(e.target.id==='fssec'||e.target.id==='fslvl'){FS.qs=[];FS.ci=0;FS.fl=false;fsPaint()}});
+fsPaint();
+/* ---------- Bugs ---------- */
+const V15ERR=[];
+addEventListener('error',e=>{V15ERR.push((e.message||'error')+' @'+(e.filename||'').split('/').pop()+':'+(e.lineno||''));if(V15ERR.length>8)V15ERR.shift()});
+addEventListener('unhandledrejection',e=>{V15ERR.push('promise: '+String(e.reason&&e.reason.message||e.reason).slice(0,160));if(V15ERR.length>8)V15ERR.shift()});
+v15Panel('bugs','<div class="pagehead"><h2>Bugs</h2><p class="lead">Found a bug, an error or something wrong on the website? Write it down here. The owner sees it with full info.</p></div><div id="bugbody"></div>','study');
+const BUGFORM='<div class="v15c"><h3>Report a problem</h3><label class="lab" for="bgt">Short title</label><input class="field" id="bgt" maxlength="120" placeholder="Example: Timer will not start"><label class="lab" for="bgw" style="margin-top:10px">What went wrong?</label><textarea class="field" id="bgw" rows="4" maxlength="2000" placeholder="Tell us what you saw and what you expected."></textarea><div class="v15g" style="margin-top:10px"><div><label class="lab" for="bgp">Where?</label><select class="field" id="bgp"></select></div><div><label class="lab" for="bgs">How bad?</label><select class="field" id="bgs"><option value="low">Small</option><option value="mid">Annoying</option><option value="high">Broken</option></select></div></div><label class="lab" for="bgx" style="margin-top:10px">Steps to see it (optional)</label><textarea class="field" id="bgx" rows="2" maxlength="1000"></textarea><p class="note">We also send your tab, device and the last errors the page saw so it is easy to fix.</p><div class="v15r"><button class="btn primary" id="bgsend">Send bug</button><span class="note" id="bgerr"></span></div></div>';
+function bugPaint(){
+  const b=$('bugbody');if(!b)return;const own=ME&&ME.role==='owner';
+  const all=Object.values(C.bugs||{}).filter(x=>x&&x.id).sort((x,y)=>y.ts-x.ts);
+  const mine=all.filter(x=>own||(ME&&x.uid===ME.id)||(!ME&&x.uid==='guest'&&x.did===(localStorage.getItem('mrv_did')||'')));
+  const card=x=>'<div class="v15c v15bug"><h3>'+esc(x.title)+' <span class="v15tag '+(x.status==='fixed'?'grn':x.sev==='high'?'red':'amb')+'">'+(x.status==='fixed'?'Fixed':x.sev==='high'?'Broken':x.sev==='mid'?'Annoying':'Small')+'</span></h3>'+
+    '<p style="white-space:pre-wrap;margin:0 0 8px">'+esc(x.what)+'</p>'+(x.steps?'<p class="note" style="white-space:pre-wrap"><b>Steps:</b> '+esc(x.steps)+'</p>':'')+
+    '<p class="note"><b>By:</b> '+esc(x.name||'Guest')+' ('+esc(x.role||'guest')+') · <b>Where:</b> '+esc(x.where||'')+' · <b>Tab open:</b> '+esc(x.tab||'')+' · '+new Date(x.ts).toLocaleString()+'</p>'+
+    (own?'<p class="note"><b>Device:</b> '+esc(x.ua||'')+' · '+esc(x.screen||'')+' · <b>Version:</b> '+esc(x.ver||'')+'</p>'+(x.errs&&x.errs.length?'<p class="note"><b>Errors seen:</b><br>'+x.errs.map(esc).join('<br>')+'</p>':'<p class="note">No script errors seen.</p>')+'<div class="v15r"><button class="btn light sm" data-bugfix="'+esc(x.id)+'">'+(x.status==='fixed'?'Reopen':'Mark fixed')+'</button><button class="btn red sm" data-bugdel="'+esc(x.id)+'">Delete</button></div>':'')+'</div>';
+  const h=(own?'<div class="v15c"><b>'+all.length+' report'+(all.length===1?'':'s')+'</b> · '+all.filter(x=>x.status!=='fixed').length+' open</div>':BUGFORM)+(mine.length?'<h3 style="margin:16px 0 8px">'+(own?'All reports':'Your reports')+'</h3>'+mine.map(card).join(''):(own?'<p class="note">No bugs reported yet.</p>':''));
+  if(b.dataset.h!==h&&!(b.contains(document.activeElement)&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))){b.dataset.h=h;b.innerHTML=h;const p=$('bgp');if(p){p.innerHTML=Object.keys(TABNAME).map(k=>'<option value="'+esc(TABNAME[k])+'">'+esc(TABNAME[k])+'</option>').join('')+'<option>Somewhere else</option>';p.value=TABNAME[prevTab15]||'Somewhere else'}}
+}
+let prevTab15='home';
+document.addEventListener('click',async e=>{
+  if(e.target.closest('#bgsend')){
+    const t=$('bgt').value.trim(),w=$('bgw').value.trim(),er=$('bgerr');
+    if(t.length<3||w.length<5){er.textContent='Please write a title and what happened.';er.style.color='#dc2626';return}
+    let did='';try{did=localStorage.getItem('mrv_did')||('d'+Math.random().toString(36).slice(2,10));localStorage.setItem('mrv_did',did)}catch(x){}
+    const id='b'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+    const ok=await put('bugs',id,{id,uid:ME?ME.id:'guest',did,name:ME?ME.name:'Guest',role:ME?ME.role:'guest',title:t,what:w,steps:$('bgx').value.trim(),where:$('bgp').value,sev:$('bgs').value,tab:prevTab15,ua:navigator.userAgent.slice(0,160),screen:innerWidth+'x'+innerHeight,ver:'15.0V',errs:V15ERR.slice(),status:'open',ts:Date.now()});
+    if(ok){sfx('success');pushToast('Bug sent. Thank you!','🐞',3000);$('bugbody').dataset.h='';bugPaint()}else{er.textContent='Could not send. Try again.';er.style.color='#dc2626'}
+  }
+  const f=e.target.closest('[data-bugfix]');if(f){const x=(C.bugs||{})[f.dataset.bugfix];if(x){await put('bugs',x.id,Object.assign({},x,{status:x.status==='fixed'?'open':'fixed'}));bugPaint()}}
+  const d=e.target.closest('[data-bugdel]');if(d)askConfirm('Delete this bug report?','It will be removed for good.',async()=>{await del('bugs',d.dataset.bugdel);bugPaint()});
+});
+const _v15Render=render;
+render=function(){_v15Render.apply(this,arguments);try{if(curTab==='bugs')bugPaint();if(curTab!=='bugs'&&curTab!=='lock')prevTab15=curTab}catch(e){}};
+/* ---------- tickets: say what one ticket is worth ---------- */
+setInterval(()=>{const c=$('tkchip');if(c&&c.title!=='1 V Ticket = 30 seconds of any free game')c.title='1 V Ticket = 30 seconds of any free game'},2000);
+/* ---------- sounds: unlock the audio engine on the first tap, then play more effects ---------- */
+function acUnlock(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running'&&AC.resume)AC.resume().catch(()=>{})}catch(e){}}
+['pointerdown','keydown','touchstart','click'].forEach(ev=>addEventListener(ev,acUnlock,{capture:true,passive:true}));
+const _sfx15=sfx;
+sfx=function(n,a){
+  if(!SET.sound)return;
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}
+  if(AC.state!=='running'){try{AC.resume().then(()=>_sfx15(n,a)).catch(()=>{})}catch(e){}return}
+  return _sfx15(n,a);
+};
+Object.assign(SFX2,{
+  horn:o=>{[0,.02].forEach(d=>{o.tone(466,d,.7,.9,'sawtooth');o.tone(622,d,.7,.7,'sawtooth')})},
+  boing:o=>{o.tone(180,0,.5,1,'sine',700);o.tone(700,.25,.3,.6,'sine',300)},
+  laser:o=>{o.tone(2400,0,.25,.8,'sawtooth',200);o.puff(0,.2,.3,3000,500)},
+  siren:o=>{for(let i=0;i<4;i++){o.tone(600,i*.4,.4,.7,'square',1000);o.tone(1000,i*.4+.2,.2,.0001,'sine')}},
+  quack:o=>{o.tone(420,0,.12,.9,'sawtooth',300);o.tone(380,.16,.14,.9,'sawtooth',260);o.puff(0,.1,.2,1200)},
+  trombone:o=>{[311,294,277].forEach((f,i)=>o.tone(f,i*.35,.35,.9,'sawtooth'));o.tone(262,1.05,.9,.9,'sawtooth',230)},
+  scream:o=>{o.tone(900,0,1.1,1,'sawtooth',1800);o.tone(1350,0,1.1,.8,'square',2700);o.tone(60,0,1.1,.9,'sawtooth');o.puff(0,1,.6,2500,5000,.6)},
+  meow:o=>{o.tone(500,0,.5,.9,'triangle',900);o.tone(900,.35,.4,.8,'triangle',420)},
+  pop:o=>{o.puff(0,.05,.9,900,200);o.tone(500,0,.06,.8,'sine',150)},
+  bubble:o=>{o.tone(300,0,.15,.8,'sine',900);o.tone(450,.12,.12,.6,'sine',1000)},
+  alarm:o=>{for(let i=0;i<6;i++)o.tone(i%2?880:660,i*.15,.14,.9,'square')},
+  tada:o=>{o.bell(523,0,.2,.9);o.bell(659,.12,.2,.9);o.bell(784,.24,.2,.9);o.bell(1047,.4,1,1)},
+  buzz:o=>{o.tone(110,0,.4,1,'sawtooth');o.tone(113,0,.4,1,'sawtooth')},
+  drumroll:o=>{for(let i=0;i<14;i++)o.puff(i*.07,.06,.5,1800,1200,.8)},
+  fart:o=>{o.tone(90,0,.5,1,'sawtooth',45);o.puff(0,.5,.3,300,120,.5)},
+  evil:o=>{[0,.3,.6,.9].forEach(d=>o.tone(160-d*20,d,.25,.9,'sawtooth',110))},
+  ding:o=>{o.bell(1760,0,.8,.9)},
+  doorbell:o=>{o.bell(659,0,.5,.9);o.bell(523,.4,.9,.9)},
+  glitch:o=>{for(let i=0;i<8;i++)o.tone(200+Math.random()*2000,i*.05,.05,.7,'square')},
+  whistle:o=>{o.tone(1800,0,.5,.8,'sine',2600);o.tone(2600,.5,.3,.8,'sine',1800)}
+});
+const V15SND=['horn','boing','laser','siren','quack','trombone','scream','meow','pop','bubble','alarm','tada','buzz','drumroll','fart','evil','ding','doorbell','glitch','whistle'];
+
+/* ===== 15.0V · owner: Teacher Tools fix, big site-off prompt, danger zone (restart data, build/config) ===== */
+(function(){const o=$('otools');if(o)o.onclick=()=>go('tools')})();
+/* big prompt for the "website disabled" screen */
+function v15BigOff(){
+  const t=$('offtitle'),r=$('offreason');
+  if(t&&t.maxLength<400)t.maxLength=400;
+  if(r&&r.tagName==='INPUT'){const a=document.createElement('textarea');a.className='field';a.id='offreason';a.rows=6;a.maxLength=8000;a.placeholder='Why is it off? Write as much as you want.';a.autocomplete='off';a.style.resize='vertical';r.replaceWith(a);ownSig.off=''}
+  const rr=$('offr');if(rr&&!rr.dataset.big){rr.dataset.big=1;rr.style.cssText+=';white-space:pre-wrap;max-height:55vh;overflow:auto;text-align:left'}
+}
+/* danger boxes in the owner tab */
+function v15Danger(){
+  const p=$('opanel');if(!p||$('v15dz'))return;
+  const z=p.querySelector('.box.danger');
+  const h=document.createElement('div');h.id='v15dz';
+  h.innerHTML='<div class="box danger"><h3 style="margin:0 0 6px">'+ic('refresh')+' Update or restart data</h3><p class="note" style="margin:0 0 14px">Everything is saved first. Then this tab says it is closing in 10 seconds (or press Close tab now). You can open the website again after 30 seconds.</p><button class="btn red" id="orestart">Update or restart data</button></div>'+
+   '<div class="box danger"><h3 style="margin:0 0 6px">'+ic('wrench')+' Build / config website</h3><p class="note" style="margin:0 0 14px">Like dev tools, but you can edit text on every tab, hide or deactivate tabs and elements, rename tabs and run your own functions. Choose if a change is for everyone (server side) or only this browser (client side).</p><button class="btn red" id="obuild">Open build screen</button></div>';
+  if(z)z.before(h);else p.appendChild(h);
+}
+const _v15R2=render;
+render=function(){_v15R2.apply(this,arguments);try{v15BigOff();v15Danger()}catch(e){}};
+v15Danger();v15BigOff();
+/* ---------- update / restart data ---------- */
+document.body.insertAdjacentHTML('beforeend','<div id="rst" class="hide" role="alertdialog"><div class="rbox"><h2 id="rsth"></h2><div class="big" id="rstn"></div><p id="rstp"></p><div class="v15r" style="justify-content:center"><button class="btn red" id="rstnow">Close tab now</button><button class="btn light hide" id="rstopen" disabled>Open website</button></div></div></div>');
+let rstIv=null;
+function rstWait(until){
+  const el=$('rst');el.classList.remove('hide');document.body.classList.add('noscroll');$('rstnow').classList.add('hide');$('rstopen').classList.remove('hide');
+  const tick=()=>{const s=Math.max(0,Math.ceil((until-Date.now())/1000));$('rsth').textContent='Restarting data';$('rstn').textContent=s>0?s+'s':'Ready';$('rstp').textContent=s>0?'You can open the website again after '+s+' seconds.':'You can open the website now.';$('rstopen').disabled=s>0;if(s<=0){clearInterval(rstIv);try{localStorage.removeItem('mrv_rst_until')}catch(e){}}};
+  clearInterval(rstIv);rstIv=setInterval(tick,500);tick();
+}
+$('rstopen').onclick=()=>{try{localStorage.removeItem('mrv_rst_until')}catch(e){}location.reload()};
+function rstCloseNow(){
+  const until=Date.now()+30000;try{localStorage.setItem('mrv_rst_until',String(until))}catch(e){}
+  clearInterval(rstIv);window.close();setTimeout(()=>rstWait(until),300);
+}
+$('rstnow').onclick=rstCloseNow;
+async function rstRun(){
+  const ok=await put('cls','state',Object.assign({},C.cls,{lastRestart:Date.now()}));
+  if(!ok){pushToast('Could not save everything, so nothing was restarted.','⚠️',4000);return}
+  const el=$('rst');el.classList.remove('hide');document.body.classList.add('noscroll');$('rstnow').classList.remove('hide');$('rstopen').classList.add('hide');
+  let s=10;const tick=()=>{$('rsth').textContent='Everything is saved';$('rstn').textContent=s;$('rstp').textContent='Closing tab in '+s+' seconds. You can open it after 30 seconds.';};
+  tick();clearInterval(rstIv);rstIv=setInterval(()=>{s--;if(s<=0){clearInterval(rstIv);rstCloseNow()}else tick()},1000);sfx('warn');
+}
+document.addEventListener('click',e=>{if(e.target.closest('#orestart')&&ME&&ME.role==='owner')askConfirm('Update or restart data?','Everything is saved first, then this tab closes. You can open the website again after 30 seconds. Continue?',rstRun,{yesLabel:'Yes, restart'})});
+try{const u=+localStorage.getItem('mrv_rst_until')||0;if(u>Date.now())rstWait(u);else localStorage.removeItem('mrv_rst_until')}catch(e){}
+
+/* ---------- build / config ---------- */
+const BK='mrv_build_local',BJ='mrv_build_js',BJR='mrv_build_jsrun';
+const BNAME0=Object.assign({},TABNAME);
+const bhx=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return 'k'+(h>>>0).toString(36)};
+const bLoc=()=>{try{return JSON.parse(localStorage.getItem(BK)||'{}')}catch(e){return{}}};
+const bSrv=()=>(C.cls&&C.cls.build)||{};
+function bRules(){const s=bSrv(),l=bLoc(),m=k=>Object.assign({},s[k]||{},l[k]||{});return {txt:m('txt'),hide:m('hide'),tabs:m('tabs'),ren:m('ren'),title:l.title||s.title||''}}
+async function bSave(scope,fn){
+  if(scope==='loc'){const l=bLoc();fn(l);try{localStorage.setItem(BK,JSON.stringify(l))}catch(e){}}
+  else{const b=JSON.parse(JSON.stringify(bSrv()));fn(b);const ok=await put('cls','state',Object.assign({},C.cls,{build:b}));if(!ok){pushToast('Could not save that.','⚠️',3000);return false}}
+  bApply(true);bPaint();return true;
+}
+const BSKIP=['SCRIPT','STYLE','TEXTAREA','INPUT','SELECT','OPTION','CODE'];
+function bWalk(fn){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||BSKIP.includes(p.tagName)||p.closest('#bld,#bpop,#cfm,#rst'))return NodeFilter.FILTER_REJECT;return n.nodeValue.trim().length>1?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});const a=[];let n;while(n=w.nextNode())a.push(n);a.forEach(fn)}
+let bLast={},bObs=null,bTO=0;
+function bApply(force){
+  const R=bRules(),map={};Object.values(R.txt).forEach(r=>{if(r&&r.o)map[r.o.trim()]=r.n});
+  const rev={};Object.keys(bLast).forEach(o=>{if(map[o]!==bLast[o])rev[bLast[o]]=o});
+  if(bObs)bObs.disconnect();
+  if(Object.keys(map).length||Object.keys(rev).length)bWalk(n=>{const v=n.nodeValue,t=v.trim();let x=t;if(rev[x]!=null)x=rev[x];if(map[x]!=null)x=map[x];if(x!==t)n.nodeValue=v.replace(t,x)});
+  bLast=map;
+  let st=$('bldcss');if(!st){st=document.createElement('style');st.id='bldcss';document.head.appendChild(st)}
+  st.textContent=Object.values(R.hide).map(h=>{try{document.querySelector(h.sel);return h.sel+'{display:none!important}'}catch(e){return''}}).join('\n');
+  let tc=false;Object.keys(BNAME0).forEach(k=>{const n=R.ren[k]||BNAME0[k];if(TABNAME[k]!==n){TABNAME[k]=n;tc=true}});
+  if(tc||force){tabSig='';try{paintTabs()}catch(e){}}
+  if(R.title&&document.title!==R.title)document.title=R.title;
+  if(bObs)bObs.observe(document.body,{childList:true,subtree:true,characterData:true});
+}
+bObs=new MutationObserver(()=>{if(!Object.keys(bLast).length)return;clearTimeout(bTO);bTO=setTimeout(()=>bApply(false),350)});
+bObs.observe(document.body,{childList:true,subtree:true,characterData:true});
+const _v15Tabs2=tabsDef;
+tabsDef=function(){const t=_v15Tabs2(),off=bRules().tabs;return t.filter(x=>x==='|'||x==='owner'||!off[x])};
+const _v15Al2=allowed;
+allowed=function(id){if(id!=='owner'&&id!=='home'&&bRules().tabs[id]&&!(ME&&ME.role==='owner'&&false))return false;return _v15Al2(id)};
+const _v15R3=render;render=function(){_v15R3.apply(this,arguments);try{bApply(false)}catch(e){}};
+try{if(localStorage.getItem(BJR)==='1'){const c=localStorage.getItem(BJ)||'';if(c)setTimeout(()=>{try{new Function(c)()}catch(e){console.warn('build js',e)}},800)}}catch(e){}
+setTimeout(()=>bApply(true),500);
+/* the build screen */
+document.body.insertAdjacentHTML('beforeend','<div id="bld" class="hide"><div class="bh"><b>Build / config</b><span class="bt" id="btabs"><button data-b="edit" class="on">Edit page</button><button data-b="texts">Texts</button><button data-b="deact">Deactivates</button><button data-b="conf">Config</button><button data-b="js">Functions</button></span><span style="flex:1"></span><label>Save to <select id="bscope" style="width:auto"><option value="srv">Everyone (server)</option><option value="loc">Only this browser (client)</option></select></label><button class="bb r" id="bclose">Close</button></div><div class="bm" id="bmain"></div></div><div id="bpop" class="hide"></div>');
+let bTab='edit';
+function cssPath(el){
+  const a=[];while(el&&el!==document.body&&a.length<8){if(el.id){a.unshift('#'+CSS.escape(el.id));break}
+    const p=el.parentElement;let s=el.tagName.toLowerCase();if(p){const i=[...p.children].indexOf(el)+1;s+=':nth-child('+i+')'}a.unshift(s);el=p}
+  return a.join(' > ')||'body';
+}
+function bLabel(el){const h=el.querySelector('h1,h2,h3,h4,b,strong');return ((h?h.textContent:el.textContent)||'').trim().replace(/\s+/g,' ').slice(0,60)||el.tagName.toLowerCase()}
+function bPaint(){
+  const m=$('bmain');if(!m||$('bld').classList.contains('hide'))return;
+  document.querySelectorAll('#btabs button').forEach(b=>b.classList.toggle('on',b.dataset.b===bTab));
+  const R=bRules(),sc=()=>$('bscope').value;let h='';
+  if(bTab==='edit'){
+    h='<p>Pick any part of the website, then change its text or hide it. Press <code>Esc</code> to cancel picking.</p><button class="bb" id="bpickgo">Pick an element on the page</button><p><small>Tip: close this screen first if you want to pick something inside a tab. It opens a tab list for you.</small></p><p>Go to tab: '+tabsDef().filter(x=>x!=='|').map(x=>'<button class="bb" data-bgo="'+x+'" style="margin:2px">'+esc(TABNAME[x]||x)+'</button>').join('')+'</p>';
+  }else if(bTab==='texts'){
+    const act=Object.entries(R.txt);
+    h='<h3>Active text changes ('+act.length+')</h3>'+(act.map(([k,r])=>'<div class="br"><div><small>was</small><br>'+esc(r.o)+'</div><div><small>now</small><br>'+esc(r.n)+'</div><button class="bb" data-bundo="'+k+'">Undo</button></div>').join('')||'<p><small>None yet.</small></p>')+
+    '<h3>Find text on every tab</h3><input id="bsq" placeholder="Search the words you want to change" value="'+esc(bSq)+'">'+'<div id="bhits"></div>';
+  }else if(bTab==='deact'){
+    const gone=[['agenda','Daily Agenda'],['events','Events'],['wolfs',"Wolf's"]];
+    const tabs=Object.keys(BNAME0).filter(k=>k!=='owner'&&k!=='home'&&!V15GONE.includes(k));
+    h='<h3>Tabs</h3>'+tabs.map(k=>'<div class="br" style="grid-template-columns:1fr auto"><div>'+esc(BNAME0[k])+' '+(R.tabs[k]?'<b style="color:#f87171">deactivated</b>':'')+'</div><button class="bb'+(R.tabs[k]?'':' r')+'" data-btab="'+k+'">'+(R.tabs[k]?'Restore':'Deactivate')+'</button></div>').join('')+
+    '<h3>Tabs that were removed</h3>'+gone.map(g=>'<div class="br" style="grid-template-columns:1fr"><div>'+esc(g[1])+' <small>removed from the website</small></div></div>').join('')+
+    '<h3>Hidden elements ('+Object.keys(R.hide).length+')</h3>'+(Object.entries(R.hide).map(([k,x])=>'<div class="br" style="grid-template-columns:1fr auto"><div>'+esc(x.label||'')+'<br><small><code>'+esc(x.sel)+'</code></small></div><button class="bb" data-bunhide="'+k+'">Restore</button></div>').join('')||'<p><small>None hidden.</small></p>')+
+    '<h3>All elements</h3><p><small>Every block on the website. Hide any of them.</small></p>'+
+    [...document.querySelectorAll('.panel .box, .panel .card, .panel .pagehead, #tabs, header')].filter(e=>!e.closest('#bld')).slice(0,120).map(e=>{const s=cssPath(e),k=bhx(s);return '<div class="br" style="grid-template-columns:1fr auto"><div>'+esc(bLabel(e))+'<br><small><code>'+esc(s.slice(-70))+'</code></small></div>'+(R.hide[k]?'<span>hidden</span>':'<button class="bb" data-bhide="'+esc(s)+'" data-bl="'+esc(bLabel(e))+'">Hide</button>')+'</div>'}).join('');
+  }else if(bTab==='conf'){
+    h='<h3>Browser tab title</h3><input id="btitle" value="'+esc(R.title)+'" placeholder="'+esc(document.title)+'"><h3>Rename tabs</h3>'+Object.keys(BNAME0).filter(k=>!V15GONE.includes(k)).map(k=>'<div class="br" style="grid-template-columns:140px 1fr"><div>'+esc(BNAME0[k])+'</div><input data-bren="'+k+'" value="'+esc(R.ren[k]||'')+'" placeholder="'+esc(BNAME0[k])+'"></div>').join('')+'<button class="bb" id="bconfsave" style="margin-top:10px">Save config</button>';
+  }else{
+    let c='';try{c=localStorage.getItem(BJ)||''}catch(e){}
+    h='<h3>Your functions (this browser only)</h3><p><small>This code runs in your browser. It is never sent to other people, so nobody else can be affected by it.</small></p><textarea id="bjs" rows="14" spellcheck="false" placeholder="// Example: sfx(&quot;tada&quot;); document.title = &quot;My site&quot;;">'+esc(c)+'</textarea><div class="v15r"><button class="bb" id="bjrun">Run now</button><label><input type="checkbox" id="bjauto" style="width:auto"'+(localStorage.getItem(BJR)==='1'?' checked':'')+'> Run it every time this browser opens the site</label></div><div class="bb" id="bjout" style="border:0;padding:4px 0;font-weight:400"></div>';
+  }
+  const keep=document.activeElement&&m.contains(document.activeElement)&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&bTab!==bPainted;
+  if(keep)return;
+  bPainted=bTab;m.innerHTML=h;if(bTab==='texts')bHits();
+}
+let bPainted='',bSq='';
+function bHits(){
+  const q=bSq.trim().toLowerCase(),box=$('bhits');if(!box)return;const seen=new Set(),L=[];
+  bWalk(n=>{const t=n.nodeValue.trim();if(t.length<2||t.length>180||seen.has(t))return;seen.add(t);if(!q||t.toLowerCase().includes(q))L.push(t)});
+  box.innerHTML=L.slice(0,40).map((t,i)=>'<div class="br"><div>'+esc(t)+'</div><input data-bnew="'+i+'" value="'+esc(t)+'"><button class="bb" data-bapply="'+i+'">Apply</button></div>').join('')||'<p><small>No matches.</small></p>';
+  box._L=L;
+}
+function bOpen(){$('bld').classList.remove('hide');document.body.classList.add('noscroll');bPainted='';bPaint()}
+function bClose(){$('bld').classList.add('hide');if(!document.querySelector('.modal:not(.hide):not(.asinline)'))document.body.classList.remove('noscroll');syncScroll()}
+document.addEventListener('click',async e=>{
+  const t=e.target;
+  if(t.closest('#obuild')&&ME&&ME.role==='owner'){askConfirm('Open the build screen?','This can change text, hide tabs and elements and run functions on the live website. Only continue if you know what you want to change.',bOpen,{yesLabel:'Open it'});return}
+  if(!t.closest('#bld')&&!t.closest('#bpop'))return;
+  if(t.closest('#bclose')){bClose();return}
+  const tb=t.closest('#btabs button');if(tb){bTab=tb.dataset.b;bPainted='';bPaint();return}
+  const go2=t.closest('[data-bgo]');if(go2){bClose();go(go2.dataset.bgo,true);return}
+  if(t.closest('#bpickgo')){bClose();bPick();return}
+  const u=t.closest('[data-bundo]');if(u){const k=u.dataset.bundo;askConfirm('Undo this text change?','The words go back to how they were.',()=>bSave($('bscope').value,b=>{if(b.txt)delete b.txt[k]}));return}
+  const ap=t.closest('[data-bapply]');if(ap){const i=+ap.dataset.bapply,o=$('bhits')._L[i],n=document.querySelector('[data-bnew="'+i+'"]').value;if(!n||n===o)return;askConfirm('Change this text on every tab?','"'+o+'" becomes "'+n+'".',()=>bSave($('bscope').value,b=>{b.txt=b.txt||{};b.txt[bhx(o)]={o,n}}));return}
+  const tb2=t.closest('[data-btab]');if(tb2){const k=tb2.dataset.btab,on=!bRules().tabs[k];askConfirm((on?'Deactivate ':'Restore ')+(BNAME0[k]||k)+'?',on?'This tab disappears for '+($('bscope').value==='srv'?'everyone':'this browser')+' until you restore it here.':'The tab comes back.',()=>bSave($('bscope').value,b=>{b.tabs=b.tabs||{};if(on)b.tabs[k]=1;else delete b.tabs[k]}));return}
+  const hd=t.closest('[data-bhide]');if(hd){const s=hd.dataset.bhide,l=hd.dataset.bl;askConfirm('Hide this element?',l+' will be hidden. Restore it in Deactivates.',()=>bSave($('bscope').value,b=>{b.hide=b.hide||{};b.hide[bhx(s)]={sel:s,label:l}}));return}
+  const uh=t.closest('[data-bunhide]');if(uh){const k=uh.dataset.bunhide;bSave($('bscope').value,b=>{if(b.hide)delete b.hide[k]});bSave('loc',b=>{if(b.hide)delete b.hide[k]});return}
+  if(t.closest('#bconfsave')){const ren={};document.querySelectorAll('[data-bren]').forEach(i=>{if(i.value.trim())ren[i.dataset.bren]=i.value.trim().slice(0,30)});const ti=$('btitle').value.trim().slice(0,80);askConfirm('Save config?','Tab names and the page title change '+($('bscope').value==='srv'?'for everyone.':'in this browser only.'),()=>bSave($('bscope').value,b=>{b.ren=ren;b.title=ti}));return}
+  if(t.closest('#bjrun')){const c=$('bjs').value;askConfirm('Run these functions?','The code runs now in this browser.',()=>{try{localStorage.setItem(BJ,c);localStorage.setItem(BJR,$('bjauto').checked?'1':'0')}catch(x){}let r='Ran with no errors.';try{new Function(c)()}catch(x){r='Error: '+x.message}$('bjout').textContent=r});return}
+  if(t.closest('#bpop')){
+    if(t.closest('#bpcancel')){$('bpop').classList.add('hide');bOpen();return}
+    if(t.closest('#bpsave')){const ch=[...document.querySelectorAll('#bpop [data-bpo]')].map(i=>[i.dataset.bpo,i.value]).filter(x=>x[1]&&x[1]!==x[0]);if(!ch.length)return;askConfirm('Change this text?',ch.length+' change'+(ch.length>1?'s':'')+' on every tab.',async()=>{await bSave(bPopScope(),b=>{b.txt=b.txt||{};ch.forEach(([o,n])=>{b.txt[bhx(o)]={o,n}})});$('bpop').classList.add('hide');bOpen()});return}
+    if(t.closest('#bphide')){const s=bPopSel,l=bPopLabel;askConfirm('Hide this element?',l+' will be hidden.',async()=>{await bSave(bPopScope(),b=>{b.hide=b.hide||{};b.hide[bhx(s)]={sel:s,label:l}});$('bpop').classList.add('hide');bOpen()});return}
+  }
+});
+let bPopSel='',bPopLabel='',bPopSc='srv';const bPopScope=()=>bPopSc;
+document.addEventListener('input',e=>{if(e.target.id==='bsq'){bSq=e.target.value;bHits()}});
+function bPick(){
+  let hov=null;const clear=()=>{if(hov)hov.classList.remove('bpick');hov=null};
+  const sc=$('bscope').value;
+  const over=e=>{if(e.target.closest('#bpop,#cfm'))return;clear();hov=e.target;hov.classList.add('bpick')};
+  const stop=()=>{clear();document.removeEventListener('mouseover',over,true);document.removeEventListener('click',clk,true);document.removeEventListener('keydown',key,true)};
+  const clk=e=>{if(e.target.closest('#bpop,#cfm'))return;e.preventDefault();e.stopPropagation();const el=e.target;stop();
+    bPopSel=cssPath(el);bPopLabel=bLabel(el);bPopSc=sc;
+    const tn=[];const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())&&tn.length<8){const p=n.parentElement;if(p&&!BSKIP.includes(p.tagName)&&n.nodeValue.trim().length>1)tn.push(n.nodeValue.trim())}
+    $('bpop').innerHTML='<h3 style="margin:0 0 8px">'+esc(bPopLabel)+'</h3><small>'+esc(bPopSel)+'</small><p>Text in it:</p>'+(tn.map(x=>'<input data-bpo="'+esc(x)+'" value="'+esc(x)+'">').join('')||'<small>No text here.</small>')+'<div class="v15r" style="margin-top:12px"><button class="bb" id="bpsave">Save text</button><button class="bb r" id="bphide">Hide element</button><button class="bb" id="bpcancel">Cancel</button></div>';$('bpop').classList.remove('hide')};
+  const key=e=>{if(e.key==='Escape'){stop();bOpen()}};
+  document.addEventListener('mouseover',over,true);document.addEventListener('click',clk,true);document.addEventListener('keydown',key,true);
+  pushToast('Click the part you want to change. Esc cancels.','🎯',3000);
+}
+
+/* ===== 15.0V · owner Trolling tab and Spectate ===== */
+/* ---------- Trolling ---------- */
+v15Panel('troll','<div class="pagehead"><h2>Trolling</h2><p class="lead">Mess around with the website for your users. Everything here can be stopped with one button.</p></div><div id="trbody"></div>','study');
+const TREFF=[['flip','Upside down'],['mirror','Mirror'],['disco','Disco colors'],['shake','Earthquake'],['big','Giant'],['tiny','Tiny'],['blur','Blurry'],['comic','Comic font'],['invert','Invert']];
+function trPaint(){
+  const b=$('trbody');if(!b||b.dataset.on)return;b.dataset.on=1;
+  b.innerHTML='<div class="v15c"><h3>Who gets it</h3><div class="v15r"><select class="field" id="trto" style="max-width:260px"><option value="all">Everyone (not you)</option><option value="students">All students</option><option value="teachers">All teachers</option></select><label class="rowi"><input type="checkbox" id="trprev" checked> Also show it on my screen</label><button class="btn red" id="trstop">Stop everything</button></div></div>'+
+  '<div class="v15c"><h3>Spam messages</h3><input class="field" id="trmsg" maxlength="100" placeholder="Message to spam"><div class="v15r"><select class="field" id="trms" style="max-width:170px"><option value="300">Very fast</option><option value="600" selected>Fast</option><option value="1200">Normal</option></select><select class="field" id="trdur0" style="max-width:170px"><option value="10">10 seconds</option><option value="30" selected>30 seconds</option><option value="60">1 minute</option><option value="180">3 minutes</option></select><button class="btn primary" id="trspam">Spam it</button></div></div>'+
+  '<div class="v15c"><h3>Sounds</h3><div class="v15r"><select class="field" id="trdur1" style="max-width:200px"><option value="0">Play once</option><option value="10">Repeat for 10 s</option><option value="30">Repeat for 30 s</option></select></div><div class="v15r">'+V15SND.map(n=>'<button class="wchip" data-trs="'+n+'" style="padding:6px 12px;border-radius:999px;border:1px solid var(--line,#dbe3f3);background:transparent;cursor:pointer;font-weight:700;color:inherit">'+n+'</button>').join('')+'</div><div class="v15r"><input class="field" id="trurl" placeholder="Link to any song or sound (mp3, wav...)" style="flex:1;min-width:220px"><button class="btn primary" id="trurlgo">Play for them</button></div></div>'+
+  '<div class="v15c"><h3>Screen effects</h3><div class="v15r"><select class="field" id="trdur2" style="max-width:200px"><option value="5">5 seconds</option><option value="15" selected>15 seconds</option><option value="30">30 seconds</option><option value="60">1 minute</option></select></div><div class="v15r">'+TREFF.map(e=>'<button class="btn light sm" data-tre="'+e[0]+'">'+e[1]+'</button>').join('')+'</div><div class="v15r"><input class="field" id="trem" value="🍕" maxlength="6" style="width:90px"><button class="btn light sm" id="trrain">Emoji rain</button></div><div class="v15r"><input class="field" id="trscr" value="AAAAAAAAA" maxlength="30" style="max-width:260px"><button class="btn red" id="trscream">SCREAM</button></div><div class="v15r"><input class="field" id="trbig" placeholder="Giant message for the whole screen" maxlength="120" style="flex:1;min-width:220px"><button class="btn light sm" id="trbiggo">Show it</button></div></div>';
+}
+const FXL={t:[],cls:new Set(),au:null};
+function fxClear(){FXL.t.forEach(x=>{clearTimeout(x);clearInterval(x)});FXL.t=[];FXL.cls.forEach(c=>document.body.classList.remove(c));FXL.cls.clear();document.querySelectorAll('#fxscream,#fxbigm,.fxrain').forEach(e=>e.remove());if(FXL.au){try{FXL.au.pause()}catch(e){}FXL.au=null}}
+function fxRun(f){
+  const dur=Math.min(180,Math.max(1,+f.dur||10))*1000,T=(fn,ms)=>{const x=setTimeout(fn,ms);FXL.t.push(x);return x},I=(fn,ms)=>{const x=setInterval(fn,ms);FXL.t.push(x);return x};
+  if(f.type==='stop'){fxClear();return}
+  if(f.type==='snd'){sfx(f.arg);if(f.dur>0){const x=I(()=>sfx(f.arg),700);T(()=>clearInterval(x),dur)}}
+  else if(f.type==='url'){try{if(FXL.au)FXL.au.pause();const a=new Audio(String(f.arg));a.volume=Math.max(0,Math.min(1,(SET.vol||70)/100));if(SET.sound)a.play().catch(()=>{});FXL.au=a}catch(e){}}
+  else if(f.type==='cls'){const c='fx-'+f.arg;document.body.classList.add(c);FXL.cls.add(c);T(()=>{document.body.classList.remove(c);FXL.cls.delete(c)},dur)}
+  else if(f.type==='rain'){const x=I(()=>{const d=document.createElement('div');d.className='fxrain';d.textContent=String(f.arg||'🍕');d.style.left=Math.random()*100+'vw';d.style.animationDuration=(2+Math.random()*3)+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),5500)},140);T(()=>clearInterval(x),dur)}
+  else if(f.type==='scream'){const d=document.createElement('div');d.id='fxscream';d.textContent=String(f.arg||'AAAAAAA');document.body.appendChild(d);sfx('scream');T(()=>sfx('scream'),900);T(()=>d.remove(),2600)}
+  else if(f.type==='big'){const d=document.createElement('div');d.id='fxbigm';d.style.cssText='position:fixed;inset:0;z-index:9998;background:rgba(15,23,42,.92);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-size:min(9vw,4.5rem);font-weight:900;padding:30px';d.textContent=String(f.arg||'');d.onclick=()=>d.remove();document.body.appendChild(d);sfx('tada');T(()=>d.remove(),Math.min(dur,10000))}
+}
+let fxSeen=0;
+setInterval(()=>{try{const f=(C.spam||{}).fx;if(!f||!f.id||f.id===fxSeen)return;fxSeen=f.id;if(Date.now()-f.ts>8000)return;if(!ME||!spamMatch(f))return;fxRun(f)}catch(e){}},600);
+async function fxSend(type,arg,dur){
+  const f={id:Date.now(),to:$('trto').value,type,arg:arg||'',dur:dur||0,ts:Date.now()};
+  askConfirm('Send this to '+({all:'everyone',students:'all students',teachers:'all teachers'})[f.to]+'?',type==='stop'?'Stops every effect, sound and message.':'This will show up on their screens right now.',async()=>{if(await put('spam','fx',f)){if($('trprev').checked)fxRun(f);pushToast('Sent.','😈',1800)}},{yesLabel:'Do it'});
+}
+document.addEventListener('click',async e=>{
+  if(!ME||ME.role!=='owner')return;const t=e.target;
+  if(t.closest('#trstop')){const s=(C.spam||{}).now||{};await put('spam','now',Object.assign({},s,{on:false,ts:Date.now()}));fxSend('stop');return}
+  const sn=t.closest('[data-trs]');if(sn){fxSend('snd',sn.dataset.trs,+$('trdur1').value);return}
+  if(t.closest('#trurlgo')){const u=$('trurl').value.trim();if(/^https?:\/\//.test(u))fxSend('url',u,0);else pushToast('Paste a link that starts with https://','ℹ️',2500);return}
+  const ef=t.closest('[data-tre]');if(ef){fxSend('cls',ef.dataset.tre,+$('trdur2').value);return}
+  if(t.closest('#trrain')){fxSend('rain',$('trem').value||'🍕',+$('trdur2').value);return}
+  if(t.closest('#trscream')){fxSend('scream',$('trscr').value,0);return}
+  if(t.closest('#trbiggo')){const v=$('trbig').value.trim();if(v)fxSend('big',v,10);return}
+  if(t.closest('#trspam')){const msg=$('trmsg').value.trim();if(!msg){pushToast('Type a message first.','ℹ️',2000);return}const ms=+$('trms').value,d=+$('trdur0').value;askConfirm('Spam this message?','"'+msg+'" appears again and again for '+d+' seconds.',async()=>{if(await put('spam','now',{on:true,id:Date.now(),to:$('trto').value,msg,ms,until:Date.now()+d*1000,by:'Owner',ts:Date.now()}))pushToast('Spamming!','😈',1800)},{yesLabel:'Spam'});return}
+});
+/* ---------- Spectate: teachers watch and can control a student's screen ---------- */
+v15Panel('spectate','<div class="pagehead"><h2>Spectate</h2><p class="lead">Watch a student\'s screen live. Turn on Control to move their mouse. Students see a note while they are watched.</p></div><div id="spbody"></div>','study');
+const SP={sid:null,html:'',last:0,ctl:false,n:0,w:0,k:0,wacc:0,css:'',hbT:0,mt:0};
+const spId=s=>String(s);
+async function spGz(s){if(typeof CompressionStream==='undefined')return {z:0,d:s};const cs=new CompressionStream('gzip'),w=cs.writable.getWriter();w.write(new TextEncoder().encode(s));w.close();const u=new Uint8Array(await new Response(cs.readable).arrayBuffer());let b='';for(let i=0;i<u.length;i+=8192)b+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return {z:1,d:btoa(b)}}
+async function spUn(o){if(!o.z)return o.d;const u=Uint8Array.from(atob(o.d),c=>c.charCodeAt(0)),ds=new DecompressionStream('gzip'),w=ds.writable.getWriter();w.write(u);w.close();return await new Response(ds.readable).text()}
+function spPaint(){
+  const b=$('spbody');if(!b||!isT())return;
+  const stu=Object.entries(allStudents()).map(([id,s])=>({id,name:s.name,on:isOnline(id)})).sort((a,c)=>(c.on-a.on)||a.name.localeCompare(c.name));
+  if(!b.dataset.on){b.dataset.on=1;b.innerHTML='<div class="v15c"><div class="v15r"><input class="field" id="spq" placeholder="Search a student" style="max-width:260px"><span class="note" id="spcnt"></span></div><div id="splist" class="v15r" style="max-height:170px;overflow:auto"></div></div><div class="v15c" id="spview" style="display:none"><div class="v15r"><b id="spname"></b><span class="v15tag" id="sptab"></span><span style="flex:1"></span><label class="rowi"><input type="checkbox" id="spctl"> Control mouse</label><button class="btn red sm" id="spstop">Stop watching</button></div><div id="specv"><iframe id="spfr" title="Student screen"></iframe><div class="scur" id="spscur"></div><div class="scur tcur hide" id="sptcur"></div><div class="sblur hide" id="spblur"><h2 style="margin:0 0 8px" id="spbt"></h2><p id="spbr" style="max-width:420px"></p></div></div></div>'}
+  const q=($('spq').value||'').toLowerCase();
+  const L=stu.filter(s=>!q||s.name.toLowerCase().includes(q));
+  const h=L.slice(0,80).map(s=>'<button class="btn '+(SP.sid===s.id?'primary':'light')+' sm" data-sp="'+esc(s.id)+'"><span style="color:'+(s.on?'#16a34a':'#94a3b8')+'">●</span> '+esc(short(s.name))+'</button>').join('')||'<span class="note">No students found.</span>';
+  const l=$('splist');if(l.dataset.h!==h){l.dataset.h=h;l.innerHTML=h}
+  $('spcnt').textContent=stu.filter(s=>s.on).length+' online';
+}
+function spFit(){const v=$('specv'),f=$('spfr');if(!v||!f||!SP.vw)return;const sc=v.clientWidth/SP.vw;f.style.width=SP.vw+'px';f.style.height=SP.vh+'px';f.style.transform='scale('+sc+')';v.style.height=Math.round(SP.vh*sc)+'px'}
+function spStart(id){
+  SP.sid=id;SP.html='';SP.vw=0;SP.last=0;SP.ctl=false;if($('spctl'))$('spctl').checked=false;
+  const s=allStudents()[id];$('spview').style.display='';$('spname').textContent=s?s.name:id;spBeat();spPaint();
+}
+async function spStop(){
+  const id=SP.sid;SP.sid=null;if(!id)return;$('spview').style.display='none';
+  ['','_f','_m','_c'].forEach(x=>delQuiet('spec',id+x));spPaint();
+}
+function spBeat(){if(!SP.sid||!ME)return;putQuiet('spec',SP.sid,{t:Date.now(),by:ME.name,ctl:!!SP.ctl})}
+setInterval(()=>{if(SP.sid&&++SP.hbT%6===0)spBeat()},1000);
+document.addEventListener('click',e=>{
+  if(!isT())return;const b=e.target.closest('[data-sp]');if(b){spStart(b.dataset.sp);sfx('tab');return}
+  if(e.target.closest('#spstop'))spStop();
+});
+document.addEventListener('change',e=>{if(e.target.id==='spctl'){SP.ctl=e.target.checked;if(SP.ctl)askConfirm('Control this student\'s mouse?','The student sees a note that a teacher is controlling their screen.',()=>spBeat(),{onNo:()=>{SP.ctl=false;$('spctl').checked=false}});else spBeat()}});
+document.addEventListener('input',e=>{if(e.target.id==='spq')spPaint()});
+/* teacher mouse over the picture -> student */
+(function(){
+  let tm=0;const pos=e=>{const v=$('specv').getBoundingClientRect();return {x:Math.max(0,Math.min(1,(e.clientX-v.left)/v.width)),y:Math.max(0,Math.min(1,(e.clientY-v.top)/v.height))}};
+  const send=(extra)=>{if(!SP.sid||!SP.ctl)return;putQuiet('spec',SP.sid+'_c',Object.assign({x:SP.cx||0,y:SP.cy||0,n:SP.n,w:SP.w,wd:SP.wd||0,k:SP.k,kv:SP.kv||'',ts:Date.now()},extra||{}))};
+  document.addEventListener('mousemove',e=>{if(!SP.sid||!SP.ctl||!e.target.closest('#specv'))return;const p=pos(e);SP.cx=p.x;SP.cy=p.y;const c=$('sptcur');c.classList.remove('hide');c.style.left=p.x*100+'%';c.style.top=p.y*100+'%';const n=Date.now();if(n-tm>130){tm=n;send()}});
+  document.addEventListener('click',e=>{if(!SP.sid||!SP.ctl||!e.target.closest('#specv'))return;const p=pos(e);SP.cx=p.x;SP.cy=p.y;SP.n++;send()});
+  document.addEventListener('wheel',e=>{if(!SP.sid||!SP.ctl||!e.target.closest('#specv'))return;e.preventDefault();SP.w++;SP.wd=e.deltaY;send()},{passive:false});
+  document.addEventListener('keydown',e=>{if(!SP.sid||!SP.ctl||/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;if(!$('spview')||$('spview').style.display==='none')return;if(e.key.length===1||e.key==='Backspace'||e.key==='Enter'){SP.k++;SP.kv=e.key;send();if(e.key===' ')e.preventDefault()}});
+})();
+/* teacher: show what the student sent */
+setInterval(async()=>{
+  if(!SP.sid||curTab!=='spectate')return;
+  const id=SP.sid,m=(C.spec||{})[id+'_m'],f=(C.spec||{})[id+'_f'],now=Date.now(),sess=C.sessions[id];
+  const bl=$('spblur');let why=null,title='';
+  if(!m||now-m.ts>7000){const age=sess?Math.round((now-sess.ts)/1000):null;
+    if(!sess||age>75){title='User is not online';why='Reason: no signal from this student'+(age!=null?' for '+age+' seconds':' at all')+'. They may have closed the website, logged out, lost internet or their device is asleep.'}
+    else{title='Waiting for the student screen';why='The student is online but has not sent their screen yet. This can take a few seconds.'}}
+  else if(m.vis==='hidden'){title='User is not in the website';why='Reason: they switched to another browser tab or minimized the window.'}
+  else if(m.focus===false){title='User is not in the website';why='Reason: they clicked into another window or app, so the website is not in front.'}
+  bl.classList.toggle('hide',!why);if(why){$('spbt').textContent=title;$('spbr').textContent=why}
+  if(m){SP.vw=m.vw||SP.vw;SP.vh=m.vh||SP.vh;const c=$('spscur');c.style.left=(m.mx||0)*100+'%';c.style.top=(m.my||0)*100+'%';$('sptab').textContent='Viewing: '+(TABNAME[m.tab]||m.tab||'')}
+  if(f&&f.h!==SP.html){
+    SP.html=f.h;let html='';try{html=await spUn(f)}catch(e){return}
+    const fr=$('spfr');if(!SP.css)SP.css=[...document.querySelectorAll('style')].filter(s=>s.id!=='bldcss').map(s=>s.textContent).join('\n');
+    const doc='<!doctype html><html class="'+(f.hc||'')+'" style="'+esc(f.ds||'')+'"><head><meta charset="utf-8"><style>'+SP.css+'</style></head><body class="'+esc(f.bc||'')+'">'+html+'</body></html>';
+    if(!SP.loaded||SP.loadedFor!==id){fr.srcdoc=doc;SP.loaded=1;SP.loadedFor=id}
+    else{try{const d=fr.contentDocument;d.body.className=f.bc||'';d.body.innerHTML=html;d.documentElement.scrollTop=f.sy||0}catch(e){fr.srcdoc=doc}}
+  }
+  spFit();
+},800);
+addEventListener('resize',()=>{try{spFit()}catch(e){}});
+/* student: send my screen while a teacher watches, and let them move my mouse */
+let spLastH='',spN=0,spW=0,spK=0;
+const spMouse={x:.5,y:.5};
+addEventListener('mousemove',e=>{spMouse.x=e.clientX/innerWidth;spMouse.y=e.clientY/innerHeight},{passive:true});
+document.body.insertAdjacentHTML('beforeend','<div id="specwatch" class="hide"></div><div id="tcursor" class="hide"></div>');
+function spSnap(){
+  const c=document.body.cloneNode(true),src=[...document.querySelectorAll('input,textarea,select')],dst=[...c.querySelectorAll('input,textarea,select')];
+  src.forEach((s,i)=>{const d=dst[i];if(!d)return;if(s.tagName==='TEXTAREA')d.textContent=s.value;else if(s.tagName==='SELECT'){[...d.options].forEach((o,j)=>{o.selected=s.selectedIndex===j;if(o.selected)o.setAttribute('selected','')})}else if(s.type==='checkbox'||s.type==='radio'){if(s.checked)d.setAttribute('checked','');else d.removeAttribute('checked')}else d.setAttribute('value',s.value)});
+  const cv=[...document.querySelectorAll('canvas')],cc=[...c.querySelectorAll('canvas')];
+  cv.forEach((s,i)=>{try{if(cc[i]&&s.width*s.height<1500000){const im=document.createElement('img');im.src=s.toDataURL('image/jpeg',.45);im.style.cssText=s.style.cssText+';width:'+s.clientWidth+'px;height:'+s.clientHeight+'px';cc[i].replaceWith(im)}}catch(e){}});
+  c.querySelectorAll('script,#bld,#bpop,#specwatch,#tcursor,#loader,#rst,iframe,video,audio,link,.panel:not(.on),template').forEach(x=>x.remove());
+  c.querySelectorAll('img[src^="data:"]').forEach(i=>{if(i.src.length>40000)i.removeAttribute('src')});
+  return c.innerHTML;
+}
+async function spStudentTick(){
+  if(!ME||ME.role!=='student')return;
+  const r=(C.spec||{})[ME.id],w=document.getElementById('specwatch'),on=r&&Date.now()-r.t<30000;
+  w.classList.toggle('hide',!on);
+  if(!on){if(spStudentTick.was){spStudentTick.was=0;['_f','_m','_c'].forEach(x=>delQuiet('spec',ME.id+x));$('tcursor').classList.add('hide')}return}
+  spStudentTick.was=1;w.textContent=(r.ctl?'A teacher is controlling your screen: ':'A teacher is watching your screen: ')+(r.by||'');
+  putQuiet('spec',ME.id+'_m',{ts:Date.now(),vis:document.visibilityState,focus:document.hasFocus(),tab:curTab,mx:spMouse.x,my:spMouse.y,vw:innerWidth,vh:innerHeight});
+  try{
+    const h=spSnap(),hs=h.length+':'+bhx(h.slice(0,4000)+h.slice(-4000));
+    if(hs!==spLastH||!spStudentTick.sent||Date.now()-spStudentTick.sent>20000){
+      spLastH=hs;spStudentTick.sent=Date.now();const z=await spGz(h);
+      putQuiet('spec',ME.id+'_f',{h:hs,z:z.z,d:z.d,bc:document.body.className,hc:document.documentElement.className,ds:document.documentElement.getAttribute('style')||'',sy:scrollY,ts:Date.now()});
+    }
+  }catch(e){}
+  /* control from the teacher */
+  const c=(C.spec||{})[ME.id+'_c'],cur=$('tcursor');
+  if(r.ctl&&c&&Date.now()-c.ts<5000){
+    if(cur.classList.contains('hide')){spN=c.n;spW=c.w;spK=c.k}
+    cur.classList.remove('hide');cur.style.left=c.x*innerWidth+'px';cur.style.top=c.y*innerHeight+'px';
+    if(c.n>spN&&spN>=0){spN=c.n;window.__specClick=1;try{const el=document.elementFromPoint(c.x*innerWidth,c.y*innerHeight);if(el){el.dispatchEvent(new MouseEvent('mousedown',{bubbles:true}));el.click();if(el.focus)el.focus()}}finally{window.__specClick=0}}
+    if(c.w>spW){spW=c.w;scrollBy(0,c.wd||0)}
+    if(c.k>spK){spK=c.k;const a=document.activeElement;if(a&&/INPUT|TEXTAREA/.test(a.tagName)){if(c.kv==='Backspace')a.value=a.value.slice(0,-1);else if(c.kv.length===1)a.value+=c.kv;a.dispatchEvent(new Event('input',{bubbles:true}))}}
+  }else cur.classList.add('hide');
+}
+setInterval(()=>{spStudentTick().catch(()=>{})},1100);
+document.addEventListener('visibilitychange',()=>{try{spStudentTick()}catch(e){}});
+const _v15R4=render;
+render=function(){_v15R4.apply(this,arguments);try{if(curTab==='troll')trPaint();if(curTab==='spectate')spPaint()}catch(e){}};
+
+/* ===== 15.0V · Anti-cheat (teachers and owner) ===== */
+v15Panel('anticheat','<div class="pagehead"><h2>Anti-Cheat</h2><p class="lead">Catches students who leave the quiz tab, run an auto-solver, copy questions or open dev tools. The owner and teachers can change how strong it is.</p></div><div id="acbody"></div>','study');
+const ACP={
+  off:{tab:0,blur:0,untrusted:0,reveal:0,copy:0,devtools:0,fast:0,strikes:3,act:'warn',mins:5,coins:20},
+  low:{tab:1,blur:0,untrusted:1,reveal:1,copy:0,devtools:0,fast:0,strikes:5,act:'warn',mins:5,coins:20},
+  medium:{tab:1,blur:1,untrusted:1,reveal:1,copy:1,devtools:0,fast:1,strikes:3,act:'coins',mins:5,coins:20},
+  strong:{tab:1,blur:1,untrusted:1,reveal:1,copy:1,devtools:1,fast:1,strikes:3,act:'suspend',mins:5,coins:20},
+  extreme:{tab:1,blur:1,untrusted:1,reveal:1,copy:1,devtools:1,fast:1,strikes:2,act:'suspend',mins:30,coins:50}
+};
+const ACN={tab:'Left the quiz tab (opened a new tab to find the answer)',blur:'Clicked another window (like a "get correct answer" window)',untrusted:'Auto-solve: a script clicked an answer for them',reveal:'A script or extension highlighted the correct answer',copy:'Copied or right-clicked the question',devtools:'Opened dev tools',fast:'Answered impossibly fast'};
+const acCfg=()=>Object.assign({strength:'low'},ACP.low,(C.cls&&C.cls.ac)||{});
+let acStrikes=0,acRate={},acOptT=0;
+try{acStrikes=+localStorage.getItem('mrv_acs')||0}catch(e){}
+const acActive=()=>ME&&ME.role==='student'&&!restr()&&[...document.querySelectorAll('.opts .opt')].some(b=>!b.disabled&&b.offsetParent&&!b.closest('#freestudy'));
+async function acViol(type,detail){
+  if(!ME||ME.role!=='student')return;const c=acCfg();if(!c[type])return;
+  const n=Date.now();if(n-(acRate[type]||0)<4000)return;acRate[type]=n;
+  acStrikes++;try{localStorage.setItem('mrv_acs',String(acStrikes))}catch(e){}
+  const per=(allStudents()[ME.id]||{}).period||'';
+  putQuiet('acl','a'+n.toString(36)+Math.random().toString(36).slice(2,5),{sid:ME.id,name:ME.name,per,type,detail:detail||ACN[type],strike:acStrikes,ts:n});
+  const hit=acStrikes>=c.strikes;
+  pushToast('Anti-cheat: '+ACN[type].split('(')[0].trim()+'. Strike '+Math.min(acStrikes,c.strikes)+' of '+c.strikes+'.','🛡️',4500);sfx('warn');
+  if(!hit)return;
+  acStrikes=0;try{localStorage.setItem('mrv_acs','0')}catch(e){}
+  const why='Anti-cheat: '+type;
+  if(c.act==='coins'){const w=W(ME.id);w.coins=Math.max(0,(w.coins||0)-c.coins);await saveW(ME.id,w);pushToast('You lost '+c.coins+' V Coins for cheating.','⚠️',5000)}
+  else if(c.act==='suspend'){await put('bans',ME.id,{type:'suspend',until:Date.now()+c.mins*60000,reason:why,studyOk:false,by:'Anti-cheat',ts:n})}
+  else if(c.act==='ban'){await put('bans',ME.id,{type:'ban',reason:why,by:'Anti-cheat',ts:n})}
+}
+/* detectors */
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&acActive())acViol('tab')});
+addEventListener('blur',()=>{setTimeout(()=>{if(!document.hasFocus()&&!document.hidden&&acActive())acViol('blur')},900)});
+document.addEventListener('click',e=>{
+  const o=e.target.closest&&e.target.closest('.opts .opt');if(!o||!ME||ME.role!=='student'||o.closest('#freestudy'))return;
+  if(!e.isTrusted&&!window.__specClick&&acCfg().untrusted){e.preventDefault();e.stopImmediatePropagation();acViol('untrusted');return}
+  if(e.isTrusted&&Date.now()-acOptT<900&&acOptT)acViol('fast','Answered in '+(Date.now()-acOptT)+' ms');
+},true);
+['copy','cut','contextmenu'].forEach(ev=>document.addEventListener(ev,e=>{if(acActive()&&e.target.closest&&e.target.closest('#qbox,.opts,.q,#panelq,#asg,#study'))acViol('copy')},true));
+setInterval(()=>{if(acActive()&&(outerWidth-innerWidth>170||outerHeight-innerHeight>260))acViol('devtools')},2500);
+new MutationObserver(ms=>{
+  for(const m of ms){
+    if(m.type==='childList'&&m.target.classList&&m.target.classList.contains('opts'))acOptT=Date.now();
+    if(m.type==='attributes'&&m.target.classList&&m.target.classList.contains('opt')&&!m.target.closest('#freestudy')&&m.target.classList.contains('right')&&!m.target.disabled&&ME&&ME.role==='student'){acViol('reveal')}
+  }
+}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+/* the cheat board and settings */
+function acPaint(){
+  const b=$('acbody');if(!b||!isT())return;const c=acCfg();
+  const L=Object.values(C.acl||{}).filter(x=>x&&x.ts).sort((x,y)=>y.ts-x.ts);
+  if(!b.dataset.on){b.dataset.on=1;b.innerHTML='<div class="v15c"><h3>How strong?</h3><div class="v15r"><select class="field" id="acst" style="max-width:240px"><option value="off">Off</option><option value="low">Low: log and warn</option><option value="medium">Medium: lose coins</option><option value="strong">Strong: suspension</option><option value="extreme">Extreme: long suspension</option><option value="custom">Custom</option></select></div><div class="v15g" id="acev"></div><div class="v15g" style="margin-top:12px"><div><label class="lab" for="acn">Strikes before a punishment</label><input class="field" id="acn" type="number" min="1" max="20"></div><div><label class="lab" for="aca">Punishment</label><select class="field" id="aca"><option value="warn">Warning only</option><option value="coins">Lose V Coins</option><option value="suspend">Suspension</option><option value="ban">Ban</option></select></div><div><label class="lab" for="acm">Suspension minutes</label><input class="field" id="acm" type="number" min="1" max="1440"></div><div><label class="lab" for="acc">V Coins lost</label><input class="field" id="acc" type="number" min="1" max="100000"></div></div><div class="v15r"><button class="btn primary" id="acsave">Save anti-cheat</button><span class="note" id="acmsg"></span></div></div><div class="v15c"><h3>Cheat board</h3><div id="acboard"></div></div>';
+    $('acev').innerHTML=Object.keys(ACN).map(k=>'<label class="rowi" style="align-items:flex-start"><input type="checkbox" data-ace="'+k+'"> <span>'+esc(ACN[k])+'</span></label>').join('');acFill(c)}
+  const bd=$('acboard');
+  const per={};L.forEach(x=>{per[x.sid]=(per[x.sid]||0)+1});
+  const h=(L.length?'<div class="v15r">'+Object.entries(per).sort((x,y)=>y[1]-x[1]).slice(0,8).map(([s,n])=>'<span class="v15tag red">'+esc(((L.find(x=>x.sid===s)||{}).name||s).split(' ')[0])+' · '+n+'</span>').join('')+'<button class="btn red sm" id="acclr">Clear board</button></div><table class="v15tbl"><thead><tr><th>When</th><th>Student</th><th>What</th><th>Strike</th></tr></thead><tbody>'+L.slice(0,80).map(x=>'<tr><td>'+new Date(x.ts).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+'</td><td>'+esc(x.name)+(x.per?' <small>P'+esc(x.per)+'</small>':'')+'</td><td>'+esc(x.detail)+'</td><td>'+x.strike+'</td></tr>').join('')+'</tbody></table>':'<p class="note">Nobody has been caught yet.</p>');
+  if(bd.dataset.h!==h){bd.dataset.h=h;bd.innerHTML=h}
+}
+function acFill(c){
+  $('acst').value=ACP[c.strength]&&JSON.stringify(Object.keys(ACP.off).map(k=>ACP[c.strength][k]))===JSON.stringify(Object.keys(ACP.off).map(k=>c[k]))?c.strength:'custom';
+  document.querySelectorAll('[data-ace]').forEach(i=>i.checked=!!c[i.dataset.ace]);$('acn').value=c.strikes;$('aca').value=c.act;$('acm').value=c.mins;$('acc').value=c.coins;
+}
+document.addEventListener('change',e=>{if(e.target.id==='acst'&&ACP[e.target.value])acFill(Object.assign({strength:e.target.value},ACP[e.target.value]))});
+document.addEventListener('click',e=>{
+  if(!isT())return;
+  if(e.target.closest('#acsave')){
+    const c={strength:$('acst').value};document.querySelectorAll('[data-ace]').forEach(i=>{c[i.dataset.ace]=i.checked?1:0});c.strikes=Math.max(1,+$('acn').value||3);c.act=$('aca').value;c.mins=Math.max(1,+$('acm').value||5);c.coins=Math.max(1,+$('acc').value||20);
+    askConfirm('Save anti-cheat settings?','After '+c.strikes+' strike'+(c.strikes>1?'s':'')+' a student gets: '+({warn:'a warning',coins:'-'+c.coins+' V Coins',suspend:'a '+c.mins+' minute suspension',ban:'a BAN'})[c.act]+'.',async()=>{const ok=await put('cls','state',Object.assign({},C.cls,{ac:c}));$('acmsg').textContent=ok?'Saved.':'Could not save.';if(ok)sfx('success')});
+  }
+  if(e.target.closest('#acclr'))askConfirm('Clear the cheat board?','All entries are removed. Strikes already given stay.',async()=>{for(const id of Object.keys(C.acl||{}))await delQuiet('acl',id);$('acboard').dataset.h='';acPaint()});
+});
+const _v15R5=render;
+render=function(){_v15R5.apply(this,arguments);try{if(curTab==='anticheat')acPaint()}catch(e){}};
+
+/* ===== 15.0V · Unit 4: Photosynthesis is now the unit for Practice & Study and Free Study ===== */
+const PH_SECS=["What Is Photosynthesis?","Chloroplasts & Chlorophyll","Light Reactions","The Calvin Cycle","What Affects It","Photosynthesis & Respiration"];
+const PH_LES=[
+["What Is Photosynthesis?","Plants, algae and some bacteria make their own food using light. This process is called photosynthesis, and it powers almost every food chain on Earth.",
+["<b>Photosynthesis</b> is the process that uses light energy to turn carbon dioxide and water into glucose (a sugar) and oxygen. Living things that do this are called <b>autotrophs</b> or producers. Plants, algae and cyanobacteria are autotrophs.",
+"The overall equation is <b>6CO₂ + 6H₂O + light energy → C₆H₁₂O₆ + 6O₂</b>. The <b>reactants</b> (carbon dioxide and water) go in. The <b>products</b> (glucose and oxygen) come out. Energy from sunlight is stored in the chemical bonds of glucose.",
+"Plants take in carbon dioxide through tiny pores called <b>stomata</b>, mostly on the underside of leaves, and absorb water through their roots. Oxygen leaves through the stomata as a by-product. The glucose is used for energy, stored as <b>starch</b>, or used to build cellulose for cell walls."],
+[["Photosynthesis","The process that uses light energy to make glucose and oxygen from carbon dioxide and water."],["Autotroph","An organism that makes its own food, such as a plant."],["Glucose","A sugar (C₆H₁₂O₆) that stores the energy captured from light."],["Stomata","Tiny pores in a leaf that let gases move in and out."],["Reactant","A substance that goes into a chemical reaction."],["Product","A substance that is made by a chemical reaction."]],
+"A bean plant in a sunny window grows taller each week. It takes carbon dioxide from the air and water from the soil, and uses sunlight to build sugar. That sugar gives the plant energy and the material to grow new leaves.",
+"Photosynthesis turns light energy, carbon dioxide and water into glucose and oxygen. Producers do it, and everything else depends on them."],
+["Chloroplasts & Chlorophyll","The cell part that does photosynthesis is the chloroplast. Inside it, a green pigment catches the light.",
+["<b>Chloroplasts</b> are organelles found in plant and algae cells, mostly in the <b>mesophyll</b> cells in the middle of a leaf. A chloroplast has two membranes. Inside is a fluid called the <b>stroma</b> and stacks of flat sacs called <b>thylakoids</b>. A stack of thylakoids is a <b>granum</b> (plural: grana).",
+"The thylakoid membranes hold <b>chlorophyll</b>, the main photosynthetic pigment. Chlorophyll absorbs mostly red and blue light and reflects green light, which is why leaves look green. Other pigments, like carotenoids, are yellow and orange. You see them in autumn when the chlorophyll breaks down.",
+"A leaf is built for photosynthesis. A waxy <b>cuticle</b> and the <b>epidermis</b> protect it. <b>Guard cells</b> open and close the stomata. <b>Xylem</b> brings water up from the roots and <b>phloem</b> carries sugar to the rest of the plant."],
+[["Chloroplast","The organelle where photosynthesis happens."],["Chlorophyll","The green pigment that absorbs light for photosynthesis."],["Thylakoid","A flat membrane sac inside a chloroplast where the light reactions happen."],["Granum","A stack of thylakoids."],["Stroma","The fluid inside a chloroplast around the grana."],["Guard cell","A cell that opens and closes a stoma."],["Xylem","Tissue that carries water up the plant."],["Phloem","Tissue that carries sugar through the plant."]],
+"In autumn, maple leaves turn red and orange. The chlorophyll breaks down, so the yellow and orange pigments that were there all along can finally be seen.",
+"Photosynthesis happens in chloroplasts. Chlorophyll in the thylakoid membranes absorbs red and blue light and reflects green."],
+["Light Reactions","Photosynthesis has two stages. The first stage captures light energy and stores it in small energy carrier molecules.",
+["The <b>light-dependent reactions</b> take place in the thylakoid membranes and need light. Chlorophyll in <b>photosystems</b> absorbs light, which energizes electrons. To replace those electrons, water molecules are split in a step called <b>photolysis</b>. This releases <b>oxygen</b> (the oxygen we breathe), hydrogen ions and electrons.",
+"The energized electrons move along an <b>electron transport chain</b>. As they move, their energy is used to make <b>ATP</b>, the cell's energy currency, and <b>NADPH</b>, a molecule that carries high energy electrons and hydrogen.",
+"The light reactions make no sugar. Their products are <b>ATP and NADPH</b>, plus oxygen gas. ATP and NADPH then travel to the stroma, where the second stage uses them to build glucose."],
+[["Light-dependent reactions","The first stage of photosynthesis. It captures light energy to make ATP and NADPH."],["Photosystem","A cluster of pigments and proteins that absorbs light in the thylakoid membrane."],["Photolysis","Splitting water using light energy, which releases oxygen."],["ATP","The molecule cells use as their energy currency."],["NADPH","An electron carrier made in the light reactions and used in the Calvin cycle."],["Electron transport chain","A series of proteins that pass electrons along and release energy."]],
+"When a water plant like Elodea is placed in bright light, tiny bubbles of oxygen rise from its leaves. That oxygen came from water being split in the light reactions.",
+"The light reactions happen in the thylakoids. They split water, release oxygen and make ATP and NADPH."],
+["The Calvin Cycle","The second stage uses the energy from ATP and NADPH to build sugar from carbon dioxide.",
+["The <b>Calvin cycle</b> takes place in the <b>stroma</b>. It does not use light directly, so it is also called the light-independent reactions, but it needs the ATP and NADPH made in the light reactions. That is why it stops soon after the light is turned off.",
+"First comes <b>carbon fixation</b>. The enzyme <b>rubisco</b> attaches carbon dioxide to a five carbon molecule called <b>RuBP</b>. Next, ATP and NADPH are used to change the new molecules into <b>G3P</b>, a three carbon sugar. Most of the G3P is used to rebuild RuBP so the cycle can keep going.",
+"For every three CO₂ molecules that enter the cycle, one G3P leaves to be used by the plant. Two G3P molecules join to form one glucose, so it takes six turns of the cycle to make one glucose. The plant uses glucose for energy, and builds starch and cellulose from it."],
+[["Calvin cycle","The second stage of photosynthesis. It uses ATP and NADPH to build sugar from CO₂."],["Carbon fixation","Attaching carbon from CO₂ to an organic molecule."],["Rubisco","The enzyme that attaches CO₂ to RuBP."],["RuBP","The five carbon molecule that CO₂ attaches to."],["G3P","A three carbon sugar made in the Calvin cycle. Two G3P make one glucose."],["Light-independent reactions","Another name for the Calvin cycle."]],
+"A potato plant makes sugar in its leaves with the Calvin cycle. The sugar travels down to the underground tuber, where it is stored as starch. That is the starch you eat when you eat a potato.",
+"The Calvin cycle happens in the stroma. It fixes CO₂ into G3P using ATP and NADPH, and six turns make one glucose."],
+["What Affects It","Plants do not photosynthesize at the same speed all the time. Several factors can speed it up or slow it down.",
+["The <b>rate</b> of photosynthesis depends on <b>light intensity</b>, <b>carbon dioxide concentration</b>, <b>temperature</b> and <b>water</b>. More light or CO₂ usually increases the rate, until the rate levels off because something else becomes the <b>limiting factor</b>, the one in shortest supply.",
+"Photosynthesis uses enzymes, so temperature matters. The rate rises as it warms up, then drops quickly when it is too hot because enzymes <b>denature</b> (change shape and stop working). On hot, dry days plants close their stomata to save water, which also keeps CO₂ out and slows photosynthesis.",
+"The color of light matters too. Chlorophyll absorbs red and blue light best, so photosynthesis is fastest in red and blue light and slowest in green light. Scientists can measure the rate by counting oxygen bubbles from a plant such as <b>Elodea</b> in water, or by measuring how much CO₂ is used."],
+[["Rate","How fast something happens."],["Light intensity","How bright the light is."],["Limiting factor","The factor in shortest supply, which limits how fast a process can go."],["Denature","When an enzyme changes shape and stops working, often because of heat."],["Elodea","A water plant often used to measure the rate of photosynthesis."]],
+"A class puts an Elodea plant at different distances from a lamp. Close to the lamp it makes many bubbles. As the lamp moves farther away, there are fewer bubbles, showing that light intensity changes the rate.",
+"Light, CO₂, temperature and water affect the rate. The limiting factor is the one in shortest supply."],
+["Photosynthesis & Respiration","Photosynthesis stores energy in sugar. Cellular respiration releases it again. Together they move matter and energy through living things.",
+["<b>Cellular respiration</b> is the process cells use to release energy from glucose. Its equation is <b>C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ATP</b>. It happens in the <b>mitochondria</b> of almost all cells, including plant cells. It is almost the reverse of photosynthesis.",
+"The products of one process are the reactants of the other. Photosynthesis makes glucose and oxygen, and respiration uses them. Respiration makes carbon dioxide and water, and photosynthesis uses them. Matter is recycled in this <b>cycle</b>, but energy flows one way: from the sun, into chemical energy, and out as heat.",
+"Plants do both. In daylight, a healthy plant photosynthesizes faster than it respires, so it releases extra oxygen and stores sugar. At night it only respires. <b>Heterotrophs</b> like animals cannot photosynthesize, so they get glucose by eating autotrophs or other consumers. These links make up the <b>carbon cycle</b>."],
+[["Cellular respiration","The process that releases energy from glucose and makes ATP."],["Mitochondria","The organelles where most cellular respiration happens."],["Heterotroph","An organism that gets food by eating other organisms."],["Carbon cycle","The movement of carbon between the air, living things and the ground."],["Cycle of matter","Matter is reused again and again, but energy is not."]],
+"A rabbit eats clover. The clover made glucose by photosynthesis. The rabbit breathes in oxygen and uses respiration to release energy from the glucose. It breathes out CO₂, which the clover can use again.",
+"Photosynthesis and respiration are opposite processes. Matter cycles between them, and energy flows through."]
+];
+const PH_D=[
+{easy:[["What do plants make during photosynthesis?","Glucose and oxygen","Carbon dioxide and water","Protein and salt","Soil and water"],["What energy source does photosynthesis use?","Light","Heat from soil","Wind","Sound"],["Which gas do plants take in for photosynthesis?","Carbon dioxide","Oxygen","Nitrogen","Helium"],["What are tiny pores in a leaf called?","Stomata","Roots","Veins","Seeds"],["An organism that makes its own food is called a...","Producer","Consumer","Decomposer","Predator"]],
+ mid:[["Which equation shows photosynthesis?","6CO₂ + 6H₂O + light → C₆H₁₂O₆ + 6O₂","C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O","6O₂ + 6H₂O → 6CO₂ + C₆H₁₂O₆","CO₂ + O₂ → H₂O"],["Which are the reactants of photosynthesis?","Carbon dioxide and water","Glucose and oxygen","Oxygen and water","Glucose and carbon dioxide"],["Where does the oxygen from photosynthesis leave the leaf?","Through the stomata","Through the roots","Through the stem bark","Through the flower"],["Plants store extra glucose as...","Starch","Chlorophyll","Oxygen","Rubisco"],["What is an autotroph?","An organism that makes its own food","An organism that eats plants","An organism that breaks down dead matter","An organism that only lives in water"]],
+ hard:[["Why is photosynthesis important for most food chains?","It captures light energy as chemical energy that producers pass on","It breaks down dead plants","It makes water for consumers","It creates heat for animals"],["Which statement about the products of photosynthesis is correct?","Glucose stores energy and oxygen is a by-product","Both are gases","Both are sugars","Oxygen stores the energy"],["Which of these can photosynthesize?","Algae","Mushrooms","Rabbits","Earthworms"],["Cellulose, which makes cell walls, is built from...","Glucose made in photosynthesis","Oxygen","Carbon dioxide gas only","Chlorophyll"],["Why must a plant take in water and carbon dioxide?","They are the raw materials used to build glucose","They are waste products it must get rid of","They provide the light energy","They are used to make chlorophyll only"]]},
+{easy:[["Where does photosynthesis happen in a plant cell?","Chloroplast","Nucleus","Cell wall","Vacuole"],["What color light does chlorophyll reflect?","Green","Red","Blue","Purple"],["What is the green pigment in plants called?","Chlorophyll","Cellulose","Starch","Glucose"],["Which tissue carries water up from the roots?","Xylem","Phloem","Cuticle","Stomata"],["What do guard cells control?","Opening and closing of stomata","Water in the roots","The color of the leaf","The seed size"]],
+ mid:[["What is a stack of thylakoids called?","Granum","Stroma","Nucleus","Vacuole"],["What is the fluid inside a chloroplast called?","Stroma","Cytoplasm","Plasma","Sap"],["Which tissue carries sugar through the plant?","Phloem","Xylem","Epidermis","Cuticle"],["Why do leaves turn yellow and orange in fall?","Chlorophyll breaks down and other pigments show","The leaves make more chlorophyll","Roots stop making water","Leaves make more oxygen"],["Which colors of light does chlorophyll absorb best?","Red and blue","Green and yellow","Only green","Only white"]],
+ hard:[["Where in the leaf are most chloroplasts found?","Mesophyll cells","Waxy cuticle","Root hairs","Bark"],["Chlorophyll is located in the...","Thylakoid membranes","Cell wall","Nucleus","Stroma only"],["Which structure lets CO₂ in but can close to save water?","Stomata with guard cells","Cuticle","Xylem","Phloem"],["Why is the leaf cuticle waxy?","To reduce water loss","To absorb light","To make glucose","To pull water from the soil"],["A leaf looks green because chlorophyll...","Reflects green light","Absorbs green light","Makes green sugar","Stores green water"]]},
+{easy:[["Where do the light reactions happen?","Thylakoid membranes","Nucleus","Cell wall","Roots"],["Which gas is released when water is split?","Oxygen","Carbon dioxide","Nitrogen","Methane"],["What do the light reactions need?","Light","Darkness","Sugar","Soil"],["What does ATP stand for?","Adenosine triphosphate","Active tissue protein","Atom transfer particle","Acid to plant"],["The light reactions make oxygen, ATP and...","NADPH","Starch","Cellulose","Rubisco"]],
+ mid:[["What is photolysis?","Splitting water using light","Making sugar from CO₂","Breaking down starch","Absorbing soil water"],["What happens to the electrons chlorophyll gets from light?","They are energized and move along a transport chain","They become glucose","They turn into oxygen","They are stored as starch"],["Which are products of the light reactions?","ATP, NADPH and oxygen","Glucose and CO₂","Starch and water","RuBP and G3P"],["Where does the oxygen released in photosynthesis come from?","Water","Carbon dioxide","Glucose","Chlorophyll"],["What carries energy from the light reactions to the Calvin cycle?","ATP and NADPH","Oxygen","Starch","Chlorophyll"]],
+ hard:[["Why does the light reaction need water?","It replaces the electrons chlorophyll loses","It is the energy source","It becomes glucose directly","It makes chlorophyll"],["What is the job of the electron transport chain?","Use the energy of moving electrons to make ATP and NADPH","Make glucose","Absorb carbon dioxide","Release stored starch"],["What would happen to the light reactions in complete darkness?","They stop","They speed up","They make more glucose","They make more chlorophyll"],["Which statement about the light reactions is true?","They make no sugar","They happen in the stroma","They use up oxygen","They make carbon dioxide"],["A photosystem is a group of...","Pigments and proteins that absorb light","Stomata","Starch grains","Root cells"]]},
+{easy:[["Where does the Calvin cycle happen?","Stroma","Thylakoid membrane","Nucleus","Cell wall"],["The Calvin cycle uses CO₂ to build...","Sugar","Oxygen","Water","Chlorophyll"],["What does the Calvin cycle need from the light reactions?","ATP and NADPH","Oxygen","Water","Starch"],["What is the three carbon sugar made in the Calvin cycle?","G3P","RuBP","ATP","NADPH"],["Which enzyme fixes carbon dioxide?","Rubisco","Amylase","Lipase","Pepsin"]],
+ mid:[["What is carbon fixation?","Attaching CO₂ carbon to an organic molecule","Splitting water","Making oxygen","Absorbing light"],["Another name for the Calvin cycle is the...","Light-independent reactions","Light reactions","Electron chain","Photolysis"],["What does CO₂ attach to in the Calvin cycle?","RuBP","ATP","Chlorophyll","Water"],["How many G3P molecules are needed to make one glucose?","Two","One","Six","Twelve"],["What happens to most G3P in the Calvin cycle?","It is used to rebuild RuBP","It leaves the plant","It turns into oxygen","It turns into chlorophyll"]],
+ hard:[["How many turns of the Calvin cycle make one glucose?","Six","One","Three","Twelve"],["Why does the Calvin cycle stop soon after the light goes off?","It runs out of ATP and NADPH","It needs oxygen","The stroma disappears","Rubisco is destroyed"],["How many CO₂ must enter the cycle for one G3P to leave?","Three","One","Two","Six"],["Which pair correctly matches a stage with its location?","Calvin cycle - stroma","Light reactions - stroma","Calvin cycle - thylakoid membrane","Photolysis - stroma"],["Which statement is true about rubisco?","It is an enzyme that attaches CO₂ to RuBP","It is a pigment","It is a type of sugar","It is a gas"]]},
+{easy:[["Which factor can make photosynthesis faster?","More light","Less light","No water","No carbon dioxide"],["Which type of light is best for photosynthesis?","Red and blue","Green","Only yellow","No light"],["What do plants need from the soil for photosynthesis?","Water","Oxygen","Light","Glucose"],["What can you count to measure the rate in Elodea?","Oxygen bubbles","Leaves","Roots","Flowers"],["What happens to photosynthesis in very low light?","It slows down","It speeds up","It makes more oxygen","It stops needing water"]],
+ mid:[["What is a limiting factor?","The factor in shortest supply that limits the rate","The factor that is the most plentiful","A type of enzyme","A type of pigment"],["What happens when a graph of rate vs light levels off?","Another factor is now limiting the rate","Photosynthesis has stopped forever","The plant is dead","Light is not needed"],["Why does a very high temperature slow photosynthesis?","Enzymes denature","Plants make more chlorophyll","CO₂ disappears","Water turns to gas in the soil"],["Why do plants close stomata on hot dry days?","To save water","To let in more CO₂","To make more oxygen","To stop photosynthesis forever"],["Which color of light gives the slowest photosynthesis?","Green","Red","Blue","Violet"]],
+ hard:[["A plant is in bright light but has little CO₂. What is the limiting factor?","Carbon dioxide","Light","Oxygen","Chlorophyll"],["Closing stomata saves water but also...","Reduces CO₂ entering, slowing photosynthesis","Increases CO₂ entering","Makes more oxygen","Raises the light intensity"],["In an Elodea experiment, moving the lamp farther away will...","Decrease the bubbles","Increase the bubbles","Not change anything","Stop respiration"],["Why does the rate of photosynthesis rise then fall as temperature increases?","Enzymes work faster until they denature","Light gets weaker","Water becomes carbon dioxide","Chlorophyll becomes green"],["Which change would increase the rate when light is already the limiting factor?","Increase the light intensity","Add more CO₂","Add water","Lower the temperature"]]},
+{easy:[["Which process releases energy from glucose?","Cellular respiration","Photosynthesis","Photolysis","Evaporation"],["Where does most cellular respiration happen?","Mitochondria","Chloroplasts","Cell wall","Nucleus"],["Which gas do cells use in respiration?","Oxygen","Carbon dioxide","Nitrogen","Hydrogen"],["Which gas is made in respiration?","Carbon dioxide","Oxygen","Helium","Methane"],["An organism that cannot make its own food is a...","Heterotroph","Autotroph","Producer","Chloroplast"]],
+ mid:[["The equation for cellular respiration is...","C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ATP","6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂","CO₂ + H₂O → O₂","6O₂ → 6CO₂"],["How are photosynthesis and respiration related?","The products of one are the reactants of the other","They are exactly the same","They never happen in the same organism","Only plants do respiration"],["Do plants carry out cellular respiration?","Yes, all the time","No, only animals do","Only at night","Only in the roots"],["What flows through an ecosystem in one direction?","Energy","Carbon","Water","Oxygen"],["Which are the products of respiration?","Carbon dioxide, water and ATP","Glucose and oxygen","Starch and water","Oxygen and ATP only"]],
+ hard:[["During the day a healthy plant releases extra oxygen because...","Photosynthesis happens faster than respiration","It stops respiring","It stops photosynthesizing","It makes oxygen from glucose"],["At night, a plant...","Respires but cannot photosynthesize","Photosynthesizes more","Stops all chemical reactions","Makes glucose without light"],["Why do animals depend on photosynthesis?","They get glucose and oxygen that come from producers","They make their own chlorophyll","They are autotrophs","They use stomata"],["What is the main difference between how matter and energy move in ecosystems?","Matter is recycled, energy flows one way","Energy is recycled, matter flows one way","Both are recycled","Neither moves"],["Which step moves carbon from the air into living things?","Photosynthesis","Respiration","Decomposition","Evaporation"]]}
+];
+const PH_BONUS={
+ easy:[["Plants are green because chlorophyll reflects which color?","Green","Red","Blue","Black"],["What do we call the sugar plants make?","Glucose","Salt","Oil","Protein"],["Plants release which gas we breathe in?","Oxygen","Carbon dioxide","Nitrogen","Smoke"],["Which part of a plant takes in water?","Roots","Flowers","Seeds","Petals"],["Which is a producer?","Grass","Cow","Lion","Mushroom"],["Where does photosynthesis mostly happen in a plant?","Leaves","Roots","Seeds","Bark"]],
+ mid:[["Which organelle contains chlorophyll?","Chloroplast","Mitochondrion","Nucleus","Ribosome"],["Which stage of photosynthesis makes ATP and NADPH?","Light reactions","Calvin cycle","Respiration","Digestion"],["Which stage makes G3P?","Calvin cycle","Light reactions","Photolysis","Glycolysis"],["Which two gases are exchanged through stomata?","CO₂ and O₂","N₂ and H₂","He and Ne","CH₄ and CO"],["Which is the limiting factor if a plant is in the dark?","Light","Carbon dioxide","Oxygen","Chlorophyll"],["Which process is the reverse of photosynthesis?","Cellular respiration","Evaporation","Digestion","Photolysis"]],
+ hard:[["Where do the ATP and NADPH used by the Calvin cycle come from?","The light reactions","The nucleus","The mitochondria","The cell wall"],["Why do plants not use green light well?","Chlorophyll reflects most of it","Green light has no energy","Leaves are too thick","It is blocked by the cuticle"],["Which best describes rubisco's role?","Fixes CO₂ to RuBP","Splits water","Makes ATP in thylakoids","Absorbs red light"],["What would happen to oxygen release if the stomata stayed closed all day?","It would drop because CO₂ cannot get in","It would increase","It would not change","It would turn to CO₂"],["Which pair are both products of the light reactions?","O₂ and ATP","Glucose and O₂","CO₂ and NADPH","Starch and ATP"],["Which describes the flow of energy in the photosynthesis-respiration cycle?","Sun to glucose to heat","Heat to glucose to sun","Glucose to sun to heat","Oxygen to sun"]]
+};
+/* ---- unit switching: the arrays used by Practice & Study and Free Study are replaced in place ---- */
+const UN={
+  eco:{n:'Unit 3: Ecology',SECS:JSON.parse(JSON.stringify(SECS)),LES:JSON.parse(JSON.stringify(LES)),D:JSON.parse(JSON.stringify(D)),BONUS:JSON.parse(JSON.stringify(BONUS))},
+  pho:{n:'Unit 4: Photosynthesis',SECS:PH_SECS,LES:PH_LES,D:PH_D,BONUS:PH_BONUS}
+};
+let curUnit='pho';
+const UNAME=()=>UN[curUnit].n;
+function setUnit(u){
+  if(!UN[u])u='pho';curUnit=u;try{localStorage.setItem('mrv_unit',u)}catch(e){}
+  const U=UN[u],cl=x=>JSON.parse(JSON.stringify(x));
+  SECS.length=0;SECS.push(...U.SECS);LES.length=0;LES.push(...cl(U.LES));D.length=0;D.push(...cl(U.D));
+  ['easy','mid','hard'].forEach(l=>{BONUS[l].length=0;BONUS[l].push(...cl(U.BONUS[l]))});
+  doneSecs=[];sec=0;qi=0;sc=0;lsec=0;
+  try{const e=$('ecow');if(e)e.style.display=u==='eco'?'':'none'}catch(x){}
+  const us=$('usel');if(us)us.value=u==='pho'?'4':'3';
+  try{FS.qs=[];FS.ci=0;FS.fl=false;fsBuild();fsPaint()}catch(x){}
+  try{const fu=$('fsunit');if(fu)fu.value=u==='pho'?'4':'3'}catch(x){}
+  try{setMode(mode)}catch(x){try{stages()}catch(y){}}
+}
+(function(){
+  const us=$('usel');if(!us)return;
+  us.innerHTML='<option value="4">Unit 4: Photosynthesis</option><option value="3">Unit 3: Ecology</option><option value="1">Unit 1: Scientific Skills</option><option value="2">Unit 2: Scientific Method</option>';
+  us.onchange=()=>{
+    const v=us.value;
+    if(v==='4'||v==='3'){$('uerr').classList.add('hide');$('u3').classList.remove('hide');setUnit(v==='4'?'pho':'eco')}
+    else{$('uname').textContent=us.options[us.selectedIndex].text;$('uerr').classList.remove('hide');$('u3').classList.add('hide')}
+  };
+})();
+/* Free Study gets the same unit picker */
+function fsBuild(){const s=$('fssec');if(!s)return;s.innerHTML=LES.map((l,i)=>'<option value="'+i+'">'+(i+1)+'. '+esc(l[0])+'</option>').join('')+'<option value="all">All sections (quiz mix)</option>'}
+(function(){
+  const r=document.querySelector('#freestudy .v15r');if(!r||$('fsunit'))return;
+  const s=document.createElement('select');s.className='field';s.id='fsunit';s.style.maxWidth='240px';s.innerHTML='<option value="4">Unit 4: Photosynthesis</option><option value="3">Unit 3: Ecology</option>';r.prepend(s);
+  s.onchange=()=>setUnit(s.value==='4'?'pho':'eco');
+})();
+document.querySelectorAll('.step p').forEach(p=>{if(/Unit 3: Ecology/.test(p.textContent))p.textContent='Read the lessons and practice Unit 4: Photosynthesis.'});
+setUnit('pho');
 
 /* ===================== end v9 ===================== */
 $('hcoin').appendChild(coin(MAIN,'coin'));$('hvcc').appendChild(coin(GOLD,'coin','gold'));
