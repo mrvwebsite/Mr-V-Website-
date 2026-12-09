@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATC Voice Box</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a radio in a dark control tower, plain labels
+IDEA: an aviation radio panel: frequency window, transmit button, signal meter
+PICTURE: big amber frequency readout over a live waveform that moves while ATC talks
+COLOUR+TYPE: night slate, amber digits, cyan signal, green transmit; Inter Tight + Inter + JetBrains Mono
+LAYOUT: one centred column: radio, text box, controls, quick phrases, log */
+:root{color-scheme:dark;--bg:#070b0e;--card:#0f171d;--line:#22313b;--ink:#e8f0f4;--dim:#8fa3ae;--amber:#ffb224;--cyan:#41d1ff;--green:#3ee27f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(900px 500px at 50% -10%,#12324a,transparent),var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:680px;margin:0 auto;padding:clamp(18px,4vw,40px) 16px 48px}
+h1{font:800 clamp(30px,6vw,44px)/1.05 'Inter Tight',system-ui,sans-serif;margin:0 0 6px}
+.sub{color:var(--dim);margin:0 0 22px}
+.radio{background:linear-gradient(180deg,#0d151b,#070c10);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 24px 60px -30px #000}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.freq{font:700 clamp(36px,9vw,52px)/1 'JetBrains Mono',monospace;color:var(--amber);text-shadow:0 0 22px rgba(255,178,36,.35);letter-spacing:-1px}
+.fac{text-align:right;color:var(--dim);font-size:13px}.fac b{display:block;color:var(--ink);font-size:15px}
+.wave{display:flex;gap:3px;height:46px;align-items:center;margin:14px 0 4px}
+.wave i{flex:1;height:4px;border-radius:3px;background:var(--cyan);opacity:.35;transition:height .08s}
+.wave.on i{opacity:1}
+.live{font:600 12px Inter;color:var(--dim);display:flex;gap:8px;align-items:center}.live::before{content:'';width:9px;height:9px;border-radius:50%;background:#33414a}
+.live.on{color:var(--green)}.live.on::before{background:var(--green);box-shadow:0 0 10px var(--green)}
+textarea{width:100%;margin-top:14px;min-height:110px;resize:vertical;font:16px/1.5 Inter;color:var(--ink);background:#060a0d;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+textarea:focus-visible,select:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+button{font:600 15px Inter;color:var(--ink);background:#17222a;border:1px solid var(--line);border-radius:12px;min-height:46px;padding:0 16px;cursor:pointer;transition:transform .12s}
+button:active{transform:scale(.97)}
+#tx{flex:1;background:linear-gradient(180deg,#4ff08d,#2ec46a);color:#032311;border:0;font-size:16px}
+#tx.busy{background:linear-gradient(180deg,#ffcf5a,#f0a91c)}
+.ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin-top:16px}
+label{font-size:13px;color:var(--dim);display:grid;gap:4px}
+select{font:15px Inter;color:var(--ink);background:#060a0d;border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 10px}
+input[type=range]{width:100%;accent-color:var(--cyan);height:28px}
+.sw{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:14px;min-height:44px}
+.sw input{width:20px;height:20px;accent-color:var(--cyan)}
+h2{font:700 18px 'Inter Tight',system-ui,sans-serif;margin:26px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:40px;font-size:13.5px;font-weight:500;text-align:left}
+.log{display:grid;gap:8px}.log div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:14px;display:flex;justify-content:space-between;gap:10px}
+.log small{color:var(--dim);font-family:'JetBrains Mono',monospace;white-space:nowrap}
+.note{font-size:13px;color:var(--dim);margin-top:22px}
+@media(max-width:520px){.ctl{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style></head><body>
+<main>
+<h1>ATC Voice Box</h1>
+<p class="sub">Type anything and the tower reads it out over the radio.</p>
+<section class="radio" aria-label="Radio">
+ <div class="top"><div><div class="live" id="live">STANDBY</div><div class="freq" id="freq">118.700</div></div><div class="fac"><b id="facn">Riverside Tower</b>Voice: <span id="vname">loading…</span></div></div>
+ <div class="wave" id="wave" aria-hidden="true"></div>
+ <textarea id="txt" aria-label="What ATC should say">Skyline 482, wind 090 degrees 8 knots, runway 09, cleared for takeoff.</textarea>
+ <div class="row"><button id="tx">Transmit</button><button id="stop">Stop</button></div>
+ <div class="ctl">
+  <label>Voice<select id="voice"></select></label>
+  <label>Station<select id="station"><option value="118.700|Riverside Tower">Tower · 118.700</option><option value="121.900|Riverside Ground">Ground · 121.900</option><option value="121.650|Riverside Delivery">Delivery · 121.650</option><option value="119.100|Riverside Approach">Approach · 119.100</option><option value="132.600|Lakeview Center">Center · 132.600</option></select></label>
+  <label>Speed <span id="rv">1.08</span><input type="range" id="rate" min="0.6" max="1.6" step="0.02" value="1.08"></label>
+  <label>Pitch <span id="pv">0.88</span><input type="range" id="pitch" min="0.5" max="1.5" step="0.02" value="0.88"></label>
+  <label class="sw"><input type="checkbox" id="fx" checked> Radio static and squelch</label>
+  <label class="sw"><input type="checkbox" id="phr" checked> Say numbers like a controller ("niner")</label>
+ </div>
+</section>
+<h2>Quick calls</h2>
+<div class="chips" id="chips"></div>
+<h2>Transmissions</h2>
+<div class="log" id="log"><div><span style="color:var(--dim)">Nothing sent yet.</span></div></div>
+<p class="note">The voice comes from your device's built-in text-to-speech, so it sounds different on each phone or browser. Pick another one under Voice. The airport and callsign are made up.</p>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const QUICK=['Skyline 482, cleared for takeoff runway 09.','Skyline 482, taxi to holding point runway 09 via Alpha, QNH 1013.','Skyline 482, climb flight level 360, proceed direct Lakeview.','Skyline 482, turn left heading 270, descend 3000 feet.','Skyline 482, cleared to land runway 09, wind 080 degrees 6 knots.','All stations, Riverside Tower, information Bravo is now current.','Skyline 482, go around, I say again, go around.','Skyline 482, contact Ground 121.9, good day.'];
+$('#chips').innerHTML=QUICK.map((q,i)=>`<button data-i="${i}">${q.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</button>`).join('');
+$('#chips').onclick=e=>{const b=e.target.closest('button');if(b){$('#txt').value=QUICK[+b.dataset.i];transmit()}};
+const wave=$('#wave');for(let i=0;i<40;i++)wave.appendChild(document.createElement('i'));const bars=[...wave.children];
+const NUM={0:'zero',1:'one',2:'two',3:'tree',4:'four',5:'fife',6:'six',7:'seven',8:'eight',9:'niner'};
+const dg=s=>s.split('').map(c=>NUM[c]).join(' ');
+function speakify(s){return s.replace(/flight level (\d+)/gi,(m,d)=>'flight level '+dg(d)).replace(/\b(\d)000\b/g,(m,d)=>NUM[d]+' thousand').replace(/\b(\d+)\.(\d+)\b/g,(m,a,b)=>dg(a)+' decimal '+dg(b)).replace(/\b\d{2,}\b/g,dg).replace(/\b\d\b/g,m=>NUM[m]).replace(/\bQNH\b/g,'Q N H').replace(/\bILS\b/g,'I L S').replace(/\bATIS\b/g,'atis')}
+let voices=[];const synth=window.speechSynthesis;
+function loadVoices(){if(!synth)return;voices=synth.getVoices().filter(v=>/^en/i.test(v.lang));const sel=$('#voice');const cur=sel.value;
+ sel.innerHTML=voices.map((v,i)=>`<option value="${i}">${v.name.replace(/</g,'')} (${v.lang})</option>`).join('')||'<option>Default voice</option>';
+ if(cur&&voices[+cur])sel.value=cur;else{const pref=[/Daniel/,/Google UK English Male/,/Alex/,/Fred/,/Male/i,/en-GB/];for(const r of pref){const k=voices.findIndex(v=>r.test(v.name)||r.test(v.lang));if(k>=0){sel.value=k;break}}}
+ $('#vname').textContent=voices[+sel.value]?voices[+sel.value].name:'default'}
+if(synth){loadVoices();synth.onvoiceschanged=loadVoices}else{$('#vname').textContent='not supported here'}
+$('#voice').onchange=()=>{$('#vname').textContent=voices[+$('#voice').value]?voices[+$('#voice').value].name:'default'};
+$('#rate').oninput=e=>$('#rv').textContent=(+e.target.value).toFixed(2);$('#pitch').oninput=e=>$('#pv').textContent=(+e.target.value).toFixed(2);
+$('#station').onchange=e=>{const[f,n]=e.target.value.split('|');$('#freq').textContent=f;$('#facn').textContent=n};
+let ac=null,noise=null,hissG=null;
+function audio(){if(ac)return;try{ac=new(window.AudioContext||window.webkitAudioContext)();const sr=ac.sampleRate,b=ac.createBuffer(1,sr*2,sr),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;noise=b;
+ const s=ac.createBufferSource();s.buffer=b;s.loop=true;const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=1800;f.Q.value=1.1;hissG=ac.createGain();hissG.gain.value=0;s.connect(f).connect(hissG).connect(ac.destination);s.start()}catch(e){ac=null}}
+function squelch(len){if(!ac||!$('#fx').checked)return;const s=ac.createBufferSource();s.buffer=noise;const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=2300;const g=ac.createGain(),t=ac.currentTime;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+len);s.connect(f).connect(g).connect(ac.destination);s.start(t,Math.random());s.stop(t+len+.05)}
+function hiss(on){if(hissG)hissG.gain.setTargetAtTime(on&&$('#fx').checked?.03:0,ac.currentTime,.05)}
+let talking=false,raf=0;
+function anim(){bars.forEach((b,i)=>b.style.height=(talking?6+Math.random()*38*Math.abs(Math.sin(performance.now()/180+i*.5)):4)+'px');if(talking)raf=requestAnimationFrame(anim)}
+function setLive(on){talking=on;wave.classList.toggle('on',on);$('#live').classList.toggle('on',on);$('#live').textContent=on?'TRANSMITTING':'STANDBY';$('#tx').classList.toggle('busy',on);$('#tx').textContent=on?'On air…':'Transmit';cancelAnimationFrame(raf);anim()}
+function logIt(t){const l=$('#log');if(l.querySelector('span[style]'))l.innerHTML='';const d=document.createElement('div');const s=document.createElement('span');s.textContent=t;const tm=document.createElement('small');const n=new Date();tm.textContent=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');d.append(s,tm);l.prepend(d);while(l.children.length>12)l.lastChild.remove()}
+function transmit(){const text=$('#txt').value.trim();if(!text)return;audio();if(ac&&ac.state==='suspended')ac.resume();logIt(text);
+ if(!synth){setLive(true);squelch(.12);hiss(true);setTimeout(()=>{hiss(false);squelch(.25);setLive(false)},Math.max(1500,text.split(' ').length*380));return}
+ synth.cancel();const u=new SpeechSynthesisUtterance($('#phr').checked?speakify(text):text);const v=voices[+$('#voice').value];if(v)u.voice=v;u.rate=+$('#rate').value;u.pitch=+$('#pitch').value;
+ let done=false;const end=()=>{if(done)return;done=true;hiss(false);squelch(.25);setLive(false)};u.onend=end;u.onerror=end;
+ setLive(true);squelch(.12);hiss(true);setTimeout(()=>synth.speak(u),140);setTimeout(end,Math.max(4000,text.length*140))}
+$('#tx').onclick=transmit;$('#stop').onclick=()=>{if(synth)synth.cancel();hiss(false);setLive(false)};
+$('#txt').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();transmit()}});
+anim();
+}
+</script>
+</body></html>
