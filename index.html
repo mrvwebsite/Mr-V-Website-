@@ -14883,6 +14883,150 @@ function fsBuild(){const s=$('fssec');if(!s)return;s.innerHTML=LES.map((l,i)=>'<
 document.querySelectorAll('.step p').forEach(p=>{if(/Unit 3: Ecology/.test(p.textContent))p.textContent='Read the lessons and practice Unit 4: Photosynthesis or Unit 5: Evolution.'});
 setUnit('pho');
 
+/* ===== V AI: Gemini through Firebase AI Logic (free tier) ===== */
+const GEM_FB={apiKey:"AIzaSyD1TCAIDpP-Pd1ijCOp-4AQTfV-nYz1lz0",authDomain:"mrvandernothdatawebsite.firebaseapp.com",databaseURL:"https://mrvandernothdatawebsite-default-rtdb.firebaseio.com",projectId:"mrvandernothdatawebsite",storageBucket:"mrvandernothdatawebsite.firebasestorage.app",messagingSenderId:"635502950777",appId:"1:635502950777:web:e13ea454d1661abfe917a8",measurementId:"G-YYXLQGG4ED"};
+const GEM_CDN='https://www.gstatic.com/firebasejs/12.5.0';
+const GEM_MODELS=['gemini-2.5-flash','gemini-2.5-flash-lite'];
+const GEM={ready:null,AI:null,ai:null,busy:false,lastErr:''};
+const gemCfg=()=>Object.assign({on:false,daily:15,dailyT:100,model:GEM_MODELS[0],site:''},(C.cls&&C.cls.ai)||{});
+const gemDay=()=>new Date().toLocaleDateString('en-CA');
+function gemLimit(){const c=gemCfg();return ME&&ME.role==='owner'?9999:ME&&ME.role==='teacher'?+c.dailyT:+c.daily}
+function gemUsed(){
+  if(!ME)return 0;
+  if(ME.role==='student'){const w=W(ME.id);return w.aiq&&w.aiq.d===gemDay()?w.aiq.n:0}
+  try{const o=JSON.parse(localStorage.getItem('mrv_aiq_'+ME.id)||'{}');return o.d===gemDay()?o.n:0}catch(e){return 0}
+}
+async function gemBump(){
+  const n=gemUsed()+1;
+  if(ME.role==='student'){const w=W(ME.id);w.aiq={d:gemDay(),n};await saveW(ME.id,w)}
+  else try{localStorage.setItem('mrv_aiq_'+ME.id,JSON.stringify({d:gemDay(),n}))}catch(e){}
+}
+function gemInit(){
+  if(GEM.ready)return GEM.ready;
+  GEM.ready=(async()=>{
+    const c=gemCfg();
+    const [A,AI,AC]=await Promise.all([import(GEM_CDN+'/firebase-app.js'),import(GEM_CDN+'/firebase-ai.js'),c.site?import(GEM_CDN+'/firebase-app-check.js'):Promise.resolve(null)]);
+    const app=A.initializeApp(GEM_FB,'mrvai');
+    if(AC&&c.site)AC.initializeAppCheck(app,{provider:new AC.ReCaptchaV3Provider(c.site),isTokenAutoRefreshEnabled:true});
+    GEM.AI=AI;GEM.ai=AI.getAI(app,{backend:new AI.GoogleAIBackend()});
+  })();
+  GEM.ready.catch(()=>{GEM.ready=null});
+  return GEM.ready;
+}
+function gemContext(){
+  try{return LES.map(l=>l[0]+': '+l[5]+' Key words: '+l[3].map(v=>v[0]+' = '+v[1]).join('; ')).join('\n').slice(0,6000)}catch(e){return ''}
+}
+const GEM_SYS=()=>"You are V, a friendly science tutor on Mr. V's class website for middle school students. Answer clearly in short paragraphs, usually under 150 words, at a middle school reading level. Use simple examples. The class is currently studying "+(typeof UNAME==='function'?UNAME():'science')+". Lesson notes you can use:\n"+gemContext()+"\nIf a student pastes a quiz or assignment question and asks for the answer, do not just give the letter or answer. Give a hint and explain the idea so they can work it out, then invite them to try. Never ask for or repeat personal information such as names, addresses, phone numbers, emails or school names. Politely refuse anything unsafe or not appropriate for school and steer back to learning. Be kind and encouraging. If you are not sure, say so. Do not claim to be human.";
+function gemClean(t){
+  let s=String(t||'').slice(0,600);
+  s=s.replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g,'[email removed]').replace(/\b(?:\+?1[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}\b/g,'[number removed]');
+  try{(ME&&ME.name||'').split(/\s+/).filter(x=>x.length>2).forEach(n=>{s=s.replace(new RegExp('\\b'+n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','gi'),'the student')})}catch(e){}
+  return s;
+}
+function gemMd(t){
+  const e=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const inl=x=>e(x).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/(^|[^*])\*([^*\s][^*]*)\*/g,'$1<i>$2</i>').replace(/`([^`]+)`/g,'<code>$1</code>');
+  const out=[];let list=false;
+  String(t).split('\n').forEach(line=>{
+    const m=/^\s*(?:[-*•]|\d+[.)])\s+(.*)$/.exec(line);
+    if(m){if(!list){out.push('<ul class="ailist">');list=true}out.push('<li>'+inl(m[1])+'</li>');return}
+    if(list){out.push('</ul>');list=false}
+    const h=/^#{1,4}\s+(.*)$/.exec(line);
+    if(h)out.push('<p><b>'+inl(h[1])+'</b></p>');else if(line.trim())out.push('<p>'+inl(line)+'</p>');
+  });
+  if(list)out.push('</ul>');return out.join('');
+}
+function gemHistory(skipLast){
+  const msgs=AIS.msgs.slice(0,skipLast?-1:undefined).slice(-9),h=[];
+  msgs.forEach(m=>{
+    const txt=(m.h||'').replace(/<[^>]+>/g,' ').replace(/&[a-z]+;/g,' ').replace(/\s+/g,' ').trim().slice(0,700);if(!txt)return;
+    const role=m.r==='me'?'user':'model';
+    if(h.length&&h[h.length-1].role===role)h[h.length-1].parts[0].text+=' '+txt;else h.push({role,parts:[{text:txt}]});
+  });
+  while(h.length&&h[0].role!=='user')h.shift();
+  if(h.length&&h[h.length-1].role==='user')h.pop();
+  return h;
+}
+function gemErr(e){
+  const m=String(e&&e.message||e);GEM.lastErr=m;
+  if(/429|quota|RESOURCE_EXHAUSTED|rate/i.test(m))return 'V AI is busy right now (the free limit was reached). Try again in a minute.';
+  if(/app.?check|403|permission|PERMISSION/i.test(m))return 'V AI is not allowed to answer yet (App Check or API setup).';
+  if(/404|not found|NOT_FOUND/i.test(m))return 'V AI model not found.';
+  if(/fetch|network|Failed to|import/i.test(m))return 'V AI could not connect.';
+  return 'V AI had a problem.';
+}
+async function gemStream(text,onText){
+  await gemInit();
+  const c=gemCfg(),names=[c.model].concat(GEM_MODELS.filter(x=>x!==c.model));let last;
+  for(const name of names){
+    try{
+      const model=GEM.AI.getGenerativeModel(GEM.ai,{model:name,systemInstruction:GEM_SYS(),generationConfig:{maxOutputTokens:700,temperature:.6}});
+      const chat=model.startChat({history:gemHistory(true)});
+      const res=await chat.sendMessageStream(gemClean(text));let all='';
+      for await(const ch of res.stream){all+=ch.text();onText(all)}
+      if(!all.trim())throw new Error('empty answer');return all;
+    }catch(e){last=e;if(!/404|not found|NOT_FOUND/i.test(String(e&&e.message)))break}
+  }
+  throw last;
+}
+const gemGeneric=r=>typeof r==='string'&&(/I did not understand that one|I am not sure about that one|Here is everything I can do|Did you mean - /.test(r)||(r.indexOf('<b>')===0&&r.indexOf('data-aia="quiz"')>0));
+aiAsk=function(text){
+  text=String(text||'').trim().slice(0,400);if(!text||!ME)return;
+  aiPush('me',esc(text));
+  const r=aiThink(text);
+  if(r===null){aiAnswer('abcd'.indexOf(text.trim().toLowerCase()[0]));return}
+  const c=gemCfg();
+  if(!(c.on&&gemGeneric(r))){setTimeout(()=>aiPush('bot',r),220);return}
+  const fb=(note)=>{AIS.msgs[idx]={r:'bot',h:r+(note?'<p class="ainote">'+esc(note)+'</p>':'')};aiPush2()};
+  const aiPush2=()=>{try{localStorage.setItem(AIKEY(),JSON.stringify(AIS.msgs))}catch(e){}AIS.sig='';renderAI()};
+  if(GEM.busy){flash('V AI is still answering the last question.');return}
+  if(gemUsed()>=gemLimit()){AIS.msgs.push({r:'bot',h:r+'<p class="ainote">You used all '+gemLimit()+' V AI answers for today. They come back tomorrow.</p>'});aiPush2();return}
+  GEM.busy=true;AIS.msgs.push({r:'bot',h:'<i>Thinking…</i>'});const idx=AIS.msgs.length-1;aiPush2();
+  const btns=r.indexOf('<b>')===0?((/<div class="aibtns">[\s\S]*<\/div>\s*$/.exec(r)||[''])[0]):'';
+  let t0=0;
+  gemStream(text,all=>{const n=Date.now();if(n-t0>180){t0=n;AIS.msgs[idx]={r:'bot',h:gemMd(all)};AIS.sig='';renderAI()}})
+    .then(async all=>{AIS.msgs[idx]={r:'bot',h:gemMd(all)+btns};aiPush2();await gemBump();gemNote()})
+    .catch(e=>{console.warn('V AI',e);fb(gemErr(e)+' Here is my built-in answer.')})
+    .finally(()=>{GEM.busy=false;gemNote()});
+};
+function gemNote(){
+  const w=$('aimsgs');if(!w)return;const box=w.closest('.aichat2');if(!box)return;
+  let n=$('gemnote');if(!n){n=document.createElement('div');n.id='gemnote';n.className='note';n.style.cssText='margin:8px 2px 0;font-size:.82rem';const inp=box.querySelector('.aiin');(inp||box).before(n)}
+  const c=gemCfg();
+  n.innerHTML=c.on?'V AI uses Google Gemini. '+Math.max(0,gemLimit()-gemUsed())+' answers left today. Do not type your name, phone, address or other private info.':'';
+}
+const _gemRAI=renderAI;renderAI=function(){_gemRAI.apply(this,arguments);try{gemNote()}catch(e){}};
+/* owner settings */
+function gemBox(){
+  const p=$('opanel');if(!p||$('gemown'))return;
+  const d=document.createElement('div');d.id='gemown';d.className='box';
+  d.innerHTML='<h3 style="margin:0 0 6px">V AI (Gemini)</h3><p class="note" style="margin:0 0 12px">Turns the AI Helper into a real AI. It uses the free Gemini tier through Firebase AI Logic. On the free tier Google may use chats to improve its products, so check your school rules first.</p>'+
+   '<label class="rowi"><input type="checkbox" id="gmon"> Turn on V AI for everyone</label>'+
+   '<div class="v15g" style="margin-top:10px"><div><label class="lab" for="gmd">Student answers per day</label><input class="field" id="gmd" type="number" min="1" max="500"></div><div><label class="lab" for="gmt">Teacher answers per day</label><input class="field" id="gmt" type="number" min="1" max="5000"></div><div><label class="lab" for="gmm">Model</label><input class="field" id="gmm" placeholder="gemini-2.5-flash"></div><div><label class="lab" for="gms">App Check site key (reCAPTCHA)</label><input class="field" id="gms" placeholder="6L..."></div></div>'+
+   '<div class="v15r"><button class="btn primary" id="gmsave">Save V AI</button><button class="btn light" id="gmtest">Test it</button><span class="note" id="gmmsg"></span></div><p class="note" id="gmuse" style="margin:6px 0 0"></p>';
+  p.insertBefore(d,p.firstElementChild?.nextSibling||null);
+  gemFill();
+}
+function gemFill(){
+  const c=gemCfg();if(!$('gmon')||document.activeElement&&/INPUT/.test(document.activeElement.tagName)&&$('gemown').contains(document.activeElement))return;
+  $('gmon').checked=!!c.on;$('gmd').value=c.daily;$('gmt').value=c.dailyT;$('gmm').value=c.model;$('gms').value=c.site||'';
+  let n=0;const d=gemDay();Object.values(C.wallets||{}).forEach(w=>{if(w&&w.aiq&&w.aiq.d===d)n+=w.aiq.n});$('gmuse').textContent='Student answers used today: '+n;
+}
+document.addEventListener('click',async e=>{
+  if(!ME||ME.role!=='owner')return;
+  if(e.target.closest('#gmsave')){
+    const cfg={on:$('gmon').checked,daily:Math.max(1,+$('gmd').value||15),dailyT:Math.max(1,+$('gmt').value||100),model:$('gmm').value.trim()||GEM_MODELS[0],site:$('gms').value.trim()};
+    askConfirm(cfg.on?'Turn V AI on?':'Save V AI settings?',cfg.on?'Students will chat with Google Gemini, up to '+cfg.daily+' answers a day each.':'V AI stays off.',async()=>{const ok=await put('cls','state',Object.assign({},C.cls,{ai:cfg}));GEM.ready=null;$('gmmsg').textContent=ok?'Saved.':'Could not save.'},{yesLabel:'Save'});
+  }
+  if(e.target.closest('#gmtest')){
+    const m=$('gmmsg');m.textContent='Testing…';GEM.ready=null;
+    try{const old=C.cls.ai;const s=$('gms').value.trim();C.cls.ai=Object.assign({},gemCfg(),{site:s,model:$('gmm').value.trim()||GEM_MODELS[0]});
+      const a=await gemStream('Say hello in one short sentence.',()=>{});C.cls.ai=old;m.textContent='It works: '+a.slice(0,80)}
+    catch(x){m.textContent=gemErr(x)+' Details: '+String(x&&x.message||x).slice(0,220)}
+  }
+});
+const _gemR=render;render=function(){_gemR.apply(this,arguments);try{if(ME&&ME.role==='owner'){gemBox();gemFill()}}catch(e){}};
+
 /* ===================== end v9 ===================== */
 $('hcoin').appendChild(coin(MAIN,'coin'));$('hvcc').appendChild(coin(GOLD,'coin','gold'));
 $('mrvhero').appendChild(coin(MRV,'mrvimg','mrv'));
