@@ -2336,6 +2336,7 @@ body.fx-invert{filter:invert(1)}
 .v15bug{border-left:4px solid #dc2626}
 
 </style>
+<style id="gemcss">.gemcur{display:inline-block;width:.55em;height:1em;vertical-align:-.15em;margin-left:2px;background:currentColor;border-radius:2px;animation:gemblink .8s steps(2) infinite}@keyframes gemblink{50%{opacity:0}}.ailist{margin:6px 0 6px 20px;padding:0}.ainote{opacity:.7;font-size:.85rem}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -14916,7 +14917,7 @@ function gemInit(){
 function gemContext(){
   try{return LES.map(l=>l[0]+': '+l[5]+' Key words: '+l[3].map(v=>v[0]+' = '+v[1]).join('; ')).join('\n').slice(0,6000)}catch(e){return ''}
 }
-const GEM_SYS=()=>"You are V, a friendly science tutor on Mr. V's class website for middle school students. Answer clearly in short paragraphs, usually under 150 words, at a middle school reading level. Use simple examples. The class is currently studying "+(typeof UNAME==='function'?UNAME():'science')+". Lesson notes you can use:\n"+gemContext()+"\nIf a student pastes a quiz or assignment question and asks for the answer, do not just give the letter or answer. Give a hint and explain the idea so they can work it out, then invite them to try. Never ask for or repeat personal information such as names, addresses, phone numbers, emails or school names. Politely refuse anything unsafe or not appropriate for school and steer back to learning. Be kind and encouraging. If you are not sure, say so. Do not claim to be human.";
+const GEM_SYS=()=>"You are V, the AI on Mr. V's class website for middle school students. You GENERATE fresh, original writing every time, never canned or repeated wording. You can explain science, tell short stories, make up brand new examples, scenarios, analogies, 'what if' situations, poems, riddles, dialogues, and quiz questions that never existed before, always in a way that helps learning and is fun. Write in a lively, natural voice at a middle school reading level. Keep most answers around 80 to 200 words unless the student asks for something longer. The class is currently studying "+(typeof UNAME==='function'?UNAME():'science')+". Lesson notes you can draw on:\n"+gemContext()+"\nIf a student pastes a quiz or assignment question and asks for the answer, give a hint and explain the idea instead of just the answer, then invite them to try. Never ask for or repeat personal information such as names, addresses, phone numbers, emails or school names. Politely decline anything unsafe or not appropriate for school and steer back to something fun to learn. If you are not sure of a fact, say so. Do not claim to be human.";
 function gemClean(t){
   let s=String(t||'').slice(0,600);
   s=s.replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g,'[email removed]').replace(/\b(?:\+?1[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}\b/g,'[number removed]');
@@ -14960,7 +14961,7 @@ async function gemStream(text,onText){
   const c=gemCfg(),names=[c.model].concat(GEM_MODELS.filter(x=>x!==c.model));let last;
   for(const name of names){
     try{
-      const model=GEM.AI.getGenerativeModel(GEM.ai,{model:name,systemInstruction:GEM_SYS(),generationConfig:{maxOutputTokens:700,temperature:.6}});
+      const model=GEM.AI.getGenerativeModel(GEM.ai,{model:name,systemInstruction:GEM_SYS(),generationConfig:{maxOutputTokens:1200,temperature:.95}});
       const chat=model.startChat({history:gemHistory(true)});
       const res=await chat.sendMessageStream(gemClean(text));let all='';
       for await(const ch of res.stream){all+=ch.text();onText(all)}
@@ -14976,18 +14977,27 @@ aiAsk=function(text){
   const r=aiThink(text);
   if(r===null){aiAnswer('abcd'.indexOf(text.trim().toLowerCase()[0]));return}
   const c=gemCfg();
-  if(!(c.on&&gemGeneric(r))){setTimeout(()=>aiPush('bot',r),220);return}
-  const fb=(note)=>{AIS.msgs[idx]={r:'bot',h:r+(note?'<p class="ainote">'+esc(note)+'</p>':'')};aiPush2()};
+  const toolRe=/\b(calculator|ruler|timer|notepad|stopwatch|presentation|slides?|assignment|quiz me|quiz on|vocab(ulary)? (for|on))\b/i;
+  const local=!c.on||AIS.quiz||toolRe.test(text)||(/\d/.test(text)&&!gemGeneric(r));
+  if(local){setTimeout(()=>aiPush('bot',r),220);return}
   const aiPush2=()=>{try{localStorage.setItem(AIKEY(),JSON.stringify(AIS.msgs))}catch(e){}AIS.sig='';renderAI()};
   if(GEM.busy){flash('V AI is still answering the last question.');return}
   if(gemUsed()>=gemLimit()){AIS.msgs.push({r:'bot',h:r+'<p class="ainote">You used all '+gemLimit()+' V AI answers for today. They come back tomorrow.</p>'});aiPush2();return}
-  GEM.busy=true;AIS.msgs.push({r:'bot',h:'<i>Thinking…</i>'});const idx=AIS.msgs.length-1;aiPush2();
-  const btns=r.indexOf('<b>')===0?((/<div class="aibtns">[\s\S]*<\/div>\s*$/.exec(r)||[''])[0]):'';
-  let t0=0;
-  gemStream(text,all=>{const n=Date.now();if(n-t0>180){t0=n;AIS.msgs[idx]={r:'bot',h:gemMd(all)};AIS.sig='';renderAI()}})
-    .then(async all=>{AIS.msgs[idx]={r:'bot',h:gemMd(all)+btns};aiPush2();await gemBump();gemNote()})
-    .catch(e=>{console.warn('V AI',e);fb(gemErr(e)+' Here is my built-in answer.')})
-    .finally(()=>{GEM.busy=false;gemNote()});
+  GEM.busy=true;AIS.msgs.push({r:'bot',h:'<span class="gemcur"></span>'});const idx=AIS.msgs.length-1;aiPush2();
+  /* typewriter: reveal the streamed text word by word, like it is being written live */
+  let target='',shown=0,done=false,timer=null,words=[];
+  const chips='<div class="aibtns">'+AIQ('Tell me more','Tell me more about that')+AIQ('Explain it simpler','Explain that in simpler words')+AIQ('Give a new example','Make up a brand new example about that')+AIQ('Quiz me','Quiz me')+'</div>';
+  const draw=fin=>{AIS.msgs[idx]={r:'bot',h:gemMd(words.slice(0,shown).join('')).replace(/(<\/[a-z]+>)?$/,m=>(fin?'':'<span class="gemcur"></span>')+m)+(fin?chips:'')};AIS.sig='';renderAI()};
+  const tick=()=>{
+    words=target.match(/\S+\s*|\s+/g)||[];
+    if(shown<words.length){const back=words.length-shown;shown+=Math.max(1,Math.ceil(back/10));if(shown>words.length)shown=words.length;draw(false)}
+    else if(done){clearInterval(timer);draw(true);aiPush2();gemNote()}
+  };
+  timer=setInterval(tick,45);
+  gemStream(text,all=>{target=all})
+    .then(async all=>{target=all;done=true;await gemBump()})
+    .catch(e=>{console.warn('V AI',e);clearInterval(timer);AIS.msgs[idx]={r:'bot',h:(shown>0?gemMd(words.slice(0,shown).join('')):'')+'<p class="ainote">'+esc(gemErr(e))+(shown?'':' Here is my built-in answer.')+'</p>'+(shown?'':r)};aiPush2()})
+    .finally(()=>{const w=setInterval(()=>{if(!timer||AIS.msgs[idx]&&!/gemcur/.test(AIS.msgs[idx].h)){clearInterval(w);GEM.busy=false;gemNote()}},100);setTimeout(()=>{clearInterval(w);GEM.busy=false},30000)});
 };
 function gemNote(){
   const w=$('aimsgs');if(!w)return;const box=w.closest('.aichat2');if(!box)return;
