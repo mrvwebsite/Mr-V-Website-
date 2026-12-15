@@ -15258,6 +15258,14 @@ document.addEventListener('keydown',e=>{if(!ZS.on||curTab!=='zoo'||/INPUT|TEXTAR
 setInterval(()=>{if(curTab==='zoo'&&!ZS.on&&!$('zsetup').dataset.built){$('zsetup').dataset.built='1';zSetup()}},400);
 const _z155=go;go=function(id){const r=_z155.apply(this,arguments);if(id==='zoo'&&!ZS.on)setTimeout(zSetup,30);return r};
 
+
+/* ---- home page cards for the new things ---- */
+(function(){
+  const g=document.querySelector('section.blk.dark .grid');if(!g||g.querySelector('[data-n155]'))return;
+  const card=(go,ic,t,p)=>'<div class="card" data-n155="1" data-go="'+go+'" style="cursor:pointer"><div class="ico"><svg class="i" aria-hidden="true"><use href="#e-'+ic+'"/></svg></div><h3>'+t+'</h3><p>'+p+'</p></div>';
+  g.insertAdjacentHTML('afterbegin',card('studyai','book','Study &amp; V AI (new)','Study Math, Science and Social Studies with timers, stories and quizzes, and chat with a real AI.')+card('zoo','gamepad','Animal Quiz (new)','Pick a cute animal and play true or false. Anyone can play, no log in needed.'));
+})();
+
 /* ===================== end v9 ===================== */
 $('hcoin').appendChild(coin(MAIN,'coin'));$('hvcc').appendChild(coin(GOLD,'coin','gold'));
 $('mrvhero').appendChild(coin(MRV,'mrvimg','mrv'));
