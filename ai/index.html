@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V AI | Mr. V</title>
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../vshared.css">
+<style>
+body{overflow:hidden}
+.aiapp{display:grid;grid-template-columns:270px 1fr;height:calc(100vh - 56px);height:calc(100dvh - 56px)}
+.sidebar{display:flex;flex-direction:column;gap:10px;padding:14px;background:rgba(255,255,255,.7);border-right:1px solid var(--line);overflow:hidden}
+.sidebar .list{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.ci{display:flex;align-items:center;gap:6px;padding:9px 10px;border-radius:12px;cursor:pointer;border:2px solid transparent;font-weight:700;font-size:.93rem}.ci:hover{background:rgba(var(--rgb),.07)}.ci.on{background:rgba(var(--rgb),.11);border-color:rgba(var(--rgb),.3)}.ci span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ci button{border:0;background:transparent;cursor:pointer;opacity:.5;font-size:1rem;padding:2px 6px;border-radius:8px}.ci button:hover{opacity:1;background:#fee2e2}
+.main{position:relative;display:flex;flex-direction:column;min-width:0}
+.msgs{flex:1;overflow-y:auto;padding:18px 18px 8px;scroll-behavior:smooth}
+.msgs .in{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.empty{position:absolute;inset:0 0 120px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;pointer-events:none}
+.empty>*{pointer-events:auto}
+.bigv{font:900 clamp(11rem,34vw,22rem)/1 Inter,system-ui,sans-serif;letter-spacing:-.04em;color:rgba(var(--rgb),.1);position:absolute;top:50%;left:50%;transform:translate(-50%,-52%);z-index:0;user-select:none;pointer-events:none}
+.empty h1{position:relative;z-index:1;margin:0 0 4px;font-size:clamp(1.8rem,5vw,2.8rem)}.empty p{position:relative;z-index:1;margin:0 0 16px;color:var(--muted)}
+.sug{position:relative;z-index:1;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:720px}.sug button{padding:10px 14px;border-radius:16px;border:2px solid var(--line);background:rgba(255,255,255,.9);cursor:pointer;font-weight:700;font-size:.92rem}.sug button:hover{border-color:var(--blue);transform:translateY(-2px)}
+.m{display:flex;gap:10px;align-items:flex-start}.m.u{justify-content:flex-end}
+.av{flex:none;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:1.05rem}
+.bub{max-width:86%;padding:12px 16px;border-radius:20px;line-height:1.65;word-wrap:break-word;overflow-wrap:anywhere}
+.u .bub{background:var(--blue);color:#fff;border-bottom-right-radius:6px;white-space:pre-wrap}
+.m.a>div:last-child{flex:1;min-width:0}.a .bub{max-width:100%;background:#fff;border:1px solid var(--line);border-bottom-left-radius:6px;box-shadow:0 4px 14px rgba(15,23,42,.05)}
+.bub p{margin:0 0 .7em}.bub p:last-child{margin-bottom:0}.bub h4{margin:.9em 0 .3em;font-size:1.05rem}.bub ul,.bub ol{margin:.3em 0 .8em 1.3em;padding:0}.bub pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:12px;overflow:auto}.bub code{background:rgba(var(--rgb),.1);padding:1px 5px;border-radius:6px}.bub pre code{background:transparent;padding:0}
+.acts{display:flex;gap:6px;margin-top:6px}.acts button{border:0;background:rgba(var(--rgb),.08);padding:4px 10px;border-radius:10px;cursor:pointer;font-size:.8rem;font-weight:700}.acts button:hover{background:rgba(var(--rgb),.16)}
+.comp{padding:10px 14px 14px;background:linear-gradient(transparent,rgba(244,248,255,.95) 30%)}
+.comp .box2{max-width:820px;margin:0 auto;display:flex;gap:8px;align-items:flex-end;background:#fff;border:2px solid var(--line);border-radius:22px;padding:8px 8px 8px 16px;box-shadow:0 8px 24px rgba(15,23,42,.08)}.comp .box2:focus-within{border-color:var(--blue)}
+.comp textarea{flex:1;border:0;outline:0;resize:none;max-height:180px;min-height:28px;padding:8px 0;background:transparent;line-height:1.4}
+.comp .send{width:44px;height:44px;border-radius:50%;padding:0;font-size:1.2rem;flex:none}
+.comp .fine{max-width:820px;margin:6px auto 0;text-align:center;font-size:.78rem;color:var(--muted)}
+.banner{margin:10px auto 0;max-width:820px;padding:10px 14px;border-radius:14px;background:#fef3c7;color:#92400e;font-weight:700;text-align:center}
+#menu{display:none}
+@media(max-width:760px){.aiapp{grid-template-columns:1fr}.sidebar{position:absolute;z-index:40;left:0;top:56px;bottom:0;width:80%;max-width:300px;transform:translateX(-105%);transition:transform .25s;background:#fff;box-shadow:0 0 30px rgba(0,0,0,.2)}.sidebar.open{transform:none}#menu{display:inline-flex}}
+</style></head>
+<body>
+<div id="loader" aria-hidden="true"><div class="ldin"><div class="vlogo" id="vlogo">V</div><div class="ldbar"><i id="ldfill"></i></div><small id="ldtext">Loading V AI</small></div></div>
+<div class="top" id="top"></div>
+<div id="root"></div>
+<script src="../vshared.js"></script>
+<script>
+(function(){
+const $=V.$,esc=V.esc,G=V.gem;
+const root=$('root');
+const SYS=()=>"You are V, the AI helper on Mr. V's class website, vandernoth.com. You help middle school students with any school subject: you explain ideas clearly, give hints, and GENERATE fresh, original writing every time: lessons, assignments, worksheets, quizzes with answer keys, study plans, essays outlines, stories, examples, analogies, poems and riddles. You never repeat canned wording. For long requests (an assignment, lesson, story, plan, essay or quiz) write the whole complete thing with a title, clear sections and numbered questions, and make it excellent. For quick questions give a short, clear answer. If a student asks for the answer to graded work or a test, give hints and teach the idea so they can solve it. The class is currently studying: Math: Linear Inequalities; Science: Unit 5 Evolution; Social Studies: Topic 2.6 Slavery in the British Colonies. Use correct facts, be respectful when discussing history, and say so if you are not sure. Use markdown for headings, lists and bold. "+(V.isT()?"The person you are helping is a teacher: help them build lesson plans, assignments, rubrics, quizzes and answer keys, and give them complete, ready to use results. ":"")+"Never ask for or repeat private information such as full names, addresses, phone numbers, emails or school names. Politely decline anything unsafe or not appropriate for school, and steer back to learning. Do not claim to be human.";
+const SUGG=['Explain evolution in a way a 7th grader gets','Give me the best work assignment on evolution','Make 5 hard practice problems on linear inequalities, with an answer key','Tell me a brand new story that teaches the Stono Rebellion','Quiz me on Topic 2.6, one question at a time','Help me plan my study week'];
+const TSUGG=['Make a full lesson plan on natural selection','Write a 10 question quiz on linear inequalities with answer key','Create a rubric for a Topic 2.6 essay'];
+let chats=[],cur=null,busy=false,abort=null,stick=true;
+const KEY=()=>'mrv_aichats_'+V.me.id;
+const load=()=>{try{chats=JSON.parse(localStorage.getItem(KEY())||'[]')}catch(e){chats=[]}};
+const save=()=>{try{chats=chats.slice(0,40);localStorage.setItem(KEY(),JSON.stringify(chats))}catch(e){}};
+const uid=()=>Math.random().toString(36).slice(2,10);
+function build(){
+  V.topBar($('top'),'V AI',['Study 📚','../study/']);
+  $('top').insertAdjacentHTML('afterbegin','<button class="chip" id="menu" aria-label="Chats">☰</button>');
+  root.innerHTML='<div class="aiapp"><aside class="sidebar" id="side"><button class="btn" id="newc">＋ New chat</button><div class="list" id="list"></div><div class="note" id="left"></div>'+(V.isT()?'<button class="btn light sm" id="ctl">⚙ V AI controls</button><div id="ctlbox"></div>':'')+'<button class="btn light sm" id="delall">🗑 Delete all chats</button></aside>'+
+   '<section class="main"><div class="msgs" id="msgs"><div class="in" id="in"></div></div><div class="empty" id="empty"><div class="bigv" aria-hidden="true">V</div><h1>Welcome back, '+esc(V.first())+'!</h1><p>Ask me anything. I can help with any subject.</p><div class="sug" id="sug"></div></div>'+
+   '<div class="comp"><div id="bn"></div><div class="box2"><textarea id="q" rows="1" placeholder="Message V AI…" maxlength="4000"></textarea><button class="btn send" id="send" aria-label="Send">➤</button></div><div class="fine">V AI can make mistakes, so check important facts. Do not type your name, phone, address or other private info.</div></div></section></div>';
+  $('sug').innerHTML=SUGG.concat(V.isT()?TSUGG:[]).map(s=>'<button>'+esc(s)+'</button>').join('');
+  $('sug').onclick=e=>{const b=e.target.closest('button');if(b)ask(b.textContent)};
+  $('newc').onclick=()=>{newChat();$('side').classList.remove('open')};
+  $('menu').onclick=()=>$('side').classList.toggle('open');
+  $('delall').onclick=()=>{if(chats.length&&confirm('Delete all of your chats? This cannot be undone.')){chats=[];save();newChat()}};
+  if($('ctl'))$('ctl').onclick=()=>{const h=$('ctlbox');if(h.innerHTML)h.innerHTML='';else V.aiControls(h,()=>{banner();left()})};
+  $('send').onclick=()=>busy?stop():ask($('q').value);
+  $('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();if(!busy)ask($('q').value)}});
+  $('q').addEventListener('input',()=>{const t=$('q');t.style.height='auto';t.style.height=Math.min(180,t.scrollHeight)+'px'});
+  $('msgs').addEventListener('scroll',()=>{const m=$('msgs');stick=m.scrollHeight-m.scrollTop-m.clientHeight<80});
+  $('in').addEventListener('click',e=>{
+    const b=e.target.closest('[data-copy]');if(b){const m=cur.msgs[+b.dataset.copy];try{navigator.clipboard.writeText(m.t);b.textContent='Copied!';setTimeout(()=>b.textContent='Copy',1200)}catch(x){}}
+    if(e.target.closest('[data-regen]')&&!busy){const m=cur.msgs;while(m.length&&m[m.length-1].r==='a')m.pop();const last=m.pop();if(last){save();render();ask(last.t,true)}}
+  });
+  list();left();banner();render();
+}
+function newChat(){cur={id:uid(),title:'New chat',ts:Date.now(),msgs:[]};chats.unshift(cur);save();list();render()}
+function list(){
+  $('list').innerHTML=chats.map(c=>'<div class="ci'+(cur&&c.id===cur.id?' on':'')+'" data-id="'+c.id+'"><span>'+esc(c.title)+'</span><button data-del="'+c.id+'" title="Delete this chat" aria-label="Delete chat">🗑</button></div>').join('')||'<p class="note">No chats yet.</p>';
+  $('list').onclick=e=>{
+    const d=e.target.closest('[data-del]');
+    if(d){e.stopPropagation();if(confirm('Delete this chat?')){chats=chats.filter(c=>c.id!==d.dataset.del);save();if(cur&&cur.id===d.dataset.del){cur=chats[0]||null;if(!cur)return newChat()}list();render()}return}
+    const c=e.target.closest('.ci');if(c){cur=chats.find(x=>x.id===c.dataset.id);list();render();$('side').classList.remove('open')}
+  };
+}
+async function left(){
+  const c=G.cfg();if(!$('left'))return;
+  const used=await G.used(),lim=G.limit();
+  $('left').textContent=c.on?(V.me.role==='owner'?'Unlimited answers':Math.max(0,lim-used)+' answers left today'):'V AI is off';
+}
+function banner(){
+  const c=G.cfg(),b=$('bn');if(!b)return;
+  b.innerHTML=c.on?'':'<div class="banner">V AI is turned off by your teacher right now.</div>';
+  $('q').disabled=!c.on;$('send').disabled=!c.on;
+}
+function render(){
+  const inn=$('in');
+  const has=cur&&cur.msgs.length;$('empty').style.display=has?'none':'flex';
+  inn.innerHTML=(has?cur.msgs.map((m,i)=>msgHtml(m,i,i===cur.msgs.length-1)).join(''):'');
+  scroll(true);
+}
+function msgHtml(m,i,last){
+  if(m.r==='u')return '<div class="m u"><div class="bub">'+esc(m.t)+'</div></div>';
+  return '<div class="m a"><div class="av">V</div><div><div class="bub" id="m'+i+'">'+V.md(m.t)+'</div><div class="acts"><button data-copy="'+i+'">Copy</button>'+(last?'<button data-regen>↻ Regenerate</button>':'')+'</div></div></div>';
+}
+function scroll(force){const m=$('msgs');if(force||stick)m.scrollTop=m.scrollHeight}
+function stop(){if(abort)abort.abort()}
+async function ask(text,regen){
+  text=String(text||'').trim();if(!text||busy)return;
+  const c=G.cfg();if(!c.on){banner();return}
+  if(!cur)newChat();
+  if((await G.used())>=G.limit()){cur.msgs.push({r:'u',t:text},{r:'a',t:'You used all '+G.limit()+' of your V AI answers for today. They come back tomorrow. In the meantime you can use the **Study** page.'});save();render();return}
+  if(!regen){cur.msgs.push({r:'u',t:text});if(cur.title==='New chat')cur.title=text.slice(0,42)}
+  else cur.msgs.push({r:'u',t:text});
+  $('q').value='';$('q').style.height='auto';
+  cur.msgs.push({r:'a',t:''});save();list();render();stick=true;
+  const idx=cur.msgs.length-1,box=$('m'+idx);box.innerHTML='<span class="cur"></span>';
+  busy=true;abort=new AbortController();$('send').textContent='■';$('send').title='Stop';
+  const hist=cur.msgs.slice(0,-1).slice(-14).map(m=>({role:m.r==='u'?'user':'model',text:m.t}));
+  let target='',shown=0,done=false,fail=null;
+  const timer=setInterval(()=>{
+    if(shown<target.length){const back=target.length-shown;shown=Math.min(target.length,shown+(back>1200?12:back>600?7:back>200?4:2));box.innerHTML=V.md(target.slice(0,shown))+'<span class="cur"></span>';scroll()}
+    else if(fail||done||abort.signal.aborted&&!pending){
+      clearInterval(timer);
+      const text2=target.slice(0,shown);
+      if(fail&&!text2){cur.msgs[idx].t='⚠️ '+G.err(fail)+(V.isT()?'\n\n_Details: '+String(fail&&fail.message||fail).slice(0,200)+'_':'');}
+      else cur.msgs[idx].t=text2||'(stopped)';
+      if(fail&&text2)cur.msgs[idx].t+='\n\n⚠️ '+G.err(fail);
+      busy=false;abort=null;$('send').textContent='➤';$('send').title='Send';save();render();left();
+    }
+  },24);
+  let pending=true;
+  try{
+    const all=await G.stream(hist,SYS(),a=>{target=a},{signal:abort.signal});
+    target=all||target;done=true;pending=false;
+    if(!abort.signal.aborted||target)G.bump().then(left);
+  }catch(e){fail=e;pending=false;console.warn('V AI',e)}
+}
+async function boot(){
+  const p=V.load().then(()=>V.restore());
+  await V.loaderRun(p,V.embed?900:1500);
+  if(!V.me){V.topBar($('top'),'V AI',['Study 📚','../study/']);V.loginBox(root,()=>{V.showLoader(700);setTimeout(start,250)});return}
+  start();
+}
+function start(){
+  load();build();
+  cur=chats[0]&&!chats[0].msgs.length?chats[0]:null;if(!cur)newChat();else{list();render()}
+  const a=new URLSearchParams(location.search).get('ask');
+  if(a){try{history.replaceState(null,'',location.pathname+(V.embed?'?embed=1':''))}catch(e){}setTimeout(()=>ask(a),400)}
+  $('q').focus();
+}
+boot();
+})();
+</script></body></html>
