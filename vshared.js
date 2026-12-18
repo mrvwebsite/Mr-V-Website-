@@ -148,9 +148,12 @@ V.loaderRun=function(promise,minMs){
   const L=$('loader'),Vl=$('vlogo'),fill=$('ldfill');if(!L)return Promise.resolve();
   let loaded=false;Promise.resolve(promise).catch(()=>{}).then(()=>{loaded=true});
   const t0=performance.now(),min=minMs||1200;
+  const LN=['Warming up the lab…','Sharpening pencils…','Mixing the V Coins…','Charging the microscopes…','Almost there…'],TP=['New: the glass V AI with art, slides and assignments','New: the guide cursor that points and clicks for you','New: Study page with timed quizzes','New: teachers control what V AI can do'];
+  const lv=$('ldver'),lt=$('ldtext');if(lv)lv.innerHTML='<b>Version 16.0</b> · The Glass AI Update<br>'+esc(TP[Math.floor(Date.now()/1500)%TP.length]);
   return new Promise(res=>{
     (function step(t){
       const el=t-t0,k=loaded&&el>min?1:Math.min(.88,el/min*.9);
+      if(lt)lt.textContent=LN[Math.min(LN.length-1,Math.floor(k*LN.length))];
       Vl.style.setProperty('--p',Math.round(k*100)+'%');L.style.setProperty('--p',Math.round(k*100)+'%');
       if(k<1||el<min)requestAnimationFrame(step);
       else setTimeout(()=>{L.classList.add('exit');setTimeout(()=>{L.classList.add('off');res()},880)},160);
@@ -212,6 +215,17 @@ const G=V.gem={AI:null,ai:null,ready:null,lastErr:'',busy:false};
 G.cfg=()=>{const c=Object.assign({on:true,daily:25,dailyT:200,model:GEM_MODELS[0],site:'6Lc4LEguAAAAAEVerCBleXFGRMEjyQK3qg09SO3q',dbg:''},(V.C.cls&&V.C.cls.ai)||{});if(!c.mv&&(!c.model||/^gemini-2\.5-flash$/.test(c.model)||/^gemini-3\.8-flash$/.test(c.model)))c.model=GEM_MODELS[0];return c};
 G.day=()=>new Date().toLocaleDateString('en-CA');
 G.limit=()=>{const c=G.cfg();return !V.me?0:V.me.role==='owner'?9999:V.me.role==='teacher'?+c.dailyT:+c.daily};
+/* teacher rules for V AI (cls.ai.rules) */
+G.rules=()=>Object.assign({hints:false,noEssay:false,schoolOnly:true,noArt:false,noDeck:false,noGuide:false,level:'',custom:''},G.cfg().rules||{});
+G.rulesText=()=>{
+  const r=G.rules(),t=V.isT(),o=[];
+  if(r.hints&&!t)o.push('STRICT TEACHER RULE: never state the final answer to practice problems, quiz questions, tests, worksheets or graded work. Give a hint, ask a guiding question, and walk through a similar example with different numbers. If the student is still stuck after trying, give a bigger hint but still not the final answer.');
+  if(r.noEssay&&!t)o.push('STRICT TEACHER RULE: never write a full essay, paragraph answer or finished homework for a student. Offer an outline, sentence starters and feedback on their own writing.');
+  if(r.schoolOnly)o.push('Only help with school and learning topics; politely steer other requests back to learning.');
+  if(r.level)o.push('Write at a '+r.level+' reading level.');
+  if(r.custom&&String(r.custom).trim())o.push("Extra rules from Mr. V (follow them): "+String(r.custom).trim().slice(0,600));
+  return o.length?' '+o.join(' '):'';
+};
 G.usedLocal=()=>{try{const o=JSON.parse(localStorage.getItem('mrv_aiq_'+V.me.id)||'{}');return o.d===G.day()?o.n:0}catch(e){return 0}};
 G.used=async()=>{
   if(!V.me)return 0;
@@ -306,14 +320,98 @@ V.md=function(t){
 };
 /* teacher / owner control box for V AI, used in the pages */
 V.aiControls=function(host,onSaved){
-  const c=G.cfg();
-  host.innerHTML='<div class="box"><h3 style="margin:0 0 6px">V AI controls</h3><p class="note" style="margin:0 0 10px">Only teachers can see this. It changes V AI on the home page, on /ai and on /study.</p>'+
-   '<label class="row" style="gap:8px;font-weight:800"><input type="checkbox" id="vcon"'+(c.on?' checked':'')+'> V AI is on for everyone</label>'+
-   '<div class="row" style="margin-top:10px"><div><label class="lab" for="vcd">Student answers per day</label><input class="field" id="vcd" type="number" min="1" max="500" value="'+c.daily+'" style="width:140px"></div><div><label class="lab" for="vct">Teacher answers per day</label><input class="field" id="vct" type="number" min="1" max="5000" value="'+c.dailyT+'" style="width:140px"></div></div>'+
+  const c=G.cfg(),r=G.rules();
+  const ck=(id,on,lab)=>'<label style="display:flex;gap:10px;align-items:flex-start;font-weight:700;margin:8px 0;cursor:pointer"><input type="checkbox" id="'+id+'" style="margin-top:4px;flex:none"'+(on?' checked':'')+'><span>'+lab+'</span></label>';
+  host.innerHTML='<div class="box"><h3 style="margin:0 0 6px">V AI controls</h3><p class="note" style="margin:0 0 10px">Only Mr. V, teachers and the owner can see this. It changes V AI on the home page, /ai and /study.</p>'+
+   ck('vcon',c.on,'V AI is on for everyone')+
+   '<div class="row" style="margin-top:6px"><div><label class="lab" for="vcd">Student answers per day</label><input class="field" id="vcd" type="number" min="1" max="500" value="'+c.daily+'" style="width:140px"></div><div><label class="lab" for="vct">Teacher answers per day</label><input class="field" id="vct" type="number" min="1" max="2000" value="'+c.dailyT+'" style="width:140px"></div></div>'+
+   '<h4 style="margin:16px 0 4px">Rules for students</h4>'+
+   ck('vr1',r.hints,'Hints only: never give the final answer to practice, quiz or test questions')+
+   ck('vr2',r.noEssay,'Do not write full essays or finished homework')+
+   ck('vr3',r.schoolOnly,'School topics only')+
+   ck('vr4',r.noArt,'Turn off art and image making')+
+   ck('vr5',r.noDeck,'Turn off presentation making')+
+   ck('vr6',r.noGuide,'Turn off the guide cursor')+
+   '<label class="lab" for="vr7">Reading level</label><select class="field" id="vr7" style="width:220px"><option value="">Normal</option><option value="simple, 5th grade">Simple (5th grade)</option><option value="7th grade">7th grade</option><option value="8th grade">8th grade</option></select>'+
+   '<label class="lab" for="vr8">Your own rules (optional)</label><textarea class="field" id="vr8" rows="3" maxlength="600" placeholder="Example: Always ask the student what they already tried. Never help during the unit test."></textarea>'+
    '<div class="row" style="margin-top:12px"><button class="btn" id="vcsave">Save</button><span class="note" id="vcmsg"></span></div></div>';
+  $('vr7').value=r.level||'';$('vr8').value=r.custom||'';
   $('vcsave').onclick=async()=>{
-    const cfg=Object.assign({},G.cfg(),{on:$('vcon').checked,daily:Math.max(1,+$('vcd').value||25),dailyT:Math.max(1,+$("vct").value||200),mv:2});
-    try{await jsend('PUT','cls/ai',cfg);V.C.cls.ai=cfg;G.ready=null;$('vcmsg').textContent='Saved. It changed everywhere.';if(onSaved)onSaved()}catch(e){$('vcmsg').textContent='Could not save.'}
+    const rules={hints:$('vr1').checked,noEssay:$('vr2').checked,schoolOnly:$('vr3').checked,noArt:$('vr4').checked,noDeck:$('vr5').checked,noGuide:$('vr6').checked,level:$('vr7').value,custom:$('vr8').value.trim()};
+    const cfg=Object.assign({},G.cfg(),{on:$('vcon').checked,daily:Math.max(1,+$('vcd').value||25),dailyT:Math.max(1,+$("vct").value||200),mv:2,rules});
+    try{await V.jsend('PUT','cls/ai',cfg);V.C.cls.ai=cfg;G.ready=null;$('vcmsg').textContent='Saved. It changed everywhere.';if(onSaved)onSaved()}catch(e){$('vcmsg').textContent='Could not save.'}
   };
+};
+/* ---------- creative tools: art (SVG), presentations (.pptx), assignments ---------- */
+V.cleanSvg=function(t){
+  const m=/<svg[\s\S]*<\/svg>/i.exec(String(t||''));if(!m)return '';
+  let s=m[0].replace(/<script[\s\S]*?<\/script>/gi,'').replace(/<foreignObject[\s\S]*?<\/foreignObject>/gi,'').replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*')/gi,'').replace(/(xlink:)?href\s*=\s*("(?!#)[^"]*"|'(?!#)[^']*')/gi,'');
+  if(!/xmlns=/.test(s))s=s.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');
+  if(!/viewBox=/i.test(s))s=s.replace('<svg','<svg viewBox="0 0 800 600"');
+  return s.slice(0,60000);
+};
+V.svgUrl=svg=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+V.makeArt=async function(desc,style){
+  const sys='You are an award-winning illustrator who draws with SVG code. Output ONLY one complete <svg> element, nothing else: no markdown fences, no explanation. Use viewBox="0 0 800 600". Make it beautiful, rich and clearly recognizable: layered shapes, smooth gradients (linearGradient/radialGradient), soft shadows, a real background, a clear focal subject, a pleasing color palette, and small details. Use only shapes, paths, gradients, filters and simple text. No scripts, no images, no external links. Keep it school appropriate.';
+  const out=await G.once('Draw this: '+desc+'\nStyle: '+(style||'colorful modern flat illustration with soft gradients'),sys,false);
+  const svg=V.cleanSvg(out);if(!svg)throw new Error('The drawing did not come out. Try again.');return svg;
+};
+V.svgToPng=function(svg,name){
+  const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=1600;c.height=1200;const x=c.getContext('2d');x.drawImage(img,0,0,1600,1200);c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(name||'v-ai-art')+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},'image/png')};img.src=V.svgUrl(svg);
+};
+V.jsonOf=t=>{let s=String(t||'').trim().replace(/^```(?:json)?/i,'').replace(/```$/,'').trim();const a=s.search(/[\[{]/);if(a>0)s=s.slice(a);const b=Math.max(s.lastIndexOf('}'),s.lastIndexOf(']'));if(b>0)s=s.slice(0,b+1);return JSON.parse(s)};
+V.makeDeck=async function(topic,n,aud){
+  n=Math.max(3,Math.min(14,+n||7));
+  const sys='You make excellent classroom presentations. Return ONLY JSON: {"title":string,"subtitle":string,"slides":[{"title":string,"bullets":[string,string,string],"notes":string,"image":string}]} with exactly '+n+' slides after the title slide. Each slide has 3 to 4 short, clear bullets (max 14 words each), speaker notes of 1 to 2 sentences, and "image" is a short idea for a picture. Include a vocabulary or key idea slide and a final check-your-understanding slide. Facts must be correct and age appropriate.';
+  const out=await G.once('Topic: '+topic+'\nAudience: '+(aud||'7th grade students'),sys,true);
+  const d=V.jsonOf(out);if(!d||!Array.isArray(d.slides)||!d.slides.length)throw new Error('The slides did not come out. Try again.');
+  d.slides=d.slides.slice(0,n+2).map(x=>({title:String(x.title||'').slice(0,90),bullets:(x.bullets||[]).slice(0,5).map(b=>String(b).slice(0,160)),notes:String(x.notes||'').slice(0,400),image:String(x.image||'').slice(0,120)}));
+  d.title=String(d.title||topic).slice(0,90);d.subtitle=String(d.subtitle||'').slice(0,120);return d;
+};
+V.loadScript=u=>new Promise((res,rej)=>{if(document.querySelector('script[data-u="'+u+'"]'))return res();const s=document.createElement('script');s.src=u;s.dataset.u=u;s.onload=res;s.onerror=()=>rej(new Error('Could not load the PowerPoint maker.'));document.head.appendChild(s)});
+V.downloadDeck=async function(d){
+  await V.loadScript('https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js');
+  const P=new window.PptxGenJS();P.layout='LAYOUT_16x9';
+  const cols=['2563EB','7C3AED','0891B2','059669','D97706'];
+  let s=P.addSlide();s.background={color:'0F172A'};
+  s.addShape(P.ShapeType.rect,{x:0,y:0,w:.35,h:5.625,fill:{color:'2563EB'}});
+  s.addText(d.title,{x:.9,y:1.6,w:8.4,h:1.4,fontSize:40,bold:true,color:'FFFFFF',fontFace:'Calibri'});
+  s.addText(d.subtitle||'',{x:.9,y:3.1,w:8.4,h:.8,fontSize:20,color:'93C5FD',fontFace:'Calibri'});
+  s.addText('Made with V AI · vandernoth.com',{x:.9,y:4.8,w:8,h:.4,fontSize:12,color:'64748B'});
+  d.slides.forEach((x,i)=>{
+    const c=cols[i%cols.length];s=P.addSlide();s.background={color:'F8FAFF'};
+    s.addShape(P.ShapeType.rect,{x:0,y:0,w:10,h:1.1,fill:{color:c}});
+    s.addText(x.title,{x:.5,y:.12,w:9,h:.86,fontSize:30,bold:true,color:'FFFFFF',fontFace:'Calibri',valign:'middle'});
+    s.addText(x.bullets.map(b=>({text:b,options:{bullet:true,breakLine:true}})),{x:.6,y:1.45,w:x.image?5.6:8.8,h:3.4,fontSize:22,color:'1E293B',fontFace:'Calibri',valign:'top',paraSpaceAfter:12});
+    if(x.image){s.addShape(P.ShapeType.roundRect,{x:6.6,y:1.5,w:3,h:3.2,fill:{color:'E0ECFF'},line:{color:c,width:2},rectRadius:.2});s.addText('Picture idea:\n'+x.image,{x:6.7,y:1.6,w:2.8,h:3,fontSize:14,italic:true,color:'475569',align:'center',valign:'middle'})}
+    if(x.notes)s.addNotes(x.notes);
+    s.addText(String(i+2),{x:9.2,y:5.2,w:.5,h:.3,fontSize:11,color:'94A3B8',align:'right'});
+  });
+  await P.writeFile({fileName:(d.title||'presentation').replace(/[^\w ]+/g,'').slice(0,40)+'.pptx'});
+};
+V.makeAsg=async function(o){
+  const sys='You are an expert middle school teacher who writes excellent assignments. Return ONLY JSON: {"title":string,"description":string,"kind":"quiz"|"work","questions":[...]}. "description" is 2 to 3 sentences of directions. Each question is one of: {"t":"mc","q":string,"o":[4 answer choices],"c":index 0-3 of the correct choice,"pts":1} or {"t":"short","q":string,"c":[accepted answers, lowercase, 1 to 3 of them],"pts":1} or {"t":"long","q":string,"pts":3,"model":string (a model answer)}. If the assignment type is a quiz, use "kind":"quiz" and only mc and short questions. Otherwise use "kind":"work" and mostly long and short questions with a few mc. Write exactly the requested number of questions, mixed easy and harder. Facts must be correct and age appropriate. Never put the answer inside the question.';
+  const out=await G.once('Subject/topic: '+o.topic+'\nAssignment type: '+o.type+'\nDifficulty: '+o.level+'\nNumber of questions: '+o.n+'\nThe class studies: Math Linear Inequalities; Science Unit 5 Evolution; Social Studies Topic 2.6 Slavery in the British Colonies.',sys,true);
+  const d=V.jsonOf(out);if(!d||!Array.isArray(d.questions)||!d.questions.length)throw new Error('The assignment did not come out. Try again.');
+  d.title=String(d.title||o.topic).slice(0,100);d.description=String(d.description||'').slice(0,500);
+  d.questions=d.questions.slice(0,25).map(q=>{
+    const t=q.t==='mc'&&Array.isArray(q.o)&&q.o.length>=2?'mc':q.t==='short'?'short':'long';
+    const r={t,q:String(q.q||'').slice(0,500),pts:Math.max(1,Math.min(10,+q.pts||1))};
+    if(t==='mc'){r.o=q.o.slice(0,4).map(x=>String(x).slice(0,160));r.c=Math.max(0,Math.min(r.o.length-1,+q.c||0))}
+    if(t==='short'){r.c=(Array.isArray(q.c)?q.c:[q.c]).map(x=>String(x||'').toLowerCase().trim()).filter(Boolean);if(!r.c.length)r.t='long',delete r.c}
+    if(r.t==='long')r.model=String(q.model||'').slice(0,500);
+    return r}).filter(q=>q.q);
+  d.kind=d.kind==='quiz'&&d.questions.every(q=>q.t!=='long')?'quiz':'work';return d;
+};
+V.postAsg=async function(a){
+  const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  const qs=a.questions.map(q=>{const r={t:q.t,q:q.q,pts:q.pts};if(q.t==='mc'){r.o=q.o;r.c=q.c}if(q.t==='short')r.c=q.c;return r});
+  await V.jsend('PUT','assignments/'+id,{title:a.title,desc:a.description||'',link:'',due:a.due||'',dueT:'',files:[],file:null,qs,kind:a.kind,showAns:false,retry:false,by:V.me.id,byName:V.me.name,ts:Date.now(),edited:Date.now(),to:{m:'all'},at:0,draft:false});
+  if(a.notify)await V.jsend('PUT','notes/'+id,{to:'all',msg:'📚 New assignment: '+a.title+'. Do it today!',from:V.me.name,plain:false,size:'small',ts:Date.now()});
+  return id;
+};
+V.listAsg=async function(){
+  const o=await jget('assignments',6000)||{};
+  return Object.entries(o).map(([id,a])=>Object.assign({id},a)).filter(a=>a&&a.title).sort((x,y)=>(y.ts||0)-(x.ts||0)).slice(0,12);
 };
 })();

@@ -3,21 +3,25 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Study | Mr. V</title>
 <link rel="icon" href="../favicon.ico">
-<link rel="stylesheet" href="../vshared.css?v=155e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../vshared.css?v=160">
 <style>
 .back{margin:0 0 10px}.act{min-height:150px}.act .em{font-size:2.2rem}
 .layout{display:grid;grid-template-columns:240px 1fr;gap:16px}.side{display:flex;flex-direction:column;gap:6px}.side button{text-align:left;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer;font-weight:700}.side button.on{border-color:var(--blue);background:rgba(var(--rgb),.07)}
 @media(max-width:760px){.layout{grid-template-columns:1fr}.side{flex-direction:row;overflow-x:auto;padding-bottom:6px}.side button{white-space:nowrap}}
 .chips{display:flex;gap:8px;flex-wrap:wrap}.chips button{padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:#fff;cursor:pointer;font-weight:800}.chips button.on{background:var(--blue);border-color:var(--blue);color:#fff}
 .score{font-size:3rem;font-weight:900}.rev{padding:10px 12px;border-radius:12px;background:#fef2f2;margin:8px 0}
+.side button,.chips button,.rev{backdrop-filter:blur(14px);background-color:rgba(255,255,255,.62)!important;border:1px solid rgba(255,255,255,.85)!important;box-shadow:0 2px 10px rgba(30,64,140,.07)}.chips button.on{background:var(--blue)!important;border-color:var(--blue)!important;color:#fff}.side button:hover{background:#fff!important}.rev{background-color:rgba(254,226,226,.7)!important}
 .story p{line-height:1.8;font-size:1.08rem;white-space:pre-wrap}
 </style></head>
 <body>
-<div id="loader" aria-hidden="true"><div class="ldin"><div class="vlogo" id="vlogo">V</div><div class="ldbar"><i id="ldfill"></i></div><small id="ldtext">Loading Study</small></div></div>
+<div id="loader" aria-hidden="true"><div class="ldin"><div class="vlogo" id="vlogo">V</div><div class="ldbar"><i id="ldfill"></i></div><small id="ldtext">Loading</small><div class="ldver" id="ldver"></div></div></div>
 <div class="top" id="top"></div>
 <div class="wrap" id="app"></div>
-<script src="../vshared.js?v=155e"></script>
-<script src="data.js?v=155e"></script>
+<script src="../vshared.js?v=160"></script>
+<script src="../vguide.js?v=160"></script>
+<script src="data.js?v=160"></script>
 <script>
 (function(){
 const $=V.$,esc=V.esc;
@@ -76,7 +80,9 @@ function wordPool(sid,secSel,n){
   return shuf(src).slice(0,n).map(x=>{const wr=shuf(all.filter(y=>y.w!==x.w)).slice(0,3).map(y=>y.w);return {q:'Which word matches this meaning? <i>'+x.d+'</i>',html:1,a:[x.w].concat(wr),sec:x.sec,lv:'word'}});
 }
 /* ---------- screens ---------- */
-function head(){V.topBar($('top'),'Study',['V AI ✨','../ai/'])}
+function head(){V.topBar($('top'),'Study',['V AI ✨','../ai/']);
+  if(V.me&&!V.gem.rules().noGuide){const c=document.createElement('button');c.className='chip';c.id='vtour';c.textContent='🧭 Show me around';c.onclick=()=>{const sub=!!document.querySelector('#subj .card');VGuide.run(sub?[{sel:'#subj .card',title:'Step 1',text:'Pick a subject to start. Each one has a study guide, stories, quizzes and word practice.'},{sel:'.top .sw',title:'Step 2',text:'This button opens <b>V AI</b>, where you can chat, make art and slides, and get help.'},{sel:'.top .hm',title:'Done!',text:'This takes you back to the home page.'}]:[{sel:'.top .sw',title:'V AI',text:'Open V AI any time you need help.'}],{hands:true})};const sp=$('top').querySelector('.sp');if(sp)sp.after(c)}
+}
 function screenHome(){
   head();const st=stats(),sk=streak(false);
   app().innerHTML='<div class="hero"><h1>Welcome back'+(V.me?', '+esc(V.first()):'')+'!</h1><p>Choose a subject.'+(sk?' 🔥 '+sk+' day streak!':'')+'</p></div><div class="grid" id="subj"></div>'+
@@ -152,7 +158,7 @@ async function newStory(){
     else if(fail){clearInterval(tm);box.innerHTML=V.md(target.slice(0,shown))+'<p class="err">'+esc(V.gem.err(fail))+'</p>'}
     else if(done){clearInterval(tm);box.innerHTML=V.md(target);STGEN=target}
   },28);
-  try{await V.gem.stream([{role:'user',text:prompt}],'You are V, a friendly storyteller and science, math and history tutor for middle school students. Be accurate, kind and school appropriate.',a=>{target=a});done=true;STGEN=target;V.gem.bump()}catch(e){fail=e}
+  try{await V.gem.stream([{role:'user',text:prompt}],'You are V, a friendly storyteller and science, math and history tutor for middle school students. Be accurate, kind and school appropriate.'+V.gem.rulesText(),a=>{target=a});done=true;STGEN=target;V.gem.bump()}catch(e){fail=e}
 }
 /* ---------- quiz ---------- */
 let Q=null;
