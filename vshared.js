@@ -240,7 +240,8 @@ G.clean=t=>{let s=String(t||'').slice(0,4000);s=s.replace(/[\w.+-]+@[\w-]+\.[\w.
   try{(V.me&&V.me.name||'').split(/\s+/).filter(x=>x.length>2).forEach(n=>{s=s.replace(new RegExp('\\b'+n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','gi'),'the student')})}catch(e){}return s};
 G.err=e=>{const m=String(e&&e.message||e);G.lastErr=m;
   if(/overload|UNAVAILABLE|503/i.test(m))return 'V AI is very busy right now. Try again in a moment.';
-  if(/firebasevertexai|ACCESS_DENIED|Permission denied on the service|API has not been used|SERVICE_DISABLED/i.test(m))return 'AI Logic is not turned on yet for this Firebase project. Mr. V needs to turn it on in the Firebase console (AI services, AI Logic).';
+  if(/NetworkError|Failed to fetch|fetch-error|Load failed/i.test(m)&&!/403|429|ACCESS_DENIED/i.test(m))return 'V AI could not reach Google (it may be busy). Try again in a moment.';
+  if(/ACCESS_DENIED|Permission denied on the service|API has not been used|SERVICE_DISABLED/i.test(m))return 'AI Logic is not turned on yet for this Firebase project. Mr. V needs to turn it on in the Firebase console (AI services, AI Logic).';
   if(/app.?check|appcheck|403|permission|PERMISSION|attestation|token/i.test(m))return 'V AI is blocked by Firebase App Check. Mr. V needs to finish the App Check step on the home page (V AI box).';
   if(/429|quota|RESOURCE_EXHAUSTED|rate/i.test(m))return 'V AI is busy right now (the free limit was reached). Try again in a minute.';
   if(/404|not found|NOT_FOUND/i.test(m))return 'V AI could not find its model. Mr. V can change the model name on the home page.';
@@ -268,7 +269,7 @@ G.stream=async function(history,system,onText,opts){
       }catch(e){last=e;const m=String(e&&e.message);
         if(think&&/gemini-3/.test(name)&&/thinking|INVALID_ARGUMENT|400/i.test(m)&&!/403|app.?check|permission/i.test(m))continue;break}
     }
-    if(!/404|not found|NOT_FOUND|shut ?down|deprecat|429|503|overload|UNAVAILABLE|RESOURCE_EXHAUSTED/i.test(String(last&&last.message)))break;
+    if(!/404|not found|NOT_FOUND|shut ?down|deprecat|429|503|overload|UNAVAILABLE|RESOURCE_EXHAUSTED|NetworkError|Failed to fetch|fetch-error|Load failed/i.test(String(last&&last.message)))break;
   }
   throw last;
 };
@@ -279,7 +280,7 @@ G.once=async function(prompt,system,json){
     try{const gc={temperature:1};if(json)gc.responseMimeType='application/json';
       const m=G.AI.getGenerativeModel(G.ai,{model:name,systemInstruction:system||undefined,generationConfig:gc});
       const r=await m.generateContent(G.clean(prompt));return r.response.text()}
-    catch(e){last=e;if(!/404|not found|NOT_FOUND|shut ?down|deprecat|429|503|overload|UNAVAILABLE|RESOURCE_EXHAUSTED/i.test(String(e&&e.message)))break}
+    catch(e){last=e;if(!/404|not found|NOT_FOUND|shut ?down|deprecat|429|503|overload|UNAVAILABLE|RESOURCE_EXHAUSTED|NetworkError|Failed to fetch|fetch-error|Load failed/i.test(String(e&&e.message)))break}
   }
   throw last;
 };

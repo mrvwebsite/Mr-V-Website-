@@ -14952,7 +14952,8 @@ function gemHistory(skipLast){
 function gemErr(e){
   const m=String(e&&e.message||e);GEM.lastErr=m;
   if(/overload|UNAVAILABLE|503/i.test(m))return 'V AI is very busy right now. Try again in a moment.';
-  if(/firebasevertexai|ACCESS_DENIED|Permission denied on the service|API has not been used|SERVICE_DISABLED/i.test(m))return 'AI Logic is not turned on yet for this Firebase project. Mr. V: Firebase console, AI services, AI Logic, Get started, Gemini Developer API.';
+  if(/NetworkError|Failed to fetch|fetch-error|Load failed/i.test(m)&&!/403|429|ACCESS_DENIED/i.test(m))return 'V AI could not reach Google (it may be busy). Try again in a moment.';
+  if(/ACCESS_DENIED|Permission denied on the service|API has not been used|SERVICE_DISABLED/i.test(m))return 'AI Logic is not turned on yet for this Firebase project. Mr. V: Firebase console, AI services, AI Logic, Get started, Gemini Developer API.';
   if(/app.?check|appcheck|403|permission|PERMISSION|attestation|token/i.test(m))return 'V AI is blocked by Firebase App Check. Mr. V needs to finish the App Check step (Owner Panel, V AI box).';
   if(/429|quota|RESOURCE_EXHAUSTED|rate/i.test(m))return 'V AI is busy right now (the free limit was reached). Try again in a minute.';
   if(/404|not found|NOT_FOUND/i.test(m))return 'V AI could not find its model. Mr. V can change the model name in the Owner Panel.';
@@ -14977,7 +14978,7 @@ async function gemStream(text,onText){
         if(think&&/gemini-3/.test(name)&&/thinking|INVALID_ARGUMENT|400/i.test(m)&&!/403|app.?check|permission/i.test(m))continue;
         break}
     }
-    if(!/404|not found|NOT_FOUND|shut ?down|deprecat|429|503|overload|UNAVAILABLE|RESOURCE_EXHAUSTED/i.test(String(last&&last.message)))break;
+    if(!/404|not found|NOT_FOUND|shut ?down|deprecat|429|503|overload|UNAVAILABLE|RESOURCE_EXHAUSTED|NetworkError|Failed to fetch|fetch-error|Load failed/i.test(String(last&&last.message)))break;
   }
   throw last;
 }
