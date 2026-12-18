@@ -4,7 +4,7 @@
 const FB='https://mrvandernothdatawebsite-default-rtdb.firebaseio.com';
 const GEM_FB={apiKey:"AIzaSyD1TCAIDpP-Pd1ijCOp-4AQTfV-nYz1lz0",authDomain:"mrvandernothdatawebsite.firebaseapp.com",databaseURL:FB,projectId:"mrvandernothdatawebsite",storageBucket:"mrvandernothdatawebsite.firebasestorage.app",messagingSenderId:"635502950777",appId:"1:635502950777:web:e13ea454d1661abfe917a8",measurementId:"G-YYXLQGG4ED"};
 const GEM_CDN='https://www.gstatic.com/firebasejs/12.5.0';
-const GEM_MODELS=['gemini-3.8-flash','gemini-3.5-flash-lite','gemini-2.5-flash-lite'];
+const GEM_MODELS=['gemini-3.5-flash-lite','gemini-3.8-flash','gemini-2.5-flash-lite'];
 const ROSTER={
  "yonatan-adaki":{name:"Yonatan Adaki",hash:"e5c573043100a05fb5a6ce755d1d2de4846330307b2a55e747d794c976d91057",period:3},
  "alyssa-ayub":{name:"Alyssa Ayub",hash:"f30178a2be8ab2d5a8fd1c762951c30ad85a6c1b1bcf9b4890c9eb19e57a4de8",period:3},
@@ -209,7 +209,7 @@ V.topBar=function(host,page,other){
 };
 /* ---------- V AI (Gemini through Firebase AI Logic) ---------- */
 const G=V.gem={AI:null,ai:null,ready:null,lastErr:'',busy:false};
-G.cfg=()=>{const c=Object.assign({on:true,daily:25,dailyT:200,model:GEM_MODELS[0],site:'6Lc4LEguAAAAAEVerCBleXFGRMEjyQK3qg09SO3q',dbg:''},(V.C.cls&&V.C.cls.ai)||{});if(!c.model||/^gemini-2\.5-flash$/.test(c.model))c.model=GEM_MODELS[0];return c};
+G.cfg=()=>{const c=Object.assign({on:true,daily:25,dailyT:200,model:GEM_MODELS[0],site:'6Lc4LEguAAAAAEVerCBleXFGRMEjyQK3qg09SO3q',dbg:''},(V.C.cls&&V.C.cls.ai)||{});if(!c.mv&&(!c.model||/^gemini-2\.5-flash$/.test(c.model)||/^gemini-3\.8-flash$/.test(c.model)))c.model=GEM_MODELS[0];return c};
 G.day=()=>new Date().toLocaleDateString('en-CA');
 G.limit=()=>{const c=G.cfg();return !V.me?0:V.me.role==='owner'?9999:V.me.role==='teacher'?+c.dailyT:+c.daily};
 G.usedLocal=()=>{try{const o=JSON.parse(localStorage.getItem('mrv_aiq_'+V.me.id)||'{}');return o.d===G.day()?o.n:0}catch(e){return 0}};
@@ -312,7 +312,7 @@ V.aiControls=function(host,onSaved){
    '<div class="row" style="margin-top:10px"><div><label class="lab" for="vcd">Student answers per day</label><input class="field" id="vcd" type="number" min="1" max="500" value="'+c.daily+'" style="width:140px"></div><div><label class="lab" for="vct">Teacher answers per day</label><input class="field" id="vct" type="number" min="1" max="5000" value="'+c.dailyT+'" style="width:140px"></div></div>'+
    '<div class="row" style="margin-top:12px"><button class="btn" id="vcsave">Save</button><span class="note" id="vcmsg"></span></div></div>';
   $('vcsave').onclick=async()=>{
-    const cfg=Object.assign({},G.cfg(),{on:$('vcon').checked,daily:Math.max(1,+$('vcd').value||25),dailyT:Math.max(1,+$('vct').value||200)});
+    const cfg=Object.assign({},G.cfg(),{on:$('vcon').checked,daily:Math.max(1,+$('vcd').value||25),dailyT:Math.max(1,+$("vct").value||200),mv:2});
     try{await jsend('PUT','cls/ai',cfg);V.C.cls.ai=cfg;G.ready=null;$('vcmsg').textContent='Saved. It changed everywhere.';if(onSaved)onSaved()}catch(e){$('vcmsg').textContent='Could not save.'}
   };
 };

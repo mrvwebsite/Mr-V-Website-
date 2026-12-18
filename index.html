@@ -14887,9 +14887,9 @@ setUnit('pho');
 /* ===== V AI: Gemini through Firebase AI Logic (free tier) ===== */
 const GEM_FB={apiKey:"AIzaSyD1TCAIDpP-Pd1ijCOp-4AQTfV-nYz1lz0",authDomain:"mrvandernothdatawebsite.firebaseapp.com",databaseURL:"https://mrvandernothdatawebsite-default-rtdb.firebaseio.com",projectId:"mrvandernothdatawebsite",storageBucket:"mrvandernothdatawebsite.firebasestorage.app",messagingSenderId:"635502950777",appId:"1:635502950777:web:e13ea454d1661abfe917a8",measurementId:"G-YYXLQGG4ED"};
 const GEM_CDN='https://www.gstatic.com/firebasejs/12.5.0';
-const GEM_MODELS=['gemini-3.8-flash','gemini-3.5-flash-lite','gemini-2.5-flash-lite'];
+const GEM_MODELS=['gemini-3.5-flash-lite','gemini-3.8-flash','gemini-2.5-flash-lite'];
 const GEM={ready:null,AI:null,ai:null,busy:false,lastErr:''};
-const gemCfg=()=>{const c=Object.assign({on:true,daily:25,dailyT:200,model:GEM_MODELS[0],site:'6Lc4LEguAAAAAEVerCBleXFGRMEjyQK3qg09SO3q',dbg:''},(C.cls&&C.cls.ai)||{});if(/^gemini-2\.5-flash$/.test(c.model)||!c.model)c.model=GEM_MODELS[0];return c};
+const gemCfg=()=>{const c=Object.assign({on:true,daily:25,dailyT:200,model:GEM_MODELS[0],site:'6Lc4LEguAAAAAEVerCBleXFGRMEjyQK3qg09SO3q',dbg:''},(C.cls&&C.cls.ai)||{});if(!c.mv&&(/^gemini-2\.5-flash$/.test(c.model)||/^gemini-3\.8-flash$/.test(c.model)||!c.model))c.model=GEM_MODELS[0];return c};
 const gemDay=()=>new Date().toLocaleDateString('en-CA');
 function gemLimit(){const c=gemCfg();return ME&&ME.role==='owner'?9999:ME&&ME.role==='teacher'?+c.dailyT:+c.daily}
 function gemUsed(){
@@ -14918,7 +14918,7 @@ function gemInit(){
 function gemContext(){
   try{return LES.map(l=>l[0]+': '+l[5]+' Key words: '+l[3].map(v=>v[0]+' = '+v[1]).join('; ')).join('\n').slice(0,6000)}catch(e){return ''}
 }
-const GEM_SYS=()=>"You are V, the AI on Mr. V's class website for middle school students. You GENERATE fresh, original writing every time, never canned or repeated wording. You can explain science, tell short stories, make up brand new examples, scenarios, analogies, 'what if' situations, poems, riddles, dialogues, and quiz questions that never existed before, always in a way that helps learning and is fun. Write in a lively, natural voice at a middle school reading level. Match the length to the request: a quick question gets a short answer, but when asked for an assignment, worksheet, lesson, story, plan or essay, write the whole complete thing with a title, clear sections and numbered questions, and make it excellent. The class is currently studying "+(typeof UNAME==='function'?UNAME():'science')+". Lesson notes you can draw on:\n"+gemContext()+"\nIf a student pastes a quiz or assignment question and asks for the answer, give a hint and explain the idea instead of just the answer, then invite them to try. Never ask for or repeat personal information such as names, addresses, phone numbers, emails or school names. Politely decline anything unsafe or not appropriate for school and steer back to something fun to learn. If you are not sure of a fact, say so. Do not claim to be human.";
+const GEM_SYS=()=>"You are V, the AI on Mr. V's class website for middle school students. You GENERATE fresh, original writing every time, never canned or repeated wording. You can explain science, tell short stories, make up brand new examples, scenarios, analogies, 'what if' situations, poems, riddles, dialogues, and quiz questions that never existed before, always in a way that helps learning and is fun. Write in a lively, natural voice at a middle school reading level. Start answering right away with no preamble. Match the length to the request: a quick question gets a short answer, but when asked for an assignment, worksheet, lesson, story, plan or essay, write the whole complete thing with a title, clear sections and numbered questions, and make it excellent. The class is currently studying "+(typeof UNAME==='function'?UNAME():'science')+". Lesson notes you can draw on:\n"+gemContext()+"\nIf a student pastes a quiz or assignment question and asks for the answer, give a hint and explain the idea instead of just the answer, then invite them to try. Never ask for or repeat personal information such as names, addresses, phone numbers, emails or school names. Politely decline anything unsafe or not appropriate for school and steer back to something fun to learn. If you are not sure of a fact, say so. Do not claim to be human.";
 function gemClean(t){
   let s=String(t||'').slice(0,600);
   s=s.replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g,'[email removed]').replace(/\b(?:\+?1[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}\b/g,'[number removed]');
@@ -14939,7 +14939,7 @@ function gemMd(t){
   if(list)out.push('</ul>');return out.join('');
 }
 function gemHistory(skipLast){
-  const msgs=AIS.msgs.slice(0,skipLast?-1:undefined).slice(-9),h=[];
+  const msgs=AIS.msgs.slice(0,skipLast?-1:undefined).slice(-7),h=[];
   msgs.forEach(m=>{
     const txt=(m.h||'').replace(/<[^>]+>/g,' ').replace(/&[a-z]+;/g,' ').replace(/\s+/g,' ').trim().slice(0,700);if(!txt)return;
     const role=m.r==='me'?'user':'model';
@@ -15022,7 +15022,7 @@ function gemBox(){
   const d=document.createElement('div');d.id='gemown';d.className='box';
   d.innerHTML='<h3 style="margin:0 0 6px">V AI (Gemini)</h3><p class="note" style="margin:0 0 12px">Turns the AI Helper into a real AI, on the home page, /ai and /study. Owner and teachers control it here. It uses the free Gemini tier through Firebase AI Logic. On the free tier Google may use chats to improve its products, so check your school rules first.</p>'+
    '<label class="rowi"><input type="checkbox" id="gmon"> Turn on V AI for everyone</label>'+
-   '<div class="v15g" style="margin-top:10px"><div><label class="lab" for="gmd">Student answers per day</label><input class="field" id="gmd" type="number" min="1" max="500"></div><div><label class="lab" for="gmt">Teacher answers per day</label><input class="field" id="gmt" type="number" min="1" max="5000"></div><div><label class="lab" for="gmm">Model</label><input class="field" id="gmm" placeholder="gemini-3.8-flash"></div><div><label class="lab" for="gms">App Check key (reCAPTCHA Enterprise)</label><input class="field" id="gms" placeholder="6L..."></div><div><label class="lab" for="gmx">App Check debug token (easy free way)</label><input class="field" id="gmx" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"></div></div>'+
+   '<div class="v15g" style="margin-top:10px"><div><label class="lab" for="gmd">Student answers per day</label><input class="field" id="gmd" type="number" min="1" max="500"></div><div><label class="lab" for="gmt">Teacher answers per day</label><input class="field" id="gmt" type="number" min="1" max="5000"></div><div><label class="lab" for="gmm">Model</label><input class="field" id="gmm" placeholder="gemini-3.5-flash-lite (fast)"></div><div><label class="lab" for="gms">App Check key (reCAPTCHA Enterprise)</label><input class="field" id="gms" placeholder="6L..."></div><div><label class="lab" for="gmx">App Check debug token (easy free way)</label><input class="field" id="gmx" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"></div></div>'+
    '<div class="v15r"><button class="btn primary" id="gmsave">Save V AI</button><button class="btn light" id="gmtest">Test it</button><span class="note" id="gmmsg"></span></div><p class="note" id="gmuse" style="margin:6px 0 0"></p>';
   p.insertBefore(d,p.firstElementChild?.nextSibling||null);d.style.marginTop='14px';
   gemFill();
@@ -15035,7 +15035,7 @@ function gemFill(){
 document.addEventListener('click',async e=>{
   if(!ME||!(ME.role==='owner'||ME.role==='teacher'))return;
   if(e.target.closest('#gmsave')){
-    const cfg={on:$('gmon').checked,daily:Math.max(1,+$('gmd').value||15),dailyT:Math.max(1,+$('gmt').value||100),model:$('gmm').value.trim()||GEM_MODELS[0],site:$('gms').value.trim(),dbg:$('gmx').value.trim()};
+    const cfg={on:$('gmon').checked,daily:Math.max(1,+$('gmd').value||15),dailyT:Math.max(1,+$('gmt').value||100),mv:2,model:$('gmm').value.trim()||GEM_MODELS[0],site:$('gms').value.trim(),dbg:$('gmx').value.trim()};
     askConfirm(cfg.on?'Turn V AI on?':'Save V AI settings?',cfg.on?'Students will chat with Google Gemini, up to '+cfg.daily+' answers a day each.':'V AI stays off.',async()=>{const ok=await put('cls','state',Object.assign({},C.cls,{ai:cfg}));GEM.ready=null;$('gmmsg').textContent=ok?'Saved.':'Could not save.'},{yesLabel:'Save'});
   }
   if(e.target.closest('#gmtest')){

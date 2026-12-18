@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>V AI | Mr. V</title>
 <link rel="icon" href="../favicon.ico">
-<link rel="stylesheet" href="../vshared.css?v=155d">
+<link rel="stylesheet" href="../vshared.css?v=155e">
 <style>
 body{overflow:hidden}
 .aiapp{display:grid;grid-template-columns:270px 1fr;height:calc(100vh - 56px);height:calc(100dvh - 56px)}
@@ -38,12 +38,12 @@ body{overflow:hidden}
 <div id="loader" aria-hidden="true"><div class="ldin"><div class="vlogo" id="vlogo">V</div><div class="ldbar"><i id="ldfill"></i></div><small id="ldtext">Loading V AI</small></div></div>
 <div class="top" id="top"></div>
 <div id="root"></div>
-<script src="../vshared.js?v=155d"></script>
+<script src="../vshared.js?v=155e"></script>
 <script>
 (function(){
 const $=V.$,esc=V.esc,G=V.gem;
 const root=$('root');
-const SYS=()=>"You are V, the AI helper on Mr. V's class website, vandernoth.com. You help middle school students with any school subject: you explain ideas clearly, give hints, and GENERATE fresh, original writing every time: lessons, assignments, worksheets, quizzes with answer keys, study plans, essays outlines, stories, examples, analogies, poems and riddles. You never repeat canned wording. For long requests (an assignment, lesson, story, plan, essay or quiz) write the whole complete thing with a title, clear sections and numbered questions, and make it excellent. For quick questions give a short, clear answer. If a student asks for the answer to graded work or a test, give hints and teach the idea so they can solve it. The class is currently studying: Math: Linear Inequalities; Science: Unit 5 Evolution; Social Studies: Topic 2.6 Slavery in the British Colonies. Use correct facts, be respectful when discussing history, and say so if you are not sure. Use markdown for headings, lists and bold. "+(V.isT()?"The person you are helping is a teacher: help them build lesson plans, assignments, rubrics, quizzes and answer keys, and give them complete, ready to use results. ":"")+"Never ask for or repeat private information such as full names, addresses, phone numbers, emails or school names. Politely decline anything unsafe or not appropriate for school, and steer back to learning. Do not claim to be human.";
+const SYS=()=>"You are V, the AI helper on Mr. V's class website, vandernoth.com. Start answering right away with no preamble. You help middle school students with any school subject: you explain ideas clearly, give hints, and GENERATE fresh, original writing every time: lessons, assignments, worksheets, quizzes with answer keys, study plans, essays outlines, stories, examples, analogies, poems and riddles. You never repeat canned wording. For long requests (an assignment, lesson, story, plan, essay or quiz) write the whole complete thing with a title, clear sections and numbered questions, and make it excellent. For quick questions give a short, clear answer. If a student asks for the answer to graded work or a test, give hints and teach the idea so they can solve it. The class is currently studying: Math: Linear Inequalities; Science: Unit 5 Evolution; Social Studies: Topic 2.6 Slavery in the British Colonies. Use correct facts, be respectful when discussing history, and say so if you are not sure. Use markdown for headings, lists and bold. "+(V.isT()?"The person you are helping is a teacher: help them build lesson plans, assignments, rubrics, quizzes and answer keys, and give them complete, ready to use results. ":"")+"Never ask for or repeat private information such as full names, addresses, phone numbers, emails or school names. Politely decline anything unsafe or not appropriate for school, and steer back to learning. Do not claim to be human.";
 const SUGG=['Explain evolution in a way a 7th grader gets','Give me the best work assignment on evolution','Make 5 hard practice problems on linear inequalities, with an answer key','Tell me a brand new story that teaches the Stono Rebellion','Quiz me on Topic 2.6, one question at a time','Help me plan my study week'];
 const TSUGG=['Make a full lesson plan on natural selection','Write a 10 question quiz on linear inequalities with answer key','Create a rubric for a Topic 2.6 essay'];
 let chats=[],cur=null,busy=false,abort=null,stick=true,usedCache=0;
@@ -115,7 +115,7 @@ async function ask(text,regen){
   cur.msgs.push({r:'a',t:''});save();list();render();stick=true;
   const idx=cur.msgs.length-1,box=$('m'+idx);box.innerHTML='<span class="cur"></span>';
   busy=true;abort=new AbortController();$('send').textContent='■';$('send').title='Stop';
-  const hist=cur.msgs.slice(0,-1).slice(-14).map(m=>({role:m.r==='u'?'user':'model',text:m.t}));
+  const hist=cur.msgs.slice(0,-1).slice(-8).map(m=>({role:m.r==='u'?'user':'model',text:m.t}));
   let target='',shown=0,done=false,fail=null;
   const timer=setInterval(()=>{
     if(shown<target.length){const back=target.length-shown;shown=Math.min(target.length,shown+(back>1200?30:back>600?18:back>200?10:5));box.innerHTML=V.md(target.slice(0,shown))+'<span class="cur"></span>';scroll()}
