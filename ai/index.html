@@ -5,7 +5,7 @@
 <link rel="icon" href="../favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../vshared.css?v=160">
+<link rel="stylesheet" href="../vshared.css?v=170">
 <style>
 html,body{height:100%;overflow:hidden}
 body{overflow:hidden}
@@ -77,6 +77,15 @@ body{overflow:hidden}
 .slide .sh{padding:10px 18px;color:#fff;font-weight:800;font-size:clamp(.95rem,2.4vw,1.35rem)}.slide ul{margin:10px 22px;padding-left:18px;font-size:clamp(.78rem,1.9vw,1.02rem);line-height:1.5}.slide .tt{margin:auto;text-align:center;padding:20px}.slide .tt b{font-size:clamp(1.3rem,4vw,2.2rem);display:block}
 .qbox{padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.75);margin:6px 0;font-size:.95rem;line-height:1.5}.qbox .k{color:#15803d;font-weight:700;font-size:.88rem;margin-top:3px}
 .lab2{display:block;font-weight:800;font-size:.85rem;margin:12px 0 5px}
+
+.main{isolation:isolate}
+.main::before{content:"V";position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);z-index:0;pointer-events:none;font:900 min(78vh,640px)/1 Inter,system-ui,sans-serif;letter-spacing:-.05em;background:linear-gradient(180deg,rgba(37,99,235,.20),rgba(99,102,241,.06));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:blur(.4px);animation:vbreath 9s ease-in-out infinite}
+@keyframes vbreath{50%{transform:translate(-50%,-52%) scale(1.04)}}
+.mhead,.msgs,.comp,.jump{position:relative;z-index:1}.jump{position:absolute}
+.hero{min-height:56vh;justify-content:center}
+.hero .bigv{display:none}
+.hero h1{font-size:clamp(2.6rem,7vw,4.4rem);font-weight:900;letter-spacing:-.04em;background:linear-gradient(135deg,#1d4ed8,#6366f1);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:rise .8s cubic-bezier(.22,.8,.18,1) both}
+.m.a .bub,.u .bub{position:relative}
 @media(max-width:900px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){#qa,#qd{display:none}.aiapp{grid-template-columns:minmax(0,1fr)!important;padding:8px;gap:0}.sidebar{position:fixed;z-index:60;left:8px;top:64px;bottom:8px;width:min(300px,84%);transform:translateX(-110%);transition:transform .28s;background:rgba(255,255,255,.88)}.sidebar.open{transform:none}.aiapp.sc .sidebar{opacity:1;padding:14px;pointer-events:auto}.tools{grid-template-columns:1fr 1fr}.in{padding:18px 14px 20px}.m.a{grid-template-columns:32px minmax(0,1fr);gap:10px}.comp{padding:4px 10px 10px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -86,8 +95,8 @@ body{overflow:hidden}
 <div class="top" id="top"></div>
 <div id="root"></div>
 <div class="ov" id="ov"><div class="sheet glass" id="sheet" role="dialog" aria-modal="true"></div></div>
-<script src="../vshared.js?v=160"></script>
-<script src="../vguide.js?v=160"></script>
+<script src="../vshared.js?v=170"></script>
+<script src="../vguide.js?v=170"></script>
 <script>
 (function(){
 const $=V.$,esc=V.esc,G=V.gem;
@@ -228,14 +237,13 @@ function banner(){
   $('q').disabled=!c.on;$('send').disabled=!c.on;
 }
 function heroHtml(){
-  const ts=TOOLS();
-  return '<div class="hero"><div class="logo">V</div><h1>Welcome back, '+esc(V.first())+'!</h1><p>What do you want to do today?</p><div class="tools">'+ts.map((t,i)=>'<button class="tool" data-tool="'+t.id+'" style="animation-delay:'+(.08+i*.06)+'s"><span class="ti">'+t.ic+'</span><b>'+esc(t.n)+'</b><small>'+esc(t.d)+'</small></button>').join('')+'</div><div class="sug" id="sug">'+SUGG.concat(V.isT()?TSUGG:[]).map(s=>'<button>'+esc(s)+'</button>').join('')+'</div></div>';
+  return '<div class="hero"><div class="bigv" aria-hidden="true">V</div><h1>V AI</h1></div>';
 }
 function render(keep){
   const inn=$('in'),has=cur&&cur.msgs.length;
   $('ttl').textContent=has?cur.title:'New chat';
   inn.innerHTML=has?cur.msgs.map((m,i)=>msgHtml(m,i,i===cur.msgs.length-1)).join(''):heroHtml();
-  if(!has){inn.onclick=e=>{const t=e.target.closest('[data-tool]');if(t)return sheetTool(t.dataset.tool);const b=e.target.closest('#sug button');if(b)ask(b.textContent)}}else inn.onclick=null;
+  
   if(has&&!inn._w){inn._w=1}
   if(has)scroll(!keep);
   else $('msgs').scrollTop=0;

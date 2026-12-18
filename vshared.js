@@ -149,7 +149,7 @@ V.loaderRun=function(promise,minMs){
   let loaded=false;Promise.resolve(promise).catch(()=>{}).then(()=>{loaded=true});
   const t0=performance.now(),min=minMs||1200;
   const LN=['Warming up the lab…','Sharpening pencils…','Mixing the V Coins…','Charging the microscopes…','Almost there…'],TP=['New: the glass V AI with art, slides and assignments','New: the guide cursor that points and clicks for you','New: Study page with timed quizzes','New: teachers control what V AI can do'];
-  const lv=$('ldver'),lt=$('ldtext');if(lv)lv.innerHTML='<b>Version 16.0</b> · The Glass AI Update<br>'+esc(TP[Math.floor(Date.now()/1500)%TP.length]);
+  const lv=$('ldver'),lt=$('ldtext');if(lv)lv.innerHTML='<b>Version 17.0</b> · The Study Glass Update<br>'+esc(TP[Math.floor(Date.now()/1500)%TP.length]);
   return new Promise(res=>{
     (function step(t){
       const el=t-t0,k=loaded&&el>min?1:Math.min(.88,el/min*.9);
@@ -216,7 +216,7 @@ G.cfg=()=>{const c=Object.assign({on:true,daily:25,dailyT:200,model:GEM_MODELS[0
 G.day=()=>new Date().toLocaleDateString('en-CA');
 G.limit=()=>{const c=G.cfg();return !V.me?0:V.me.role==='owner'?9999:V.me.role==='teacher'?+c.dailyT:+c.daily};
 /* teacher rules for V AI (cls.ai.rules) */
-G.rules=()=>Object.assign({hints:false,noEssay:false,schoolOnly:true,noArt:false,noDeck:false,noGuide:false,level:'',custom:''},G.cfg().rules||{});
+G.rules=()=>Object.assign({hints:false,noEssay:false,schoolOnly:true,noArt:false,noDeck:false,noGuide:false,noStudyAi:false,level:'',custom:''},G.cfg().rules||{});
 G.rulesText=()=>{
   const r=G.rules(),t=V.isT(),o=[];
   if(r.hints&&!t)o.push('STRICT TEACHER RULE: never state the final answer to practice problems, quiz questions, tests, worksheets or graded work. Give a hint, ask a guiding question, and walk through a similar example with different numbers. If the student is still stuck after trying, give a bigger hint but still not the final answer.');
@@ -332,12 +332,13 @@ V.aiControls=function(host,onSaved){
    ck('vr4',r.noArt,'Turn off art and image making')+
    ck('vr5',r.noDeck,'Turn off presentation making')+
    ck('vr6',r.noGuide,'Turn off the guide cursor')+
+   ck('vr9',r.noStudyAi,'Turn off the V AI helper panel on the Study page')+
    '<label class="lab" for="vr7">Reading level</label><select class="field" id="vr7" style="width:220px"><option value="">Normal</option><option value="simple, 5th grade">Simple (5th grade)</option><option value="7th grade">7th grade</option><option value="8th grade">8th grade</option></select>'+
    '<label class="lab" for="vr8">Your own rules (optional)</label><textarea class="field" id="vr8" rows="3" maxlength="600" placeholder="Example: Always ask the student what they already tried. Never help during the unit test."></textarea>'+
    '<div class="row" style="margin-top:12px"><button class="btn" id="vcsave">Save</button><span class="note" id="vcmsg"></span></div></div>';
   $('vr7').value=r.level||'';$('vr8').value=r.custom||'';
   $('vcsave').onclick=async()=>{
-    const rules={hints:$('vr1').checked,noEssay:$('vr2').checked,schoolOnly:$('vr3').checked,noArt:$('vr4').checked,noDeck:$('vr5').checked,noGuide:$('vr6').checked,level:$('vr7').value,custom:$('vr8').value.trim()};
+    const rules={hints:$('vr1').checked,noEssay:$('vr2').checked,schoolOnly:$('vr3').checked,noArt:$('vr4').checked,noDeck:$('vr5').checked,noGuide:$('vr6').checked,noStudyAi:$('vr9').checked,level:$('vr7').value,custom:$('vr8').value.trim()};
     const cfg=Object.assign({},G.cfg(),{on:$('vcon').checked,daily:Math.max(1,+$('vcd').value||25),dailyT:Math.max(1,+$("vct").value||200),mv:2,rules});
     try{await V.jsend('PUT','cls/ai',cfg);V.C.cls.ai=cfg;G.ready=null;$('vcmsg').textContent='Saved. It changed everywhere.';if(onSaved)onSaved()}catch(e){$('vcmsg').textContent='Could not save.'}
   };

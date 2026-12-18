@@ -5336,6 +5336,7 @@ function renderMore(on){
 /* ===== v9 · versions ===== */
 const VER='11.0';
 const VERS=[
+ {v:'17.0',date:'December 18, 2026',name:'The Study Glass Update',items:['Study page rebuilt with glass, floating orbs and lots of animations','Options: 4 themes, accent colors, sounds, confetti, text size, 50/50 lifeline','Daily challenge, mixed quiz, weak spots, word bank, focus timer, notes, to-do list, 12 badges','V AI helper panel on the Study page (Alt+V), controlled by Mr. V and teachers','V AI page now shows a big transparent V in the background']},
  {v:'16.0',date:'December 17, 2026',name:'The Glass AI Update',items:[
   'A brand new V AI page at vandernoth.com/ai with a glass design, a bigger layout, and tools: make art, make PowerPoint slides, make and post assignments, craft ideas and study help.',
   'The guide cursor: a glowing mouse that moves around, points at things, opens tabs, types and clicks for you. Try "Show me the Game Room".',
@@ -15316,7 +15317,7 @@ setTimeout(resumeGame,900);
 
 
 /* ===================== UPDATE 16.0V: glass V AI, art, slides, guide cursor, teacher rules ===================== */
-const V16DEF={hints:false,noEssay:false,schoolOnly:true,noArt:false,noDeck:false,noGuide:false,level:'',custom:''};
+const V16DEF={hints:false,noEssay:false,schoolOnly:true,noArt:false,noDeck:false,noGuide:false,noStudyAi:false,level:'',custom:''};
 function v16Rules(){return Object.assign({},V16DEF,(gemCfg().rules)||{})}
 function v16RulesText(){
   const r=v16Rules(),t=typeof isT==='function'&&isT(),o=[];
@@ -15329,15 +15330,15 @@ function v16RulesText(){
 }
 function v16RulesHtml(){
   const ck=(id,l)=>'<label class="rowi"><input type="checkbox" id="'+id+'"> '+l+'</label>';
-  return '<h4 style="margin:16px 0 4px">Rules for students</h4>'+ck('g16h','Hints only: never give the final answer to practice, quiz or test questions')+ck('g16e','Do not write full essays or finished homework')+ck('g16s','School topics only')+ck('g16a','Turn off art and image making')+ck('g16d','Turn off presentation making')+ck('g16g','Turn off the guide cursor')+
+  return '<h4 style="margin:16px 0 4px">Rules for students</h4>'+ck('g16h','Hints only: never give the final answer to practice, quiz or test questions')+ck('g16e','Do not write full essays or finished homework')+ck('g16s','School topics only')+ck('g16a','Turn off art and image making')+ck('g16d','Turn off presentation making')+ck('g16g','Turn off the guide cursor')+ck('g16p','Turn off the V AI helper panel on the Study page')+
    '<label class="lab" for="g16l">Reading level</label><select class="field" id="g16l" style="max-width:240px"><option value="">Normal</option><option value="simple, 5th grade">Simple (5th grade)</option><option value="7th grade">7th grade</option><option value="8th grade">8th grade</option></select>'+
    '<label class="lab" for="g16c">Your own rules (optional)</label><textarea class="field" id="g16c" rows="3" maxlength="600" placeholder="Example: Always ask the student what they already tried."></textarea>';
 }
 function v16FillRules(){
   const r=v16Rules();if(!$('g16h')||document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&$('gemown').contains(document.activeElement))return;
-  $('g16h').checked=!!r.hints;$('g16e').checked=!!r.noEssay;$('g16s').checked=!!r.schoolOnly;$('g16a').checked=!!r.noArt;$('g16d').checked=!!r.noDeck;$('g16g').checked=!!r.noGuide;$('g16l').value=r.level||'';$('g16c').value=r.custom||'';
+  $('g16h').checked=!!r.hints;$('g16e').checked=!!r.noEssay;$('g16s').checked=!!r.schoolOnly;$('g16a').checked=!!r.noArt;$('g16d').checked=!!r.noDeck;$('g16g').checked=!!r.noGuide;$('g16p').checked=!!r.noStudyAi;$('g16l').value=r.level||'';$('g16c').value=r.custom||'';
 }
-function v16ReadRules(){return {hints:$('g16h').checked,noEssay:$('g16e').checked,schoolOnly:$('g16s').checked,noArt:$('g16a').checked,noDeck:$('g16d').checked,noGuide:$('g16g').checked,level:$('g16l').value,custom:$('g16c').value.trim()}}
+function v16ReadRules(){return {hints:$('g16h').checked,noEssay:$('g16e').checked,schoolOnly:$('g16s').checked,noArt:$('g16a').checked,noDeck:$('g16d').checked,noGuide:$('g16g').checked,noStudyAi:$('g16p').checked,level:$('g16l').value,custom:$('g16c').value.trim()}}
 /* one answer back (art needs plain text, slides need JSON) */
 async function v16Once(prompt,sys,json){
   await gemInit();let last;
