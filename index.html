@@ -14889,7 +14889,7 @@ const GEM_FB={apiKey:"AIzaSyD1TCAIDpP-Pd1ijCOp-4AQTfV-nYz1lz0",authDomain:"mrvan
 const GEM_CDN='https://www.gstatic.com/firebasejs/12.5.0';
 const GEM_MODELS=['gemini-3.8-flash','gemini-3.5-flash-lite','gemini-2.5-flash-lite'];
 const GEM={ready:null,AI:null,ai:null,busy:false,lastErr:''};
-const gemCfg=()=>{const c=Object.assign({on:true,daily:25,dailyT:200,model:GEM_MODELS[0],site:'',dbg:''},(C.cls&&C.cls.ai)||{});if(/^gemini-2\.5-flash$/.test(c.model)||!c.model)c.model=GEM_MODELS[0];return c};
+const gemCfg=()=>{const c=Object.assign({on:true,daily:25,dailyT:200,model:GEM_MODELS[0],site:'6Lc4LEguAAAAAEVerCBleXFGRMEjyQK3qg09SO3q',dbg:''},(C.cls&&C.cls.ai)||{});if(/^gemini-2\.5-flash$/.test(c.model)||!c.model)c.model=GEM_MODELS[0];return c};
 const gemDay=()=>new Date().toLocaleDateString('en-CA');
 function gemLimit(){const c=gemCfg();return ME&&ME.role==='owner'?9999:ME&&ME.role==='teacher'?+c.dailyT:+c.daily}
 function gemUsed(){

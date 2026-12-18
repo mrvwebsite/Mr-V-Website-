@@ -209,7 +209,7 @@ V.topBar=function(host,page,other){
 };
 /* ---------- V AI (Gemini through Firebase AI Logic) ---------- */
 const G=V.gem={AI:null,ai:null,ready:null,lastErr:'',busy:false};
-G.cfg=()=>{const c=Object.assign({on:true,daily:25,dailyT:200,model:GEM_MODELS[0],site:'',dbg:''},(V.C.cls&&V.C.cls.ai)||{});if(!c.model||/^gemini-2\.5-flash$/.test(c.model))c.model=GEM_MODELS[0];return c};
+G.cfg=()=>{const c=Object.assign({on:true,daily:25,dailyT:200,model:GEM_MODELS[0],site:'6Lc4LEguAAAAAEVerCBleXFGRMEjyQK3qg09SO3q',dbg:''},(V.C.cls&&V.C.cls.ai)||{});if(!c.model||/^gemini-2\.5-flash$/.test(c.model))c.model=GEM_MODELS[0];return c};
 G.day=()=>new Date().toLocaleDateString('en-CA');
 G.limit=()=>{const c=G.cfg();return !V.me?0:V.me.role==='owner'?9999:V.me.role==='teacher'?+c.dailyT:+c.daily};
 G.usedLocal=()=>{try{const o=JSON.parse(localStorage.getItem('mrv_aiq_'+V.me.id)||'{}');return o.d===G.day()?o.n:0}catch(e){return 0}};
