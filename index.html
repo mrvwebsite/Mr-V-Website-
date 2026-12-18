@@ -14968,7 +14968,7 @@ async function gemStream(text,onText){
     for(const think of [1,0]){
       try{
         const generationConfig={temperature:.9};
-        if(think&&/gemini-3/.test(name))generationConfig.thinkingConfig={thinkingLevel:'low'};
+        if(think&&/gemini-3/.test(name))generationConfig.thinkingConfig={thinkingLevel:'minimal'};
         const model=GEM.AI.getGenerativeModel(GEM.ai,{model:name,systemInstruction:GEM_SYS(),generationConfig});
         const chat=model.startChat({history:gemHistory(true)});
         const res=await chat.sendMessageStream(gemClean(text));let all='';
@@ -15002,11 +15002,11 @@ aiAsk=function(text){
   const chips='<div class="aibtns">'+AIQ('Tell me more','Tell me more about that')+AIQ('Explain it simpler','Explain that in simpler words')+AIQ('Give a new example','Make up a brand new example about that')+AIQ('Quiz me','Quiz me with 5 new questions about that')+'</div>';
   const draw=fin=>{const t=target.slice(0,shown);AIS.msgs[idx]={r:'bot',h:(t?gemMd(t):'')+(fin?chips:'<span class="gemcur"></span>')};AIS.sig='';renderAI()};
   const tick=()=>{
-    if(shown<target.length){const back=target.length-shown;shown=Math.min(target.length,shown+(back>900?9:back>400?5:back>150?3:2));draw(false)}
+    if(shown<target.length){const back=target.length-shown;shown=Math.min(target.length,shown+(back>900?22:back>400?13:back>150?8:4));draw(false)}
     else if(failed){clearInterval(timer);const t=target.slice(0,shown);AIS.msgs[idx]={r:'bot',h:(t?gemMd(t):'')+'<p class="ainote">'+esc(gemErr(failed))+(ME.role!=='student'?' <small>('+esc(String(failed&&failed.message||failed).slice(0,160))+')</small>':'')+'</p><div class="aibtns">'+AIQ('Try again',text)+'</div>'};aiPush2();GEM.busy=false;gemNote()}
     else if(done){clearInterval(timer);draw(true);aiPush2();GEM.busy=false;gemNote()}
   };
-  timer=setInterval(tick,28);
+  timer=setInterval(tick,20);
   gemStream(text,all=>{target=all}).then(async all=>{target=all;done=true;await gemBump()}).catch(e=>{console.warn('V AI',e);failed=e||new Error('failed')});
 };
 function gemNote(){
@@ -15269,6 +15269,9 @@ const _z155=go;go=function(id){const r=_z155.apply(this,arguments);if(id==='zoo'
   g.insertAdjacentHTML('afterbegin',card('studyai','book','Study &amp; V AI (new)','Study Math, Science and Social Studies with timers, stories and quizzes, and chat with a real AI.')+card('zoo','gamepad','Animal Quiz (new)','Pick a cute animal and play true or false. Anyone can play, no log in needed.'));
 })();
 
+
+/* warm up V AI right after login so the first answer is fast */
+setInterval(()=>{try{if(ME&&gemCfg().on&&!GEM.ready&&!GEM.warm){GEM.warm=1;gemInit().catch(()=>{GEM.warm=0})}}catch(e){}},2500);
 /* ===================== end v9 ===================== */
 $('hcoin').appendChild(coin(MAIN,'coin'));$('hvcc').appendChild(coin(GOLD,'coin','gold'));
 $('mrvhero').appendChild(coin(MRV,'mrvimg','mrv'));

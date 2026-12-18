@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>V AI | Mr. V</title>
 <link rel="icon" href="../favicon.ico">
-<link rel="stylesheet" href="../vshared.css?v=155c">
+<link rel="stylesheet" href="../vshared.css?v=155d">
 <style>
 body{overflow:hidden}
 .aiapp{display:grid;grid-template-columns:270px 1fr;height:calc(100vh - 56px);height:calc(100dvh - 56px)}
@@ -38,7 +38,7 @@ body{overflow:hidden}
 <div id="loader" aria-hidden="true"><div class="ldin"><div class="vlogo" id="vlogo">V</div><div class="ldbar"><i id="ldfill"></i></div><small id="ldtext">Loading V AI</small></div></div>
 <div class="top" id="top"></div>
 <div id="root"></div>
-<script src="../vshared.js?v=155c"></script>
+<script src="../vshared.js?v=155d"></script>
 <script>
 (function(){
 const $=V.$,esc=V.esc,G=V.gem;
@@ -46,7 +46,7 @@ const root=$('root');
 const SYS=()=>"You are V, the AI helper on Mr. V's class website, vandernoth.com. You help middle school students with any school subject: you explain ideas clearly, give hints, and GENERATE fresh, original writing every time: lessons, assignments, worksheets, quizzes with answer keys, study plans, essays outlines, stories, examples, analogies, poems and riddles. You never repeat canned wording. For long requests (an assignment, lesson, story, plan, essay or quiz) write the whole complete thing with a title, clear sections and numbered questions, and make it excellent. For quick questions give a short, clear answer. If a student asks for the answer to graded work or a test, give hints and teach the idea so they can solve it. The class is currently studying: Math: Linear Inequalities; Science: Unit 5 Evolution; Social Studies: Topic 2.6 Slavery in the British Colonies. Use correct facts, be respectful when discussing history, and say so if you are not sure. Use markdown for headings, lists and bold. "+(V.isT()?"The person you are helping is a teacher: help them build lesson plans, assignments, rubrics, quizzes and answer keys, and give them complete, ready to use results. ":"")+"Never ask for or repeat private information such as full names, addresses, phone numbers, emails or school names. Politely decline anything unsafe or not appropriate for school, and steer back to learning. Do not claim to be human.";
 const SUGG=['Explain evolution in a way a 7th grader gets','Give me the best work assignment on evolution','Make 5 hard practice problems on linear inequalities, with an answer key','Tell me a brand new story that teaches the Stono Rebellion','Quiz me on Topic 2.6, one question at a time','Help me plan my study week'];
 const TSUGG=['Make a full lesson plan on natural selection','Write a 10 question quiz on linear inequalities with answer key','Create a rubric for a Topic 2.6 essay'];
-let chats=[],cur=null,busy=false,abort=null,stick=true;
+let chats=[],cur=null,busy=false,abort=null,stick=true,usedCache=0;
 const KEY=()=>'mrv_aichats_'+V.me.id;
 const load=()=>{try{chats=JSON.parse(localStorage.getItem(KEY())||'[]')}catch(e){chats=[]}};
 const save=()=>{try{chats=chats.slice(0,40);localStorage.setItem(KEY(),JSON.stringify(chats))}catch(e){}};
@@ -84,7 +84,7 @@ function list(){
 }
 async function left(){
   const c=G.cfg();if(!$('left'))return;
-  const used=await G.used(),lim=G.limit();
+  const used=await G.used(),lim=G.limit();usedCache=used;
   $('left').textContent=c.on?(V.me.role==='owner'?'Unlimited answers':Math.max(0,lim-used)+' answers left today'):'V AI is off';
 }
 function banner(){
@@ -108,7 +108,7 @@ async function ask(text,regen){
   text=String(text||'').trim();if(!text||busy)return;
   const c=G.cfg();if(!c.on){banner();return}
   if(!cur)newChat();
-  if((await G.used())>=G.limit()){cur.msgs.push({r:'u',t:text},{r:'a',t:'You used all '+G.limit()+' of your V AI answers for today. They come back tomorrow. In the meantime you can use the **Study** page.'});save();render();return}
+  if(usedCache>=G.limit()){cur.msgs.push({r:'u',t:text},{r:'a',t:'You used all '+G.limit()+' of your V AI answers for today. They come back tomorrow. In the meantime you can use the **Study** page.'});save();render();return}
   if(!regen){cur.msgs.push({r:'u',t:text});if(cur.title==='New chat')cur.title=text.slice(0,42)}
   else cur.msgs.push({r:'u',t:text});
   $('q').value='';$('q').style.height='auto';
@@ -118,7 +118,7 @@ async function ask(text,regen){
   const hist=cur.msgs.slice(0,-1).slice(-14).map(m=>({role:m.r==='u'?'user':'model',text:m.t}));
   let target='',shown=0,done=false,fail=null;
   const timer=setInterval(()=>{
-    if(shown<target.length){const back=target.length-shown;shown=Math.min(target.length,shown+(back>1200?12:back>600?7:back>200?4:2));box.innerHTML=V.md(target.slice(0,shown))+'<span class="cur"></span>';scroll()}
+    if(shown<target.length){const back=target.length-shown;shown=Math.min(target.length,shown+(back>1200?30:back>600?18:back>200?10:5));box.innerHTML=V.md(target.slice(0,shown))+'<span class="cur"></span>';scroll()}
     else if(fail||done||abort.signal.aborted&&!pending){
       clearInterval(timer);
       const text2=target.slice(0,shown);
@@ -127,7 +127,7 @@ async function ask(text,regen){
       if(fail&&text2)cur.msgs[idx].t+='\n\n⚠️ '+G.err(fail);
       busy=false;abort=null;$('send').textContent='➤';$('send').title='Send';save();render();left();
     }
-  },24);
+  },20);
   let pending=true;
   try{
     const all=await G.stream(hist,SYS(),a=>{target=a},{signal:abort.signal});
@@ -142,7 +142,7 @@ async function boot(){
   start();
 }
 function start(){
-  load();build();
+  load();build();if(G.cfg().on)G.init().catch(()=>{});
   cur=chats[0]&&!chats[0].msgs.length?chats[0]:null;if(!cur)newChat();else{list();render()}
   const a=new URLSearchParams(location.search).get('ask');
   if(a){try{history.replaceState(null,'',location.pathname+(V.embed?'?embed=1':''))}catch(e){}setTimeout(()=>ask(a),400)}

@@ -260,7 +260,7 @@ G.stream=async function(history,system,onText,opts){
     for(const think of [1,0]){
       try{
         const generationConfig=Object.assign({temperature:.9},opts.gen||{});
-        if(think&&/gemini-3/.test(name))generationConfig.thinkingConfig={thinkingLevel:'low'};
+        if(think&&/gemini-3/.test(name))generationConfig.thinkingConfig={thinkingLevel:'minimal'};
         const model=G.AI.getGenerativeModel(G.ai,{model:name,systemInstruction:system,generationConfig});
         const chat=model.startChat({history:hist});
         const res=await chat.sendMessageStream(G.clean(msg));let all='';

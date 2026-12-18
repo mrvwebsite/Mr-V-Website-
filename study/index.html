@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Study | Mr. V</title>
 <link rel="icon" href="../favicon.ico">
-<link rel="stylesheet" href="../vshared.css?v=155c">
+<link rel="stylesheet" href="../vshared.css?v=155d">
 <style>
 .back{margin:0 0 10px}.act{min-height:150px}.act .em{font-size:2.2rem}
 .layout{display:grid;grid-template-columns:240px 1fr;gap:16px}.side{display:flex;flex-direction:column;gap:6px}.side button{text-align:left;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer;font-weight:700}.side button.on{border-color:var(--blue);background:rgba(var(--rgb),.07)}
@@ -16,8 +16,8 @@
 <div id="loader" aria-hidden="true"><div class="ldin"><div class="vlogo" id="vlogo">V</div><div class="ldbar"><i id="ldfill"></i></div><small id="ldtext">Loading Study</small></div></div>
 <div class="top" id="top"></div>
 <div class="wrap" id="app"></div>
-<script src="../vshared.js?v=155c"></script>
-<script src="data.js?v=155c"></script>
+<script src="../vshared.js?v=155d"></script>
+<script src="data.js?v=155d"></script>
 <script>
 (function(){
 const $=V.$,esc=V.esc;
@@ -148,7 +148,7 @@ async function newStory(){
   const prompt='Write a brand new, original short story (about 250 words) for a middle school student that teaches this idea: "'+topic+'" from '+S.unit+' ('+S.name+'). Use made-up characters and a fun setting. Make sure all facts are accurate. End with a line starting with "Key idea:" and one sentence. Do not use the same story every time.';
   let target='',shown=0,done=false,fail=null;
   const tm=setInterval(()=>{
-    if(shown<target.length){shown=Math.min(target.length,shown+(target.length-shown>400?6:2));box.innerHTML=V.md(target.slice(0,shown))+'<span class="cur"></span>'}
+    if(shown<target.length){shown=Math.min(target.length,shown+(target.length-shown>400?16:6));box.innerHTML=V.md(target.slice(0,shown))+'<span class="cur"></span>'}
     else if(fail){clearInterval(tm);box.innerHTML=V.md(target.slice(0,shown))+'<p class="err">'+esc(V.gem.err(fail))+'</p>'}
     else if(done){clearInterval(tm);box.innerHTML=V.md(target);STGEN=target}
   },28);
