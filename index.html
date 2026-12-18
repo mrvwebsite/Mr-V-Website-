@@ -15039,7 +15039,7 @@ document.addEventListener('click',async e=>{
     const m=$('gmmsg');m.textContent='Testing…';GEM.ready=null;
     try{const old=C.cls.ai;const s=$('gms').value.trim();C.cls.ai=Object.assign({},gemCfg(),{site:s,dbg:$('gmx').value.trim(),model:$('gmm').value.trim()||GEM_MODELS[0]});
       const a=await gemStream('Say hello in one short sentence.',()=>{});C.cls.ai=old;m.textContent='It works: '+a.slice(0,80)}
-    catch(x){m.textContent=gemErr(x)+' Details: '+String(x&&x.message||x).slice(0,220)}
+    catch(x){m.textContent=gemErr(x)+' Details: '+String(x&&x.message||x).slice(0,900)}
   }
 });
 const _gemR=render;render=function(){_gemR.apply(this,arguments);try{if(ME&&(ME.role==='owner'||ME.role==='teacher')){gemBox();gemFill()}}catch(e){}};
